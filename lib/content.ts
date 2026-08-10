@@ -1,0 +1,198 @@
+import {
+  Paintbrush,
+  Grid2x2,
+  Hammer,
+  Droplets,
+  Wrench,
+  Sparkles,
+  type LucideIcon,
+} from "lucide-react"
+
+export type Service = {
+  title: string
+  description: string
+  icon: LucideIcon
+}
+
+export const services: Service[] = [
+  {
+    title: "Interior & Exterior Painting",
+    description:
+      "Flawless, durable finishes for every room and facade. Premium paints, crisp lines, zero mess left behind.",
+    icon: Paintbrush,
+  },
+  {
+    title: "Design Tile Painting",
+    description:
+      "Hand-painted decorative tiles and accent walls that turn kitchens and baths into statement pieces.",
+    icon: Grid2x2,
+  },
+  {
+    title: "Drywall Repair",
+    description:
+      "Cracks, holes, and water damage patched and blended seamlessly so walls look brand new.",
+    icon: Hammer,
+  },
+  {
+    title: "Pressure Washing",
+    description:
+      "Driveways, siding, patios, and decks restored to like-new with professional-grade equipment.",
+    icon: Droplets,
+  },
+  {
+    title: "Home Maintenance",
+    description:
+      "Ongoing upkeep, touch-ups, and seasonal care to keep your property looking its best year-round.",
+    icon: Wrench,
+  },
+  {
+    title: "And More",
+    description:
+      "Caulking, trim work, deck staining, and custom projects. If it makes your home better, we do it.",
+    icon: Sparkles,
+  },
+]
+
+export type Project = {
+  title: string
+  category: string
+  before: string
+  after: string
+  blurb: string
+}
+
+export const projects: Project[] = [
+  {
+    title: "Craftsman Exterior Refresh",
+    category: "Exterior Painting",
+    before: "/portfolio/exterior-before.png",
+    after: "/portfolio/exterior-after.png",
+    blurb: "Peeling, sun-faded siding transformed into a crisp, modern facade in two colors.",
+  },
+  {
+    title: "Living Room Restoration",
+    category: "Drywall + Interior",
+    before: "/portfolio/interior-before.png",
+    after: "/portfolio/interior-after.png",
+    blurb: "Water-stained, cracked walls repaired and repainted for a warm, flawless finish.",
+  },
+  {
+    title: "Driveway & Patio Reclaim",
+    category: "Pressure Washing",
+    before: "/portfolio/driveway-before.png",
+    after: "/portfolio/driveway-after.png",
+    blurb: "Years of grime, moss, and mold blasted away to reveal pristine concrete.",
+  },
+]
+
+export type GalleryItem = { src: string; title: string; category: string }
+
+export const gallery: GalleryItem[] = [
+  { src: "/portfolio/exterior-after.png", title: "Modern Facade", category: "Exterior" },
+  { src: "/portfolio/kitchen-after.png", title: "Kitchen Repaint", category: "Interior" },
+  { src: "/portfolio/tile-design.png", title: "Hand-Painted Tile", category: "Design Tile" },
+  { src: "/portfolio/interior-after.png", title: "Living Room", category: "Drywall" },
+  { src: "/portfolio/driveway-after.png", title: "Clean Driveway", category: "Pressure Wash" },
+  { src: "/painter-at-work.png", title: "Detail Work", category: "Craftsmanship" },
+]
+
+export const whyChoose: { title: string; description: string }[] = [
+  {
+    title: "Licensed & Insured",
+    description: "Fully covered crews you can trust in and around your home.",
+  },
+  {
+    title: "Upfront Pricing",
+    description: "Clear, detailed quotes with no surprise fees. Ever.",
+  },
+  {
+    title: "Premium Materials",
+    description: "We use top-tier paints and products built to last for years.",
+  },
+  {
+    title: "On-Time, Every Time",
+    description: "We respect your schedule and leave every space spotless.",
+  },
+  {
+    title: "5-Star Local Reputation",
+    description: "Hundreds of happy neighbors and a growing referral base.",
+  },
+  {
+    title: "Satisfaction Guarantee",
+    description: "We are not done until you are thrilled with the result.",
+  },
+]
+
+export const steps: { step: string; title: string; description: string }[] = [
+  {
+    step: "01",
+    title: "Free Consultation",
+    description: "Tell us about your project. We visit, measure, and listen to your vision.",
+  },
+  {
+    step: "02",
+    title: "Detailed Quote",
+    description: "You get a transparent, itemized estimate with a clear timeline.",
+  },
+  {
+    step: "03",
+    title: "Expert Execution",
+    description: "Our vetted crew delivers meticulous work with daily clean-up.",
+  },
+  {
+    step: "04",
+    title: "Final Walkthrough",
+    description: "We review every detail together and guarantee your satisfaction.",
+  },
+]
+
+export type Testimonial = {
+  quote: string
+  name: string
+  location: string
+  rating: number
+}
+
+export const testimonials: Testimonial[] = [
+  {
+    quote:
+      "UZCASA repainted our entire home exterior and it looks better than the day we bought it. Professional, tidy, and on schedule.",
+    name: "Maria & Daniel R.",
+    location: "Homeowners",
+    rating: 5,
+  },
+  {
+    quote:
+      "The design tile work in our kitchen is stunning. Everyone who visits asks who did it. Worth every penny.",
+    name: "Jasmine K.",
+    location: "Kitchen Remodel",
+    rating: 5,
+  },
+  {
+    quote:
+      "They fixed water-damaged drywall and repainted two rooms in a weekend. Flawless finish, fair price, great communication.",
+    name: "Anthony P.",
+    location: "Repeat Client",
+    rating: 5,
+  },
+]
+
+export const contact = {
+  phone: "(555) 012-3456",
+  phoneHref: "tel:+15550123456",
+  email: "hello@uzcasa.com",
+  emailHref: "mailto:hello@uzcasa.com",
+  gmail: "uzcasa.services@gmail.com",
+  gmailHref: "mailto:uzcasa.services@gmail.com",
+  instagram: "https://instagram.com/uzcasa",
+  facebook: "https://facebook.com/uzcasa",
+  tiktok: "https://tiktok.com/@uzcasa",
+  instagramHandle: "@uzcasa",
+}
+
+export const stats: { value: string; label: string }[] = [
+  { value: "500+", label: "Projects Completed" },
+  { value: "12yrs", label: "Serving Locally" },
+  { value: "4.9", label: "Average Rating" },
+  { value: "100%", label: "Satisfaction Goal" },
+]
