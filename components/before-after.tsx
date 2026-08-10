@@ -9,9 +9,19 @@ type Props = {
   alt: string
   className?: string
   rounded?: string
+  aspectClassName?: string
+  loading?: "eager" | "lazy"
 }
 
-export function BeforeAfter({ before, after, alt, className = "", rounded = "rounded-2xl" }: Props) {
+export function BeforeAfter({
+  before,
+  after,
+  alt,
+  className = "",
+  rounded = "rounded-2xl",
+  aspectClassName = "aspect-[4/3]",
+  loading = "lazy",
+}: Props) {
   const [position, setPosition] = useState(50)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -34,7 +44,7 @@ export function BeforeAfter({ before, after, alt, className = "", rounded = "rou
   return (
     <div
       ref={ref}
-      className={`group relative aspect-[4/3] w-full touch-none select-none overflow-hidden bg-[#d9cbbd] ${rounded} ${className}`}
+      className={`group relative w-full touch-none select-none overflow-hidden bg-[#d9cbbd] ${aspectClassName} ${rounded} ${className}`}
       onPointerDown={(event) => {
         event.currentTarget.setPointerCapture(event.pointerId)
         update(event.clientX)
@@ -43,9 +53,28 @@ export function BeforeAfter({ before, after, alt, className = "", rounded = "rou
       role="group"
       aria-label={`Before and after comparison for ${alt}`}
     >
-      <img src={after} alt={`${alt}, after completion`} className="absolute inset-0 h-full w-full object-cover" draggable={false} />
+      <img
+        src={after}
+        alt={`${alt}, after completion`}
+        width={1200}
+        height={800}
+        loading={loading}
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover"
+        draggable={false}
+      />
       <div className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${position}%` }} aria-hidden="true">
-        <img src={before} alt="" className="absolute inset-0 h-full max-w-none object-cover" style={{ width: ref.current?.offsetWidth ?? "100%" }} draggable={false} />
+        <img
+          src={before}
+          alt=""
+          width={1200}
+          height={800}
+          loading={loading}
+          decoding="async"
+          className="absolute inset-0 h-full max-w-none object-cover"
+          style={{ width: ref.current?.offsetWidth ?? "100%" }}
+          draggable={false}
+        />
       </div>
 
       <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-[#30261f]/82 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm">Before</span>

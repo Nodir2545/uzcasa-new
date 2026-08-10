@@ -1,13 +1,12 @@
 import {
   services,
-  projects,
   whyChoose,
   steps,
   testimonials,
   contact,
   stats,
 } from "@/lib/content"
-import { BeforeAfter } from "@/components/before-after"
+import { ProofOfWork } from "@/components/proof-of-work"
 import { Phone, Mail, Star, ArrowRight, Check, ShieldCheck } from "lucide-react"
 import { Instagram, Facebook, TikTok } from "@/components/social-icons"
 
@@ -107,27 +106,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="work" className="bg-[#f7f1e7] py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <SectionIntro eyebrow="Proof of work" title="See the care behind every transformation" copy="Drag the handle across each project to compare where we started with the finished result." />
-            <div className="rounded-full border border-[#30261f]/10 bg-[#fffdf8]/65 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#235b57]">Real projects · Real results</div>
-          </div>
-          <div className="mt-14 flex flex-col gap-16 sm:gap-24">
-            {projects.map((project, index) => (
-              <article key={project.title} className="grid items-center gap-7 lg:grid-cols-[1.35fr_0.65fr] lg:gap-14">
-                <BeforeAfter before={project.before} after={project.after} alt={project.title} className={`${index % 2 ? "lg:order-2" : ""} shadow-[0_24px_60px_rgba(48,38,31,0.14)]`} rounded="rounded-[1.5rem]" />
-                <div className={index % 2 ? "lg:order-1" : ""}>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#b85f42]">{project.category}</p>
-                  <h3 className="font-poppins mt-3 text-3xl font-semibold leading-tight tracking-[-0.025em] sm:text-4xl">{project.title}</h3>
-                  <p className="mt-4 text-base leading-7 text-[#6f6258]">{project.blurb}</p>
-                  <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-[#235b57]"><Check className="h-4 w-4" /> Finished with premium materials</div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ProofOfWork />
 
       <section className="py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-10">
