@@ -35,7 +35,7 @@
 - Consumes: no new dependencies
 - Produces: `TrustPoint`, `HomeTrustContent`, `homeTrust`, `HomeProcessStep`, and `homeProcessSteps`
 
-- [ ] **Step 1: Add the approved typed content**
+- [x] **Step 1: Add the approved typed content**
 
 Insert this block immediately after the existing `steps` export and before `Testimonial`:
 
@@ -126,7 +126,7 @@ export const homeProcessSteps: [
 
 Expected: all approved root copy is represented in exact typed tuples, while the existing shared exports remain unchanged.
 
-- [ ] **Step 2: Run the TypeScript check**
+- [x] **Step 2: Run the TypeScript check**
 
 Run:
 
@@ -147,7 +147,7 @@ Expected: exit code `0`.
 - Consumes: `homeTrust` from `lib/content.ts` and the existing Lucide `Check` icon
 - Produces: `WhyChoose`, a root-page Server Component with two promise panels
 
-- [ ] **Step 1: Create the complete component**
+- [x] **Step 1: Create the complete component**
 
 Create `components/why-choose.tsx` with this content:
 
@@ -251,7 +251,7 @@ Expected:
 - Three semantic trust entries per panel
 - No statistics, badges, CTA, image, or client directive
 
-- [ ] **Step 2: Run the TypeScript check**
+- [x] **Step 2: Run the TypeScript check**
 
 Run:
 
@@ -272,7 +272,7 @@ Expected: exit code `0`.
 - Consumes: `homeProcessSteps` from `lib/content.ts`
 - Produces: `HowItWorks`, a root-page Server Component with `id="process"`
 
-- [ ] **Step 1: Create the complete component**
+- [x] **Step 1: Create the complete component**
 
 Create `components/how-it-works.tsx` with this content:
 
@@ -328,7 +328,7 @@ Expected:
 - Two-column tablet and one-column mobile fallbacks without connector lines
 - No cards, motion, or client directive
 
-- [ ] **Step 2: Run the TypeScript check**
+- [x] **Step 2: Run the TypeScript check**
 
 Run:
 
@@ -350,7 +350,7 @@ Expected: exit code `0`.
 - Consumes: `WhyChoose` and `HowItWorks`
 - Produces: the approved root trust and process flow while preserving all unrelated sections and alternate routes
 
-- [ ] **Step 1: Replace the inline root sections**
+- [x] **Step 1: Replace the inline root sections**
 
 Use this import structure at the top of `app/page.tsx`:
 
@@ -376,7 +376,7 @@ Replace the inline trust and process sections between `<ProofOfWork />` and the 
 
 Expected: `app/page.tsx` no longer imports or maps `whyChoose`, `steps`, or `stats`, and every unrelated section remains unchanged.
 
-- [ ] **Step 2: Verify exact scope and unsupported-claim removal**
+- [x] **Step 2: Verify exact scope and unsupported-claim removal**
 
 Run:
 
@@ -393,7 +393,7 @@ Expected:
 - The dash-character scan returns no matches.
 - `git diff --check` returns no output.
 
-- [ ] **Step 3: Run production verification**
+- [x] **Step 3: Run production verification**
 
 Run:
 
@@ -404,7 +404,7 @@ npm run build -- --webpack
 
 Expected: both commands exit with code `0`, and the build lists `/`, `/warm`, and `/bold` as successfully generated routes.
 
-- [ ] **Step 4: Review required breakpoints and routes**
+- [x] **Step 4: Review required breakpoints and routes**
 
 Run the production server and use the in-app browser to verify:
 
@@ -419,7 +419,7 @@ Run the production server and use the in-app browser to verify:
 
 Expected: every breakpoint, content check, and route satisfies the approved specification.
 
-- [ ] **Step 5: Mark the plan complete and commit the implementation**
+- [x] **Step 5: Mark the plan complete and commit the implementation**
 
 Change each task checkbox in this plan from `[ ]` to `[x]`, then run:
 

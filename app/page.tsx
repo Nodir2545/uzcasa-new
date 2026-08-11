@@ -1,33 +1,11 @@
-import {
-  whyChoose,
-  steps,
-  testimonials,
-  contact,
-  stats,
-} from "@/lib/content"
+import { testimonials, contact } from "@/lib/content"
 import { HomeHero } from "@/components/home-hero"
 import { ServicesSection } from "@/components/services-section"
 import { ProofOfWork } from "@/components/proof-of-work"
-import { Phone, Mail, Star, ArrowRight, Check } from "lucide-react"
+import { WhyChoose } from "@/components/why-choose"
+import { HowItWorks } from "@/components/how-it-works"
+import { Phone, Mail, Star, ArrowRight } from "lucide-react"
 import { Instagram, Facebook, TikTok } from "@/components/social-icons"
-
-const palette = {
-  cream: "#f7f1e7",
-  paper: "#fffdf8",
-  terracotta: "#b85f42",
-  teal: "#235b57",
-  ink: "#30261f",
-}
-
-const SectionIntro = ({ eyebrow, title, copy }: { eyebrow: string; title: string; copy?: string }) => (
-  <div className="max-w-2xl">
-    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#b85f42]">{eyebrow}</p>
-    <h2 className="font-poppins mt-4 text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#30261f] sm:text-5xl">
-      {title}
-    </h2>
-    {copy && <p className="mt-5 max-w-xl text-base leading-7 text-[#6f6258]">{copy}</p>}
-  </div>
-)
 
 export default function HomePage() {
   return (
@@ -56,34 +34,9 @@ export default function HomePage() {
 
       <ProofOfWork />
 
-      <section className="py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-10">
-          <div>
-            <SectionIntro eyebrow="Why UZCASA" title="Good work starts with trust" copy="We care for your property as if it were our own—from the first walkthrough to the final clean-up." />
-            <div className="mt-9 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-[#30261f]/10 pt-8">
-              {stats.map((stat) => <div key={stat.label}><p className="font-poppins text-3xl font-semibold text-[#235b57] sm:text-4xl">{stat.value}</p><p className="mt-1 text-sm leading-5 text-[#6f6258]">{stat.label}</p></div>)}
-            </div>
-          </div>
-          <div className="grid gap-px overflow-hidden rounded-3xl border border-[#30261f]/8 bg-[#30261f]/8 sm:grid-cols-2">
-            {whyChoose.map((item) => (
-              <article key={item.title} className="bg-[#fffdf8] p-7">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#b85f42]/10 text-[#b85f42]"><Check className="h-4 w-4" /></span>
-                <h3 className="mt-5 font-semibold">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#6f6258]">{item.description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <WhyChoose />
 
-      <section id="process" className="bg-[#235b57] py-20 text-[#fffdf8] sm:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="max-w-2xl"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e8b39f]">A simple process</p><h2 className="font-poppins mt-4 text-balance text-4xl font-semibold leading-tight tracking-[-0.025em] sm:text-5xl">Clear from first conversation to final walkthrough</h2></div>
-          <ol className="mt-12 grid gap-8 border-t border-[#fffdf8]/15 pt-10 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((step) => <li key={step.step}><p className="text-xs font-semibold tracking-[0.18em] text-[#e8b39f]">{step.step}</p><h3 className="font-poppins mt-5 text-2xl font-semibold">{step.title}</h3><p className="mt-3 text-sm leading-6 text-[#fffdf8]/68">{step.description}</p></li>)}
-          </ol>
-        </div>
-      </section>
+      <HowItWorks />
 
       <section id="reviews" className="py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">

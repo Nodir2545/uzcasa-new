@@ -270,6 +270,89 @@ export const steps: { step: string; title: string; description: string }[] = [
   },
 ]
 
+export type TrustPoint = {
+  title: string
+  description: string
+}
+
+export type HomeTrustContent = {
+  craftsmanship: [TrustPoint, TrustPoint, TrustPoint]
+  service: [TrustPoint, TrustPoint, TrustPoint]
+}
+
+export const homeTrust: HomeTrustContent = {
+  craftsmanship: [
+    {
+      title: "Quality Workmanship",
+      description:
+        "Careful preparation and solid finishes designed to look right and hold up.",
+    },
+    {
+      title: "Attention to Detail",
+      description:
+        "Edges, surfaces, and final touch-ups receive the same close care.",
+    },
+    {
+      title: "Clean & Respectful Work",
+      description:
+        "We protect your space, work neatly, and clean up when the job is done.",
+    },
+  ],
+  service: [
+    {
+      title: "Reliable Communication",
+      description:
+        "Clear updates keep you informed before, during, and after the work.",
+    },
+    {
+      title: "Flexible Maintenance Services",
+      description:
+        "One trusted team can handle painting, repairs, upkeep, and smaller home projects.",
+    },
+    {
+      title: "Customer Satisfaction",
+      description:
+        "We review the finished work with you and address any final details.",
+    },
+  ],
+}
+
+export type HomeProcessStep = {
+  step: string
+  title: string
+  description: string
+}
+
+export const homeProcessSteps: [
+  HomeProcessStep,
+  HomeProcessStep,
+  HomeProcessStep,
+  HomeProcessStep,
+] = [
+  {
+    step: "1",
+    title: "Contact Us",
+    description: "Tell us what your home needs and ask any questions.",
+  },
+  {
+    step: "2",
+    title: "Get a Free Estimate",
+    description:
+      "We review the work and provide a clear, no-obligation estimate.",
+  },
+  {
+    step: "3",
+    title: "Schedule the Work",
+    description: "Choose a time that works, then we confirm the plan.",
+  },
+  {
+    step: "4",
+    title: "Enjoy the Finished Result",
+    description:
+      "We complete the work, clean up, and review the result with you.",
+  },
+]
+
 export type Testimonial = {
   quote: string
   name: string
