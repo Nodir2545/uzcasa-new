@@ -5,7 +5,8 @@ import { ProofOfWork } from "@/components/proof-of-work"
 import { WhyChoose } from "@/components/why-choose"
 import { HowItWorks } from "@/components/how-it-works"
 import { HomeTestimonials } from "@/components/home-testimonials"
-import { Phone, Mail, ArrowRight } from "lucide-react"
+import { HomeContact } from "@/components/home-contact"
+import { ArrowRight } from "lucide-react"
 import { Instagram, Facebook, TikTok } from "@/components/social-icons"
 
 export default function HomePage() {
@@ -41,30 +42,7 @@ export default function HomePage() {
 
       <HomeTestimonials />
 
-      <section id="contact" className="px-5 pb-5 sm:px-8 sm:pb-8">
-        <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#30261f] text-[#fffdf8]">
-          <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="p-7 sm:p-12 lg:p-14">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e8b39f]">Start your project</p>
-              <h2 className="font-poppins mt-4 text-balance text-4xl font-semibold leading-tight tracking-[-0.025em] sm:text-5xl">Let’s make your home feel cared for.</h2>
-              <p className="mt-5 max-w-md text-base leading-7 text-[#fffdf8]/62">Tell us what you have in mind. We’ll respond with clear next steps and a free, no-obligation quote.</p>
-              <div className="mt-8 flex flex-col gap-4 text-sm">
-                <a href={contact.phoneHref} className="flex items-center gap-3 hover:text-[#e8b39f]"><Phone className="h-5 w-5 text-[#e8b39f]" />{contact.phone}</a>
-                <a href={contact.emailHref} className="flex items-center gap-3 hover:text-[#e8b39f]"><Mail className="h-5 w-5 text-[#e8b39f]" />{contact.email}</a>
-              </div>
-            </div>
-            <form className="m-2 rounded-[1.5rem] bg-[#fffdf8] p-6 text-[#30261f] sm:m-3 sm:p-9" aria-label="Free quote request">
-              <div className="grid gap-5 sm:grid-cols-2">
-                <label className="grid gap-2 text-sm font-semibold">Name<input required type="text" autoComplete="name" className="min-h-12 rounded-xl border border-[#30261f]/12 bg-white px-4 font-normal outline-none transition-shadow focus:border-[#235b57] focus:ring-3 focus:ring-[#235b57]/10" placeholder="Your name" /></label>
-                <label className="grid gap-2 text-sm font-semibold">Phone<input required type="tel" autoComplete="tel" className="min-h-12 rounded-xl border border-[#30261f]/12 bg-white px-4 font-normal outline-none transition-shadow focus:border-[#235b57] focus:ring-3 focus:ring-[#235b57]/10" placeholder="(555) 000-0000" /></label>
-                <label className="grid gap-2 text-sm font-semibold sm:col-span-2">Email<input type="email" autoComplete="email" className="min-h-12 rounded-xl border border-[#30261f]/12 bg-white px-4 font-normal outline-none transition-shadow focus:border-[#235b57] focus:ring-3 focus:ring-[#235b57]/10" placeholder="you@example.com" /></label>
-                <label className="grid gap-2 text-sm font-semibold sm:col-span-2">How can we help?<textarea rows={4} className="rounded-xl border border-[#30261f]/12 bg-white px-4 py-3 font-normal outline-none transition-shadow focus:border-[#235b57] focus:ring-3 focus:ring-[#235b57]/10" placeholder="Tell us about your project" /></label>
-                <button type="submit" className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl bg-[#b85f42] px-6 font-semibold text-white transition-colors hover:bg-[#a65138] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b85f42] sm:col-span-2">Request my free quote <ArrowRight className="h-4 w-4" /></button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </section>
+      <HomeContact />
 
       <footer className="bg-[#fffdf8] py-9">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-5 text-center text-sm text-[#6f6258] sm:px-8 md:flex-row md:text-left lg:px-10">

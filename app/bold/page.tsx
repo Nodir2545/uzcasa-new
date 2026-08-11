@@ -252,9 +252,6 @@ export default function BoldPage() {
                   <a href={contact.emailHref} className="flex items-center gap-3 hover:opacity-70">
                     <Mail className="h-5 w-5" /> {contact.email}
                   </a>
-                  <a href={contact.gmailHref} className="flex items-center gap-3 hover:opacity-70">
-                    <Mail className="h-5 w-5" /> {contact.gmail}
-                  </a>
                 </div>
                 <div className="mt-8 flex gap-3">
                   {[
