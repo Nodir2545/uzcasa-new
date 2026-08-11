@@ -156,7 +156,7 @@ Preserve the existing `whyChoose`, `steps`, and `stats` exports byte-for-byte be
 
 Replace only the inline root trust and process sections with `<WhyChoose />` and `<HowItWorks />`.
 
-Remove the root page's direct imports of `whyChoose`, `steps`, and `stats`. Remove the root page's unused Check icon import after the inline trust section is deleted. Preserve `SectionIntro` because other root sections still use it.
+Remove the root page's direct imports of `whyChoose`, `steps`, and `stats`. Remove the root page's unused Check icon import after the inline trust section is deleted. Also remove the root-only `SectionIntro` helper and `palette` constant because no remaining root section uses them.
 
 ## Responsive Behavior
 
