@@ -3,6 +3,7 @@
 import {
   useCallback,
   useEffect,
+  useRef,
   useState,
   type CSSProperties,
   type FocusEvent as ReactFocusEvent,
@@ -179,6 +180,7 @@ export function TestimonialCarousel({
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
   const [motionOverride, setMotionOverride] = useState(false)
   const [announcement, setAnnouncement] = useState("")
+  const pointerInputRef = useRef(false)
 
   const total = reviews.length
   const preferencePaused = prefersReducedMotion && !motionOverride
@@ -313,6 +315,22 @@ export function TestimonialCarousel({
     setManualPaused(true)
   }
 
+  const handleFocus = () => {
+    if (!pointerInputRef.current) {
+      setFocusWithin(true)
+    }
+  }
+
+  const handlePointerStart = () => {
+    pointerInputRef.current = true
+    setPointerInteracting(true)
+  }
+
+  const handlePointerEnd = () => {
+    pointerInputRef.current = false
+    setPointerInteracting(false)
+  }
+
   const handleBlur = (event: ReactFocusEvent<HTMLDivElement>) => {
     if (
       !event.currentTarget.contains(event.relatedTarget as Node | null)
@@ -336,11 +354,11 @@ export function TestimonialCarousel({
       aria-label="Customer project reviews"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onFocusCapture={() => setFocusWithin(true)}
+      onFocusCapture={handleFocus}
       onBlurCapture={handleBlur}
-      onPointerDownCapture={() => setPointerInteracting(true)}
-      onPointerUpCapture={() => setPointerInteracting(false)}
-      onPointerCancelCapture={() => setPointerInteracting(false)}
+      onPointerDownCapture={handlePointerStart}
+      onPointerUpCapture={handlePointerEnd}
+      onPointerCancelCapture={handlePointerEnd}
     >
       <div className="relative overflow-hidden py-7 sm:py-9">
         <div className="relative mx-auto lg:w-[calc(100%-10rem)]">
@@ -435,4 +453,3 @@ export function TestimonialCarousel({
     </div>
   )
 }
-
