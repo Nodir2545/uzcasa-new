@@ -11,6 +11,8 @@ type Props = {
   rounded?: string
   aspectClassName?: string
   loading?: "eager" | "lazy"
+  onInteractionStart?: () => void
+  onInteractionEnd?: () => void
 }
 
 export function BeforeAfter({
@@ -21,6 +23,8 @@ export function BeforeAfter({
   rounded = "rounded-2xl",
   aspectClassName = "aspect-[4/3]",
   loading = "lazy",
+  onInteractionStart,
+  onInteractionEnd,
 }: Props) {
   const [position, setPosition] = useState(50)
   const ref = useRef<HTMLDivElement>(null)
@@ -46,10 +50,14 @@ export function BeforeAfter({
       ref={ref}
       className={`group relative w-full touch-pan-y select-none overflow-hidden bg-[#d9cbbd] ${aspectClassName} ${rounded} ${className}`}
       onPointerDown={(event) => {
+        onInteractionStart?.()
         event.currentTarget.setPointerCapture(event.pointerId)
         update(event.clientX)
       }}
       onPointerMove={handlePointer}
+      onPointerUp={() => onInteractionEnd?.()}
+      onPointerCancel={() => onInteractionEnd?.()}
+      onLostPointerCapture={() => onInteractionEnd?.()}
       role="group"
       aria-label={`Before and after comparison for ${alt}`}
     >
