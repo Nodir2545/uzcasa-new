@@ -30,7 +30,7 @@
 - Consumes: existing `BeforeAfter` props and pointer-capture behavior.
 - Produces: optional `onInteractionStart?: () => void` and `onInteractionEnd?: () => void` props. Existing consumers require no changes.
 
-- [ ] **Step 1: Confirm the callback contract is absent**
+- [x] **Step 1: Confirm the callback contract is absent**
 
 Run:
 
@@ -40,7 +40,7 @@ rg -n "onInteractionStart|onInteractionEnd" components/before-after.tsx
 
 Expected: no matches.
 
-- [ ] **Step 2: Add the optional props and destructuring**
+- [x] **Step 2: Add the optional props and destructuring**
 
 Change the prop type and component parameters to:
 
@@ -70,7 +70,7 @@ export function BeforeAfter({
 }: Props) {
 ```
 
-- [ ] **Step 3: Report the complete pointer lifecycle**
+- [x] **Step 3: Report the complete pointer lifecycle**
 
 Replace the comparison wrapper's pointer handlers with:
 
@@ -88,7 +88,7 @@ onLostPointerCapture={() => onInteractionEnd?.()}
 
 The duplicate end notification that can occur when pointer-up is followed by lost capture is safe because the carousel stores a boolean pause state.
 
-- [ ] **Step 4: Verify the shared component still type-checks**
+- [x] **Step 4: Verify the shared component still type-checks**
 
 Run:
 
@@ -98,7 +98,7 @@ Run:
 
 Expected: exit code 0.
 
-- [ ] **Step 5: Commit the focused contract**
+- [x] **Step 5: Commit the focused contract**
 
 Run:
 
@@ -120,7 +120,7 @@ Expected: one commit modifying only `components/before-after.tsx`.
 - Consumes: `BeforeAfter` interaction callbacks from Task 1 and `HomeTestimonial` content.
 - Produces: one active accessible slide plus an optional `data-carousel-layer="outgoing"` visual layer during a 420-millisecond transition.
 
-- [ ] **Step 1: Replace the serial transition types and style helper**
+- [x] **Step 1: Replace the serial transition types and style helper**
 
 Remove `TransitionPhase`, `getSlideStyle`, and the 260-millisecond constant. Keep `Direction` and add:
 
@@ -168,7 +168,7 @@ type PointerEvent as ReactPointerEvent,
 
 Expected: both layers have their transition property from their first render, then a later animation-frame state change updates only transform and opacity.
 
-- [ ] **Step 2: Let previews dim without disappearing**
+- [x] **Step 2: Let previews dim without disappearing**
 
 Add a `dimmed` prop to `ReviewPreview` and replace its fixed opacity class:
 
@@ -194,7 +194,7 @@ position
 
 Expected: previews remain mounted through the overlap and fade from 0.55 to 0.38 opacity instead of vanishing.
 
-- [ ] **Step 3: Make `ReviewSlide` distinguish active and outgoing layers**
+- [x] **Step 3: Make `ReviewSlide` distinguish active and outgoing layers**
 
 Replace the `style` prop with these props:
 
@@ -247,9 +247,15 @@ onInteractionStart={onComparisonInteractionStart}
 onInteractionEnd={onComparisonInteractionEnd}
 ```
 
+Use responsive minimum heights on the quote panel so all three sample reviews keep the same card height at narrow widths:
+
+```tsx
+className="flex min-h-[27.5rem] flex-col justify-between bg-[#235b57] p-7 text-[#fffdf8] min-[340px]:min-h-[25.5rem] min-[375px]:min-h-[23.5rem] sm:min-h-[19rem] sm:p-9 lg:min-h-full lg:p-10"
+```
+
 Expected: the outgoing visual card is hidden from assistive technology and removed from focus order by native `inert`; only the incoming/current card exposes slide semantics.
 
-- [ ] **Step 4: Replace phase state with bounded overlap state**
+- [x] **Step 4: Replace phase state with bounded overlap state**
 
 Use these transition and interaction states:
 
@@ -283,7 +289,7 @@ const autoplayPaused =
 
 Remove `pendingIndex`, `phase`, and `pointerInteracting`.
 
-- [ ] **Step 5: Add the two-frame transition lifecycle**
+- [x] **Step 5: Add the two-frame transition lifecycle**
 
 Replace the phase effect with:
 
@@ -318,7 +324,7 @@ useEffect(() => {
 
 Expected: initial incoming/outgoing styles paint once before `transitionReady` triggers the 420-millisecond animation.
 
-- [ ] **Step 6: Make navigation promote the target immediately and keep the old card transiently**
+- [x] **Step 6: Make navigation promote the target immediately and keep the old card transiently**
 
 Replace `navigate` with:
 
@@ -362,7 +368,7 @@ const navigate = useCallback(
 
 Expected: reduced-motion users never receive decorative movement, even after explicit Play enables automatic progression.
 
-- [ ] **Step 7: Preserve a complete autoplay interval after every pause**
+- [x] **Step 7: Preserve a complete autoplay interval after every pause**
 
 Keep the timeout-based autoplay effect, updating only its dependencies through the new `autoplayPaused` and `navigate` values:
 
@@ -380,7 +386,7 @@ useEffect(() => {
 
 Every change to hover, focus, comparison interaction, visibility, manual pause, or transition state cleans up the existing timeout. When all conditions clear, the effect creates a new timeout for the full `intervalMs` value.
 
-- [ ] **Step 8: Separate input modality tracking from comparison pause state**
+- [x] **Step 8: Separate input modality tracking from comparison pause state**
 
 Use these pointer handlers for focus-modality detection only:
 
@@ -424,7 +430,7 @@ onComparisonInteractionStart={() => setComparisonInteracting(true)}
 onComparisonInteractionEnd={() => setComparisonInteracting(false)}
 ```
 
-- [ ] **Step 9: Render stable overlapping layers in one grid cell**
+- [x] **Step 9: Render stable overlapping layers in one grid cell**
 
 Derive preview indices from the outgoing review during motion so the peeks do not swap until the overlap ends:
 
@@ -500,7 +506,7 @@ Replace the current preview and slide block with:
 
 Change every control's disabled expression from `phase !== "idle"` to `transitioning`.
 
-- [ ] **Step 10: Run implementation checks**
+- [x] **Step 10: Run implementation checks**
 
 Run:
 
@@ -518,7 +524,7 @@ Expected:
 - The obsolete state search returns no matches.
 - `git diff --check` exits 0.
 
-- [ ] **Step 11: Commit the motion refinement**
+- [x] **Step 11: Commit the motion refinement**
 
 Run:
 
@@ -540,7 +546,7 @@ Expected: one commit modifying only `components/testimonial-carousel.tsx`.
 - Validates: the approved motion spec, existing homepage integration, shared comparison compatibility, and alternate-route isolation.
 - Leaves: the production preview running at `http://127.0.0.1:3011/#reviews`.
 
-- [ ] **Step 1: Start the final production preview**
+- [x] **Step 1: Start the final production preview**
 
 Run:
 
@@ -550,7 +556,7 @@ npm run start -- --hostname 127.0.0.1 --port 3011
 
 Expected: Next.js reports Ready at `http://127.0.0.1:3011`.
 
-- [ ] **Step 2: Prove the overlapping transition structure and timing**
+- [x] **Step 2: Prove the overlapping transition structure and timing**
 
 At 1280 by 900, reload `/#reviews`, click Next, and inspect at three points:
 
@@ -562,7 +568,7 @@ Repeat with Previous and one progress dot. Let autoplay advance once and confirm
 
 Expected: no midpoint blank state, serial snap, height jump, or disappearing desktop peeks.
 
-- [ ] **Step 3: Prove the comparison pause and fresh-interval behavior**
+- [x] **Step 3: Prove the comparison pause and fresh-interval behavior**
 
 Use the browser to verify:
 
@@ -576,7 +582,7 @@ Use the browser to verify:
 
 Expected: hover, explicit comparison interaction, and keyboard focus each hold autoplay; resumption always starts a complete interval.
 
-- [ ] **Step 4: Verify manual pause, visibility, and reduced motion**
+- [x] **Step 4: Verify manual pause, visibility, and reduced motion**
 
 Confirm:
 
@@ -588,7 +594,7 @@ Confirm:
 
 Expected: the previous accessibility safeguards remain intact and explicit Play never restores decorative motion under reduced motion.
 
-- [ ] **Step 5: Verify responsive and regression scope**
+- [x] **Step 5: Verify responsive and regression scope**
 
 Check:
 
@@ -601,7 +607,7 @@ Check:
 
 Expected: no visual or behavioral regressions outside the requested refinement.
 
-- [ ] **Step 6: Complete the checklist and final audit**
+- [x] **Step 6: Complete the checklist and final audit**
 
 After every prior step passes, change every checkbox in this plan from `[ ]` to `[x]`, then run:
 
@@ -615,7 +621,7 @@ git log --oneline -6
 
 Expected: all checks pass; after removing build-generated `next-env.d.ts` if it is untracked, only this plan is modified.
 
-- [ ] **Step 7: Commit the completed plan**
+- [x] **Step 7: Commit the completed plan**
 
 Run:
 
