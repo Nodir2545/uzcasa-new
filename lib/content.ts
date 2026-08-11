@@ -353,6 +353,73 @@ export const homeProcessSteps: [
   },
 ]
 
+export type HomeTestimonial = {
+  id: string
+  quote: string
+  name: string
+  service: string
+  rating: 1 | 2 | 3 | 4 | 5
+  before: string
+  after: string
+  alt: string
+  sourceUrl?: string
+}
+
+export type HomeTestimonialsContent = {
+  heading: string
+  description: string
+  disclaimer: string
+  reviews: [HomeTestimonial, HomeTestimonial, HomeTestimonial]
+  google: {
+    reviewsUrl?: string
+    writeReviewUrl?: string
+  }
+}
+
+export const homeTestimonials: HomeTestimonialsContent = {
+  heading: "Homeowners notice the care",
+  description:
+    "Each review connects a homeowner's experience to the before-and-after result from that same project.",
+  disclaimer:
+    "Sample review content and representative project imagery. Replace with verified reviews and matched photos before launch.",
+  reviews: [
+    {
+      id: "exterior-painting",
+      quote:
+        "The siding and trim came out clean and even. They kept us updated, protected the plants, and cleaned up each afternoon.",
+      name: "Elena M.",
+      service: "Exterior Painting",
+      rating: 5,
+      before: "/portfolio/placeholders/exterior-feature-before.webp",
+      after: "/portfolio/placeholders/exterior-feature-after.webp",
+      alt: "Representative exterior painting transformation of a craftsman home",
+    },
+    {
+      id: "drywall-repair",
+      quote:
+        "The drywall patches blend into the wall much better than I expected. They arrived when promised and left the room ready to use.",
+      name: "Marcus T.",
+      service: "Drywall Repair",
+      rating: 5,
+      before: "/portfolio/interior-before.png",
+      after: "/portfolio/interior-after.png",
+      alt: "Representative drywall repair and interior repaint transformation",
+    },
+    {
+      id: "maintenance",
+      quote:
+        "They worked through our pressure washing and maintenance list carefully, explained what needed attention, and completed everything we discussed.",
+      name: "Priya S.",
+      service: "Pressure Washing & Maintenance",
+      rating: 5,
+      before: "/portfolio/driveway-before.png",
+      after: "/portfolio/driveway-after.png",
+      alt: "Representative pressure washing transformation of a residential driveway",
+    },
+  ],
+  google: {},
+}
+
 export type Testimonial = {
   quote: string
   name: string
