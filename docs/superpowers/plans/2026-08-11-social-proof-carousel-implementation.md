@@ -34,7 +34,7 @@
 - Preserves: existing Testimonial and testimonials declarations without edits
 - Consumers: components/testimonial-carousel.tsx and components/home-testimonials.tsx
 
-- [ ] **Step 1: Confirm the root-specific data does not exist**
+- [x] **Step 1: Confirm the root-specific data does not exist**
 
 Run:
 
@@ -44,7 +44,7 @@ rg -n "HomeTestimonial|homeTestimonials" lib/content.ts
 
 Expected: no matches and exit code 1.
 
-- [ ] **Step 2: Add the exact typed content**
+- [x] **Step 2: Add the exact typed content**
 
 Insert this block immediately before export type Testimonial:
 
@@ -119,7 +119,7 @@ export const homeTestimonials: HomeTestimonialsContent = {
 
 Expected: the new content contains all requested topics across three concise reviews and both Google URLs remain absent.
 
-- [ ] **Step 3: Run the source checks**
+- [x] **Step 3: Run the source checks**
 
 Run:
 
@@ -131,7 +131,7 @@ git diff --check
 
 Expected: TypeScript exits 0, both shared declarations remain present, and the diff check is empty.
 
-- [ ] **Step 4: Commit the content boundary**
+- [x] **Step 4: Commit the content boundary**
 
 Run:
 
@@ -154,7 +154,7 @@ Expected: one commit containing only the root-specific content addition.
 - Changes: touch action from blocking every touch gesture to reserving horizontal comparison dragging while allowing vertical page scrolling
 - Consumers: ProofOfWork and the new testimonial carousel
 
-- [ ] **Step 1: Confirm the current touch behavior**
+- [x] **Step 1: Confirm the current touch behavior**
 
 Run:
 
@@ -164,7 +164,7 @@ rg -n "touch-none|touch-pan-y" components/before-after.tsx
 
 Expected: one touch-none match and no touch-pan-y match.
 
-- [ ] **Step 2: Apply the exact class change**
+- [x] **Step 2: Apply the exact class change**
 
 Replace:
 
@@ -180,7 +180,7 @@ className={`group relative w-full touch-pan-y select-none overflow-hidden bg-[#d
 
 Expected: no prop, markup, image, slider, keyboard, or visual change beyond the touch-action utility.
 
-- [ ] **Step 3: Verify the comparison still compiles**
+- [x] **Step 3: Verify the comparison still compiles**
 
 Run:
 
@@ -192,7 +192,7 @@ git diff --check
 
 Expected: TypeScript exits 0 and the file contains exactly one touch-pan-y match.
 
-- [ ] **Step 4: Commit the focused compatibility change**
+- [x] **Step 4: Commit the focused compatibility change**
 
 Run:
 
@@ -216,7 +216,7 @@ Expected: one single-line implementation commit.
 - Reuses: BeforeAfter
 - Behavior: 7-second autoplay, previous/next/dot navigation, pause/play, interaction pauses, reduced-motion start state, document visibility handling, and transform-only slide transitions
 
-- [ ] **Step 1: Confirm the component is absent**
+- [x] **Step 1: Confirm the component is absent**
 
 Run:
 
@@ -226,7 +226,7 @@ test -f components/testimonial-carousel.tsx
 
 Expected: exit code 1.
 
-- [ ] **Step 2: Create the complete Client Component**
+- [x] **Step 2: Create the complete Client Component**
 
 Create components/testimonial-carousel.tsx with:
 
@@ -672,7 +672,7 @@ export function TestimonialCarousel({
 
 Expected: the component contains no third-party carousel import, no scroll listener, and only one interval-style timeout for autoplay.
 
-- [ ] **Step 3: Run static and TypeScript checks**
+- [x] **Step 3: Run static and TypeScript checks**
 
 Run:
 
@@ -685,7 +685,7 @@ git diff --check
 
 Expected: TypeScript exits 0; the forbidden dependency and scroll scan has no matches; the required behavior scan finds all expected hooks and labels.
 
-- [ ] **Step 4: Commit the carousel component**
+- [x] **Step 4: Commit the carousel component**
 
 Run:
 
@@ -709,7 +709,7 @@ Expected: the commit creates only the Client Component.
 - Produces: HomeTestimonials
 - Preserves: every root section outside id="reviews", plus /warm and /bold
 
-- [ ] **Step 1: Confirm the root still uses the inline testimonial grid**
+- [x] **Step 1: Confirm the root still uses the inline testimonial grid**
 
 Run:
 
@@ -719,7 +719,7 @@ rg -n "testimonials|HomeTestimonials|id=.reviews.|Homeowners notice the differen
 
 Expected: direct testimonials import and the inline reviews section are present; HomeTestimonials is absent.
 
-- [ ] **Step 2: Create the complete Server Component**
+- [x] **Step 2: Create the complete Server Component**
 
 Create components/home-testimonials.tsx with:
 
@@ -793,7 +793,7 @@ export function HomeTestimonials() {
 
 Expected: the section has no eyebrow, keeps id="reviews", and hides the Google action group when both URLs are absent.
 
-- [ ] **Step 3: Replace only the root inline testimonial section**
+- [x] **Step 3: Replace only the root inline testimonial section**
 
 Change the imports at the top of app/page.tsx to:
 
@@ -817,7 +817,7 @@ Replace the complete inline section beginning with section id="reviews" and endi
 
 Expected: app/page.tsx no longer imports testimonials or Star and every surrounding section is byte-for-byte unchanged.
 
-- [ ] **Step 4: Run integration and scope checks**
+- [x] **Step 4: Run integration and scope checks**
 
 Run:
 
@@ -831,7 +831,7 @@ git diff --check
 
 Expected: TypeScript and production build exit 0; the root uses HomeTestimonials once; shared placeholder imports are absent from app/page.tsx; the dash scan and diff check are empty; the build generates /, /warm, and /bold.
 
-- [ ] **Step 5: Commit root integration**
+- [x] **Step 5: Commit root integration**
 
 Run:
 
@@ -854,7 +854,7 @@ Expected: the commit creates the Server Component and replaces only the root inl
 - Validates: every requirement in the approved design specification
 - Leaves: google as an empty object in committed production content
 
-- [ ] **Step 1: Start the production preview**
+- [x] **Step 1: Start the production preview**
 
 Run:
 
@@ -864,7 +864,7 @@ npm run start -- --hostname 127.0.0.1 --port 3011
 
 Expected: Next.js reports Ready at http://127.0.0.1:3011.
 
-- [ ] **Step 2: Verify the root DOM and automatic behavior**
+- [x] **Step 2: Verify the root DOM and automatic behavior**
 
 At 1280 by 800 in the in-app browser, open http://127.0.0.1:3011/#reviews and verify:
 
@@ -884,7 +884,7 @@ At 1280 by 800 in the in-app browser, open http://127.0.0.1:3011/#reviews and ve
 
 Expected: every check passes.
 
-- [ ] **Step 3: Verify pause conditions and reduced-motion code path**
+- [x] **Step 3: Verify pause conditions and reduced-motion code path**
 
 Use the browser and source evidence together:
 
@@ -897,7 +897,7 @@ Use the browser and source evidence together:
 
 Expected: runtime pause conditions pass and the reduced-motion branch is directly supported by the implemented state and effect logic.
 
-- [ ] **Step 4: Verify responsive layouts**
+- [x] **Step 4: Verify responsive layouts**
 
 Review the root section at:
 
@@ -907,7 +907,7 @@ Review the root section at:
 
 Expected: document scrollWidth equals innerWidth at all three sizes.
 
-- [ ] **Step 5: Verify the existing portfolio and alternate routes**
+- [x] **Step 5: Verify the existing portfolio and alternate routes**
 
 Check:
 
@@ -918,7 +918,7 @@ Check:
 
 Expected: the shared BeforeAfter change introduces no regression and alternate routes retain their existing content.
 
-- [ ] **Step 6: Exercise both future Google actions, then restore production data**
+- [x] **Step 6: Exercise both future Google actions, then restore production data**
 
 Temporarily change the content block to:
 
@@ -947,7 +947,7 @@ git diff --check
 
 Expected: both temporary actions were proven, the final build passes, and neither action appears in the final root DOM.
 
-- [ ] **Step 7: Complete the implementation plan and final commit audit**
+- [x] **Step 7: Complete the implementation plan and final commit audit**
 
 Change every checkbox in this plan from [ ] to [x], then run:
 
