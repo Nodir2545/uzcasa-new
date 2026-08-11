@@ -31,7 +31,7 @@
 - Produces: verified `contact` values consumed by the hero, root contact section, footer, `/warm`, and `/bold`.
 - Produces: `HomeContactContent` and `homeContact` for the root contact section.
 
-- [ ] **Step 1: Prove the invented contact values are currently present**
+- [x] **Step 1: Prove the invented contact values are currently present**
 
 Run:
 
@@ -41,7 +41,7 @@ rg -n '\(555\)|hello@uzcasa\.com|uzcasa\.services@gmail\.com|https://instagram\.
 
 Expected: matches in the existing `contact` block and the root phone input placeholder.
 
-- [ ] **Step 2: Add typed root contact copy and verified contact values**
+- [x] **Step 2: Add typed root contact copy and verified contact values**
 
 Replace the existing `contact` block and add the root-specific content immediately above it:
 
@@ -76,7 +76,7 @@ export const contact = {
 }
 ```
 
-- [ ] **Step 3: Verify the content boundary compiles and old values are absent**
+- [x] **Step 3: Verify the content boundary compiles and old values are absent**
 
 Run:
 
@@ -87,7 +87,7 @@ rg -n '\(555\)|hello@uzcasa\.com|uzcasa\.services@gmail\.com|https://instagram\.
 
 Expected: TypeScript exits 0 and the old-value search returns no matches.
 
-- [ ] **Step 4: Commit verified contact content**
+- [x] **Step 4: Commit verified contact content**
 
 Run:
 
@@ -110,7 +110,7 @@ Expected: one focused content commit.
 - Produces: `QuoteRequest` and `buildQuoteMailto(recipient: string, request: QuoteRequest): string`.
 - Consumed by: `components/quote-email-form.tsx` in Task 3.
 
-- [ ] **Step 1: Write the failing built-in Node tests**
+- [x] **Step 1: Write the failing built-in Node tests**
 
 Create `tests/quote-email.test.mjs`:
 
@@ -172,7 +172,7 @@ test("buildQuoteMailto labels a missing optional email", () => {
 })
 ```
 
-- [ ] **Step 2: Run the tests and verify the module is missing**
+- [x] **Step 2: Run the tests and verify the module is missing**
 
 Run:
 
@@ -182,7 +182,7 @@ node --experimental-strip-types --test tests/quote-email.test.mjs
 
 Expected: FAIL with `ERR_MODULE_NOT_FOUND` for `lib/quote-email.ts`.
 
-- [ ] **Step 3: Implement the pure utility**
+- [x] **Step 3: Implement the pure utility**
 
 Create `lib/quote-email.ts`:
 
@@ -225,7 +225,7 @@ export function buildQuoteMailto(
 }
 ```
 
-- [ ] **Step 4: Run the unit and TypeScript checks**
+- [x] **Step 4: Run the unit and TypeScript checks**
 
 Run:
 
@@ -236,7 +236,7 @@ node --experimental-strip-types --test tests/quote-email.test.mjs
 
 Expected: two Node subtests pass and TypeScript exits 0.
 
-- [ ] **Step 5: Commit the tested mail-draft builder**
+- [x] **Step 5: Commit the tested mail-draft builder**
 
 Run:
 
@@ -262,7 +262,7 @@ Expected: one commit containing only the pure utility and its tests.
 - Consumes: `buildQuoteMailto`, `contact`, `homeContact`, existing Lucide icons, and existing social icon components.
 - Produces: `QuoteEmailForm({ recipient, note })` and `HomeContact()`.
 
-- [ ] **Step 1: Create the quote email form Client Component**
+- [x] **Step 1: Create the quote email form Client Component**
 
 Create `components/quote-email-form.tsx`:
 
@@ -367,7 +367,7 @@ export function QuoteEmailForm({ recipient, note }: Props) {
 }
 ```
 
-- [ ] **Step 2: Create the root contact Server Component**
+- [x] **Step 2: Create the root contact Server Component**
 
 Create `components/home-contact.tsx`:
 
@@ -455,7 +455,7 @@ export function HomeContact() {
 }
 ```
 
-- [ ] **Step 3: Replace only the inline root contact section**
+- [x] **Step 3: Replace only the inline root contact section**
 
 In `app/page.tsx`:
 
@@ -481,7 +481,7 @@ Keep the `contact` and social-icon imports because the existing footer still con
 
 In both `app/warm/page.tsx` and `app/bold/page.tsx`, remove the second contact link that renders `contact.gmailHref` and `contact.gmail`. The verified email and Gmail are the same address, so each alternate concept should render the existing `contact.emailHref` row once rather than showing a duplicate.
 
-- [ ] **Step 4: Run source, unit, and production checks**
+- [x] **Step 4: Run source, unit, and production checks**
 
 Run:
 
@@ -501,7 +501,7 @@ Expected:
 - The old-value search returns no matches.
 - `git diff --check` exits 0.
 
-- [ ] **Step 5: Commit the contact experience**
+- [x] **Step 5: Commit the contact experience**
 
 Run:
 
@@ -523,7 +523,7 @@ Expected: one root contact integration commit.
 - Validates: verified shared data, direct contact actions, email-draft wiring, accessibility, responsive presentation, and route isolation.
 - Leaves: the production preview running at `http://127.0.0.1:3011/#contact`.
 
-- [ ] **Step 1: Start the final production preview**
+- [x] **Step 1: Start the final production preview**
 
 Run:
 
@@ -533,7 +533,7 @@ npm run start -- --hostname 127.0.0.1 --port 3011
 
 Expected: Next.js reports Ready at `http://127.0.0.1:3011`.
 
-- [ ] **Step 2: Verify root contact content and direct actions**
+- [x] **Step 2: Verify root contact content and direct actions**
 
 At 1280 by 900, open `/#contact` and verify:
 
@@ -548,7 +548,7 @@ At 1280 by 900, open `/#contact` and verify:
 
 Expected: every direct conversion action is real, recognizable, and transparent.
 
-- [ ] **Step 3: Verify native form validity and draft construction without launching an email app**
+- [x] **Step 3: Verify native form validity and draft construction without launching an email app**
 
 Use browser DOM inspection to confirm:
 
@@ -561,7 +561,7 @@ Use the passing Node tests as the authoritative draft-string check for punctuati
 
 Expected: native validation guards the handoff and the tested utility constructs the exact approved mail draft.
 
-- [ ] **Step 4: Verify mobile phone prominence and responsive layout**
+- [x] **Step 4: Verify mobile phone prominence and responsive layout**
 
 Review `/#contact` at:
 
@@ -571,7 +571,7 @@ Review `/#contact` at:
 
 Expected: `document.documentElement.scrollWidth === window.innerWidth` at every size.
 
-- [ ] **Step 5: Verify shared-data consumers and runtime health**
+- [x] **Step 5: Verify shared-data consumers and runtime health**
 
 Confirm:
 
@@ -582,7 +582,7 @@ Confirm:
 
 Expected: no route exposes invented shared contact data.
 
-- [ ] **Step 6: Complete the plan and final audit**
+- [x] **Step 6: Complete the plan and final audit**
 
 After every prior check passes, change every checkbox in this plan from `[ ]` to `[x]`, then run:
 
@@ -597,7 +597,7 @@ git log --oneline -8
 
 Expected: tests and build pass; after removing build-generated untracked `next-env.d.ts` if present, only this completed plan is modified.
 
-- [ ] **Step 7: Commit the completed plan**
+- [x] **Step 7: Commit the completed plan**
 
 Run:
 
