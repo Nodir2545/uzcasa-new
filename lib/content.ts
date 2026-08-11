@@ -53,6 +53,34 @@ export const services: Service[] = [
   },
 ]
 
+export type HomeHeroContent = {
+  eyebrow: string
+  title: string
+  description: string
+  image: {
+    src: string
+    alt: string
+    width: number
+    height: number
+  }
+  trustSignals: string[]
+}
+
+// Replace this representative image with verified UZCASA staff photography when available.
+export const homeHero: HomeHeroContent = {
+  eyebrow: "Painting & Home Maintenance",
+  title: "Painting, repairs, and home care, done right.",
+  description:
+    "Careful preparation, clear communication, and quality work for every room, exterior, and repair.",
+  image: {
+    src: "/hero/hero-painter-at-work.webp",
+    alt: "Professional painter applying a fresh coat in a carefully prepared living room",
+    width: 1200,
+    height: 960,
+  },
+  trustSignals: ["Reliable Service", "Quality Work", "Free Estimates"],
+}
+
 export type Project = {
   title: string
   category: string

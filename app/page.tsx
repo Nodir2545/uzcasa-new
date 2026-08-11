@@ -6,8 +6,9 @@ import {
   contact,
   stats,
 } from "@/lib/content"
+import { HomeHero } from "@/components/home-hero"
 import { ProofOfWork } from "@/components/proof-of-work"
-import { Phone, Mail, Star, ArrowRight, Check, ShieldCheck } from "lucide-react"
+import { Phone, Mail, Star, ArrowRight, Check } from "lucide-react"
 import { Instagram, Facebook, TikTok } from "@/components/social-icons"
 
 const palette = {
@@ -49,44 +50,7 @@ export default function HomePage() {
         </div>
       </header>
 
-      <section id="top" className="bg-[#f7f1e7]">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[0.88fr_1.12fr] lg:gap-16 lg:px-10 lg:py-24">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#b85f42]/20 bg-[#fffdf8]/70 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#b85f42]">
-              <ShieldCheck className="h-4 w-4" /> Licensed, insured &amp; local
-            </div>
-            <h1 className="font-poppins mt-7 max-w-2xl text-balance text-5xl font-semibold leading-[0.98] tracking-[-0.04em] sm:text-6xl lg:text-7xl">
-              Beautiful work, built to feel like home.
-            </h1>
-            <p className="mt-7 max-w-xl text-pretty text-lg leading-8 text-[#6f6258]">
-              Expert painting and thoughtful home maintenance, delivered with honest communication, careful preparation, and a finish made to last.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <a href="#contact" className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-[#b85f42] px-7 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(184,95,66,0.2)] transition-colors hover:bg-[#a65138] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b85f42]">
-                Request your free quote <ArrowRight className="h-4 w-4" />
-              </a>
-              <a href="#work" className="inline-flex min-h-13 items-center justify-center rounded-full border border-[#30261f]/15 bg-[#fffdf8]/60 px-7 text-sm font-semibold transition-colors hover:bg-[#fffdf8]">
-                Explore our work
-              </a>
-            </div>
-            <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-[#6f6258]">
-              <div className="flex items-center gap-2"><span className="flex text-[#b85f42]" aria-label="5 star rating">{[0,1,2,3,4].map((i) => <Star key={i} className="h-4 w-4 fill-current" />)}</span><strong className="text-[#30261f]">4.9</strong> average</div>
-              <span className="hidden h-4 w-px bg-[#30261f]/15 sm:block" />
-              <span>500+ completed projects</span>
-            </div>
-          </div>
-
-          <div className="relative pb-6 sm:pl-10 lg:pb-10">
-            <div className="overflow-hidden rounded-[2rem] bg-[#d9cbbd] shadow-[0_28px_70px_rgba(48,38,31,0.16)]">
-              <img src="/hero-house.png" alt="Freshly painted modern home exterior" className="aspect-[5/4] w-full object-cover sm:aspect-[4/3] lg:aspect-[5/4]" />
-            </div>
-            <div className="absolute bottom-0 left-0 max-w-[15rem] rounded-2xl border border-[#30261f]/8 bg-[#fffdf8] p-4 shadow-[0_16px_40px_rgba(48,38,31,0.14)] sm:p-5">
-              <p className="font-poppins text-2xl font-semibold">Care in every coat.</p>
-              <p className="mt-1 text-sm leading-5 text-[#6f6258]">Meticulous prep. Premium materials. A spotless finish.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeHero />
 
       <section id="services" className="py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
