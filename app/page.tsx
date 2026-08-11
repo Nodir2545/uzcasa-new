@@ -1,5 +1,4 @@
 import {
-  services,
   whyChoose,
   steps,
   testimonials,
@@ -7,6 +6,7 @@ import {
   stats,
 } from "@/lib/content"
 import { HomeHero } from "@/components/home-hero"
+import { ServicesSection } from "@/components/services-section"
 import { ProofOfWork } from "@/components/proof-of-work"
 import { Phone, Mail, Star, ArrowRight, Check } from "lucide-react"
 import { Instagram, Facebook, TikTok } from "@/components/social-icons"
@@ -52,23 +52,7 @@ export default function HomePage() {
 
       <HomeHero />
 
-      <section id="services" className="py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <SectionIntro eyebrow="What we do" title="One trusted team for the work your home needs" />
-            <p className="max-w-md text-base leading-7 text-[#6f6258]">From a single room to the whole exterior, every project receives the same disciplined preparation and tidy execution.</p>
-          </div>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((service, index) => (
-              <article key={service.title} className={`rounded-2xl border p-7 sm:p-8 ${index === 0 ? "border-[#235b57] bg-[#235b57] text-[#fffdf8] shadow-[0_18px_40px_rgba(35,91,87,0.14)]" : "border-[#30261f]/8 bg-[#f7f1e7]/55"}`}>
-                <service.icon className={`h-7 w-7 ${index === 0 ? "text-[#e8b39f]" : "text-[#b85f42]"}`} strokeWidth={1.6} />
-                <h3 className="font-poppins mt-7 text-2xl font-semibold tracking-[-0.02em]">{service.title}</h3>
-                <p className={`mt-3 text-sm leading-6 ${index === 0 ? "text-[#fffdf8]/72" : "text-[#6f6258]"}`}>{service.description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServicesSection />
 
       <ProofOfWork />
 

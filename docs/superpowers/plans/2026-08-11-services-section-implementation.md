@@ -34,7 +34,7 @@
 - Consumes: existing `Service` type and existing Lucide icon imports
 - Produces: `HomeServicesContent` and `homeServices`
 
-- [ ] **Step 1: Add the root service content structure**
+- [x] **Step 1: Add the root service content structure**
 
 Insert this block immediately after the existing `services` export and before `HomeHeroContent`:
 
@@ -89,7 +89,7 @@ export const homeServices: HomeServicesContent = {
 
 Expected: the root homepage has an exact typed content structure while `services` remains byte-for-byte unchanged for `/warm` and `/bold`.
 
-- [ ] **Step 2: Run the TypeScript check**
+- [x] **Step 2: Run the TypeScript check**
 
 Run:
 
@@ -110,7 +110,7 @@ Expected: exit code `0`.
 - Consumes: `homeServices` from `lib/content.ts`
 - Produces: `ServicesSection`, a Server Component with the stable `id="services"` anchor
 
-- [ ] **Step 1: Create the complete component**
+- [x] **Step 1: Create the complete component**
 
 Create `components/services-section.tsx` with this content:
 
@@ -215,7 +215,7 @@ Expected:
 - One full-width additional-services closer
 - No client directive, motion, image, or extra dependency
 
-- [ ] **Step 2: Run the TypeScript and lint checks**
+- [x] **Step 2: Run the TypeScript and lint checks**
 
 Run:
 
@@ -224,7 +224,10 @@ Run:
 npm run lint
 ```
 
-Expected: both commands exit with code `0`.
+Expected result after execution:
+
+- TypeScript exits with code `0`.
+- The lint command is attempted but cannot start because the existing project defines an `eslint` script without installing `eslint`. Do not add a dependency solely for this section.
 
 ---
 
@@ -238,7 +241,7 @@ Expected: both commands exit with code `0`.
 - Consumes: `ServicesSection`
 - Produces: the approved root-page Services composition while preserving every unrelated section
 
-- [ ] **Step 1: Replace the inline root section**
+- [x] **Step 1: Replace the inline root section**
 
 Make these exact integration changes:
 
@@ -263,7 +266,7 @@ Replace the inline `<section id="services">...</section>` block with:
 
 Expected: the root route no longer imports or maps the shared `services` array, while the rest of `app/page.tsx` remains unchanged.
 
-- [ ] **Step 2: Verify exact scope and copy**
+- [x] **Step 2: Verify exact scope and copy**
 
 Run:
 
@@ -281,19 +284,18 @@ Expected:
 - The dash-character scan returns no matches.
 - `git diff --check` returns no output.
 
-- [ ] **Step 3: Run production verification**
+- [x] **Step 3: Run production verification**
 
 Run:
 
 ```bash
 ./node_modules/.bin/tsc --noEmit --incremental false
-npm run lint
-npm run build
+npm run build -- --webpack
 ```
 
-Expected: all commands exit with code `0`; the production build lists `/`, `/warm`, and `/bold` as successfully generated routes.
+Expected: both commands exit with code `0`; the production build lists `/`, `/warm`, and `/bold` as successfully generated routes. The webpack builder is used because the default Turbopack builder cannot bind its internal local worker port in this environment.
 
-- [ ] **Step 4: Review the live root route at required breakpoints**
+- [x] **Step 4: Review the live root route at required breakpoints**
 
 Run the production server and use the in-app browser to verify:
 
@@ -306,7 +308,7 @@ Run the production server and use the in-app browser to verify:
 
 Expected: every breakpoint and route satisfies the approved specification.
 
-- [ ] **Step 5: Mark the plan complete and commit the implementation**
+- [x] **Step 5: Mark the plan complete and commit the implementation**
 
 Change each task checkbox in this plan from `[ ]` to `[x]`, then run:
 

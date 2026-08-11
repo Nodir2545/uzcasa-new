@@ -53,6 +53,53 @@ export const services: Service[] = [
   },
 ]
 
+export type HomeServicesContent = {
+  featured: Service
+  supporting: [Service, Service, Service, Service]
+  additional: Service
+}
+
+export const homeServices: HomeServicesContent = {
+  featured: {
+    title: "Interior & Exterior Painting",
+    description:
+      "Crisp, durable finishes for rooms, trim, siding, and complete exteriors.",
+    icon: Paintbrush,
+  },
+  supporting: [
+    {
+      title: "Decorative / Tile Painting",
+      description:
+        "Custom-painted tile and decorative details for kitchens, baths, and accent spaces.",
+      icon: Grid2x2,
+    },
+    {
+      title: "Drywall Repair",
+      description:
+        "Holes, cracks, and damaged surfaces repaired and blended for a smooth finish.",
+      icon: Hammer,
+    },
+    {
+      title: "Pressure Washing",
+      description:
+        "Siding, patios, walkways, and driveways cleaned with professional equipment.",
+      icon: Droplets,
+    },
+    {
+      title: "Home Maintenance",
+      description:
+        "Reliable touch-ups, seasonal upkeep, and practical repairs that keep your home cared for.",
+      icon: Wrench,
+    },
+  ],
+  additional: {
+    title: "Other Home Improvement Services",
+    description:
+      "Have something else in mind? Ask about trim work, caulking, staining, minor repairs, and custom maintenance.",
+    icon: Sparkles,
+  },
+}
+
 export type HomeHeroContent = {
   eyebrow: string
   title: string
