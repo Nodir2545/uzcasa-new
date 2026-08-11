@@ -7,6 +7,7 @@ import {
   useState,
   type CSSProperties,
   type FocusEvent as ReactFocusEvent,
+  type PointerEvent as ReactPointerEvent,
 } from "react"
 import {
   ChevronLeft,
@@ -20,58 +21,57 @@ import { BeforeAfter } from "@/components/before-after"
 import type { HomeTestimonial } from "@/lib/content"
 
 type Direction = -1 | 1
-type TransitionPhase = "idle" | "exit" | "enter" | "settling"
+type SlideLayer = "outgoing" | "incoming"
 
 type Props = {
   reviews: readonly [HomeTestimonial, ...HomeTestimonial[]]
   intervalMs?: number
 }
 
-const TRANSITION_MS = 260
+const TRANSITION_MS = 420
+const TRANSITION_EASING = "cubic-bezier(0.22, 1, 0.36, 1)"
 
 function wrapIndex(index: number, total: number) {
   return (index + total) % total
 }
 
-function getSlideStyle(
-  phase: TransitionPhase,
+function getLayerStyle(
+  layer: SlideLayer,
   direction: Direction,
-  prefersReducedMotion: boolean,
+  running: boolean,
 ): CSSProperties {
-  const incoming =
-    direction === 1
-      ? "translate3d(calc(100% + 1rem), 0, 0)"
-      : "translate3d(calc(-100% - 1rem), 0, 0)"
-  const outgoing =
-    direction === 1
-      ? "translate3d(calc(-100% - 1rem), 0, 0)"
-      : "translate3d(calc(100% + 1rem), 0, 0)"
+  const travel = direction === 1 ? 1 : -1
 
   const transform =
-    phase === "exit"
-      ? outgoing
-      : phase === "enter"
-        ? incoming
-        : "translate3d(0, 0, 0)"
+    layer === "outgoing"
+      ? running
+        ? `translate3d(${travel * -4.5}%, 0, 0) scale(0.992)`
+        : "translate3d(0, 0, 0) scale(1)"
+      : running
+        ? "translate3d(0, 0, 0) scale(1)"
+        : `translate3d(${travel * 7}%, 0, 0) scale(0.992)`
 
-  const shouldTransition =
-    !prefersReducedMotion && (phase === "exit" || phase === "settling")
+  const opacity =
+    layer === "outgoing" ? (running ? 0 : 1) : running ? 1 : 0
 
   return {
     transform,
-    opacity: phase === "exit" || phase === "enter" ? 0.62 : 1,
-    transition: shouldTransition
-      ? "transform 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 260ms cubic-bezier(0.16, 1, 0.3, 1)"
-      : "none",
+    opacity,
+    transition:
+      `transform ${TRANSITION_MS}ms ${TRANSITION_EASING}, ` +
+      `opacity ${TRANSITION_MS}ms ${TRANSITION_EASING}`,
+    willChange: "transform, opacity",
   }
 }
 
 function ReviewPreview({
   review,
   side,
+  dimmed,
 }: {
   review: HomeTestimonial
   side: "previous" | "next"
+  dimmed: boolean
 }) {
   const position =
     side === "previous"
@@ -82,7 +82,8 @@ function ReviewPreview({
     <div
       aria-hidden="true"
       className={
-        "pointer-events-none absolute inset-y-8 hidden w-full overflow-hidden rounded-[1.35rem] border border-[#30261f]/8 bg-[#f7f1e7] opacity-[0.55] lg:block " +
+        "pointer-events-none absolute inset-y-8 hidden w-full overflow-hidden rounded-[1.35rem] border border-[#30261f]/8 bg-[#f7f1e7] transition-opacity duration-[420ms] lg:block " +
+        (dimmed ? "opacity-[0.38] " : "opacity-[0.55] ") +
         position
       }
     >
@@ -104,29 +105,35 @@ function ReviewSlide({
   review,
   index,
   total,
-  style,
+  accessible,
+  onComparisonInteractionStart,
+  onComparisonInteractionEnd,
 }: {
   review: HomeTestimonial
   index: number
   total: number
-  style: CSSProperties
+  accessible: boolean
+  onComparisonInteractionStart?: () => void
+  onComparisonInteractionEnd?: () => void
 }) {
+  const slideLabel =
+    "Review " +
+    (index + 1) +
+    " of " +
+    total +
+    ": " +
+    review.name +
+    ", " +
+    review.service
+
   return (
     <article
-      role="group"
-      aria-roledescription="slide"
-      aria-label={
-        "Review " +
-        (index + 1) +
-        " of " +
-        total +
-        ": " +
-        review.name +
-        ", " +
-        review.service
-      }
+      role={accessible ? "group" : undefined}
+      aria-roledescription={accessible ? "slide" : undefined}
+      aria-label={accessible ? slideLabel : undefined}
+      aria-hidden={accessible ? undefined : true}
+      inert={accessible ? undefined : true}
       className="relative z-10 grid overflow-hidden rounded-[1.5rem] border border-[#30261f]/8 bg-[#f7f1e7] shadow-[0_24px_60px_rgba(48,38,31,0.13)] lg:min-h-[28rem] lg:grid-cols-[minmax(0,1.25fr)_minmax(18rem,0.75fr)]"
-      style={style}
     >
       <BeforeAfter
         before={review.before}
@@ -135,6 +142,8 @@ function ReviewSlide({
         aspectClassName="aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[28rem]"
         className="lg:h-full"
         rounded="rounded-none"
+        onInteractionStart={onComparisonInteractionStart}
+        onInteractionEnd={onComparisonInteractionEnd}
       />
 
       <figure className="flex min-h-[19rem] flex-col justify-between bg-[#235b57] p-7 text-[#fffdf8] sm:p-9 lg:min-h-full lg:p-10">
@@ -169,13 +178,13 @@ export function TestimonialCarousel({
   intervalMs = 7000,
 }: Props) {
   const [activeIndex, setActiveIndex] = useState(0)
-  const [pendingIndex, setPendingIndex] = useState(0)
+  const [outgoingIndex, setOutgoingIndex] = useState<number | null>(null)
   const [direction, setDirection] = useState<Direction>(1)
-  const [phase, setPhase] = useState<TransitionPhase>("idle")
+  const [transitionReady, setTransitionReady] = useState(false)
   const [manualPaused, setManualPaused] = useState(false)
   const [hovered, setHovered] = useState(false)
   const [focusWithin, setFocusWithin] = useState(false)
-  const [pointerInteracting, setPointerInteracting] = useState(false)
+  const [comparisonInteracting, setComparisonInteracting] = useState(false)
   const [documentVisible, setDocumentVisible] = useState(true)
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
   const [motionOverride, setMotionOverride] = useState(false)
@@ -183,15 +192,16 @@ export function TestimonialCarousel({
   const pointerInputRef = useRef(false)
 
   const total = reviews.length
+  const transitioning = outgoingIndex !== null
   const preferencePaused = prefersReducedMotion && !motionOverride
   const rotationStopped = manualPaused || preferencePaused
   const autoplayPaused =
     rotationStopped ||
     hovered ||
     focusWithin ||
-    pointerInteracting ||
+    comparisonInteracting ||
     !documentVisible ||
-    phase !== "idle"
+    transitioning
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -218,31 +228,31 @@ export function TestimonialCarousel({
   }, [])
 
   useEffect(() => {
-    if (phase === "exit") {
-      const timeout = window.setTimeout(() => {
-        setActiveIndex(pendingIndex)
-        setPhase("enter")
-      }, TRANSITION_MS)
+    if (outgoingIndex === null) return
 
-      return () => window.clearTimeout(timeout)
-    }
+    let secondFrame: number | undefined
+    let completionTimer: number | undefined
 
-    if (phase === "enter") {
-      const frame = window.requestAnimationFrame(() => {
-        setPhase("settling")
+    const firstFrame = window.requestAnimationFrame(() => {
+      secondFrame = window.requestAnimationFrame(() => {
+        setTransitionReady(true)
+        completionTimer = window.setTimeout(() => {
+          setOutgoingIndex(null)
+          setTransitionReady(false)
+        }, TRANSITION_MS)
       })
+    })
 
-      return () => window.cancelAnimationFrame(frame)
+    return () => {
+      window.cancelAnimationFrame(firstFrame)
+      if (secondFrame !== undefined) {
+        window.cancelAnimationFrame(secondFrame)
+      }
+      if (completionTimer !== undefined) {
+        window.clearTimeout(completionTimer)
+      }
     }
-
-    if (phase === "settling") {
-      const timeout = window.setTimeout(() => {
-        setPhase("idle")
-      }, TRANSITION_MS)
-
-      return () => window.clearTimeout(timeout)
-    }
-  }, [pendingIndex, phase])
+  }, [outgoingIndex])
 
   const navigate = useCallback(
     (
@@ -250,7 +260,7 @@ export function TestimonialCarousel({
       nextDirection: Direction,
       announceChange: boolean,
     ) => {
-      if (phase !== "idle" || total < 2) return
+      if (transitioning || total < 2) return
 
       const wrappedIndex = wrapIndex(nextIndex, total)
       if (wrappedIndex === activeIndex) return
@@ -267,23 +277,22 @@ export function TestimonialCarousel({
         )
       }
 
-      if (prefersReducedMotion && !motionOverride) {
+      if (prefersReducedMotion) {
         setActiveIndex(wrappedIndex)
-        setPendingIndex(wrappedIndex)
         return
       }
 
       setDirection(nextDirection)
-      setPendingIndex(wrappedIndex)
-      setPhase("exit")
+      setTransitionReady(false)
+      setOutgoingIndex(activeIndex)
+      setActiveIndex(wrappedIndex)
     },
     [
       activeIndex,
-      motionOverride,
-      phase,
       prefersReducedMotion,
       reviews,
       total,
+      transitioning,
     ],
   )
 
@@ -323,12 +332,22 @@ export function TestimonialCarousel({
 
   const handlePointerStart = () => {
     pointerInputRef.current = true
-    setPointerInteracting(true)
   }
 
   const handlePointerEnd = () => {
     pointerInputRef.current = false
-    setPointerInteracting(false)
+  }
+
+  const handleCarouselPointerEnter = (
+    event: ReactPointerEvent<HTMLDivElement>,
+  ) => {
+    if (event.pointerType !== "touch") setHovered(true)
+  }
+
+  const handleCarouselPointerLeave = (
+    event: ReactPointerEvent<HTMLDivElement>,
+  ) => {
+    if (event.pointerType !== "touch") setHovered(false)
   }
 
   const handleBlur = (event: ReactFocusEvent<HTMLDivElement>) => {
@@ -339,21 +358,17 @@ export function TestimonialCarousel({
     }
   }
 
-  const previousIndex = wrapIndex(activeIndex - 1, total)
-  const nextIndex = wrapIndex(activeIndex + 1, total)
-  const slideStyle = getSlideStyle(
-    phase,
-    direction,
-    prefersReducedMotion && !motionOverride,
-  )
+  const previewBaseIndex = outgoingIndex ?? activeIndex
+  const previousIndex = wrapIndex(previewBaseIndex - 1, total)
+  const nextIndex = wrapIndex(previewBaseIndex + 1, total)
 
   return (
     <div
       role="region"
       aria-roledescription="carousel"
       aria-label="Customer project reviews"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      onPointerEnter={handleCarouselPointerEnter}
+      onPointerLeave={handleCarouselPointerLeave}
       onFocusCapture={handleFocus}
       onBlurCapture={handleBlur}
       onPointerDownCapture={handlePointerStart}
@@ -362,23 +377,73 @@ export function TestimonialCarousel({
     >
       <div className="relative overflow-hidden py-7 sm:py-9">
         <div className="relative mx-auto lg:w-[calc(100%-10rem)]">
-          {phase === "idle" && total > 1 && (
+          {total > 1 && (
             <>
               <ReviewPreview
                 review={reviews[previousIndex]}
                 side="previous"
+                dimmed={transitioning}
               />
-              <ReviewPreview review={reviews[nextIndex]} side="next" />
+              <ReviewPreview
+                review={reviews[nextIndex]}
+                side="next"
+                dimmed={transitioning}
+              />
             </>
           )}
 
-          <ReviewSlide
-            key={reviews[activeIndex].id}
-            review={reviews[activeIndex]}
-            index={activeIndex}
-            total={total}
-            style={slideStyle}
-          />
+          <div className="grid">
+            {outgoingIndex !== null && (
+              <div
+                aria-hidden="true"
+                data-carousel-layer="outgoing"
+                className="pointer-events-none col-start-1 row-start-1"
+                style={getLayerStyle(
+                  "outgoing",
+                  direction,
+                  transitionReady,
+                )}
+              >
+                <ReviewSlide
+                  review={reviews[outgoingIndex]}
+                  index={outgoingIndex}
+                  total={total}
+                  accessible={false}
+                />
+              </div>
+            )}
+
+            <div
+              key={reviews[activeIndex].id}
+              data-carousel-layer="active"
+              className={
+                "col-start-1 row-start-1 " +
+                (transitioning ? "pointer-events-none" : "")
+              }
+              style={
+                transitioning
+                  ? getLayerStyle(
+                      "incoming",
+                      direction,
+                      transitionReady,
+                    )
+                  : undefined
+              }
+            >
+              <ReviewSlide
+                review={reviews[activeIndex]}
+                index={activeIndex}
+                total={total}
+                accessible
+                onComparisonInteractionStart={() =>
+                  setComparisonInteracting(true)
+                }
+                onComparisonInteractionEnd={() =>
+                  setComparisonInteracting(false)
+                }
+              />
+            </div>
+          </div>
         </div>
       </div>
 
@@ -386,7 +451,7 @@ export function TestimonialCarousel({
         <button
           type="button"
           onClick={showPrevious}
-          disabled={phase !== "idle"}
+          disabled={transitioning}
           aria-label="Show previous review"
           className="flex h-11 w-11 items-center justify-center rounded-full border border-[#30261f]/12 bg-[#fffdf8] text-[#30261f] transition-colors hover:bg-[#f7f1e7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235b57] disabled:cursor-wait disabled:opacity-[0.45]"
         >
@@ -399,7 +464,7 @@ export function TestimonialCarousel({
               key={review.id}
               type="button"
               onClick={() => showReview(index)}
-              disabled={phase !== "idle"}
+              disabled={transitioning}
               aria-label={"Show review " + (index + 1) + " of " + total}
               aria-current={index === activeIndex ? "true" : undefined}
               className="group flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#235b57] disabled:cursor-wait"
@@ -420,7 +485,7 @@ export function TestimonialCarousel({
         <button
           type="button"
           onClick={showNext}
-          disabled={phase !== "idle"}
+          disabled={transitioning}
           aria-label="Show next review"
           className="flex h-11 w-11 items-center justify-center rounded-full border border-[#30261f]/12 bg-[#fffdf8] text-[#30261f] transition-colors hover:bg-[#f7f1e7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235b57] disabled:cursor-wait disabled:opacity-[0.45]"
         >
