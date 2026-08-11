@@ -44,7 +44,7 @@ export function BeforeAfter({
   return (
     <div
       ref={ref}
-      className={`group relative w-full touch-none select-none overflow-hidden bg-[#d9cbbd] ${aspectClassName} ${rounded} ${className}`}
+      className={`group relative w-full touch-pan-y select-none overflow-hidden bg-[#d9cbbd] ${aspectClassName} ${rounded} ${className}`}
       onPointerDown={(event) => {
         event.currentTarget.setPointerCapture(event.pointerId)
         update(event.clientX)
