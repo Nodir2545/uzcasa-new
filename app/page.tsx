@@ -1,10 +1,11 @@
-import { testimonials, contact } from "@/lib/content"
+import { contact } from "@/lib/content"
 import { HomeHero } from "@/components/home-hero"
 import { ServicesSection } from "@/components/services-section"
 import { ProofOfWork } from "@/components/proof-of-work"
 import { WhyChoose } from "@/components/why-choose"
 import { HowItWorks } from "@/components/how-it-works"
-import { Phone, Mail, Star, ArrowRight } from "lucide-react"
+import { HomeTestimonials } from "@/components/home-testimonials"
+import { Phone, Mail, ArrowRight } from "lucide-react"
 import { Instagram, Facebook, TikTok } from "@/components/social-icons"
 
 export default function HomePage() {
@@ -38,20 +39,7 @@ export default function HomePage() {
 
       <HowItWorks />
 
-      <section id="reviews" className="py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="text-center"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#b85f42]">Neighbor recommended</p><h2 className="font-poppins mx-auto mt-4 max-w-2xl text-balance text-4xl font-semibold tracking-[-0.025em] sm:text-5xl">Homeowners notice the difference</h2></div>
-          <div className="mt-12 grid gap-5 lg:grid-cols-3">
-            {testimonials.map((testimonial) => (
-              <figure key={testimonial.name} className="flex flex-col rounded-2xl border border-[#30261f]/8 bg-[#f7f1e7]/50 p-7 sm:p-8">
-                <div className="flex text-[#b85f42]" aria-label={`${testimonial.rating} star review`}>{Array.from({ length: testimonial.rating }, (_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}</div>
-                <blockquote className="font-poppins mt-6 flex-1 text-xl leading-8">“{testimonial.quote}”</blockquote>
-                <figcaption className="mt-7 border-t border-[#30261f]/10 pt-5 text-sm"><strong>{testimonial.name}</strong><span className="text-[#6f6258]"> · {testimonial.location}</span></figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
+      <HomeTestimonials />
 
       <section id="contact" className="px-5 pb-5 sm:px-8 sm:pb-8">
         <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#30261f] text-[#fffdf8]">
