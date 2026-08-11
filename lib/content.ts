@@ -451,17 +451,33 @@ export const testimonials: Testimonial[] = [
   },
 ]
 
+export type HomeContactContent = {
+  eyebrow: string
+  title: string
+  description: string
+  emailDraftNote: string
+}
+
+export const homeContact: HomeContactContent = {
+  eyebrow: "Ready when you are",
+  title: "Tell us what your home needs next.",
+  description:
+    "Share a few details and we’ll prepare the conversation with clear next steps and a free estimate.",
+  emailDraftNote:
+    "Opens a ready-to-send email in your mail app. Nothing is sent until you review and send it.",
+}
+
 export const contact = {
-  phone: "(555) 012-3456",
-  phoneHref: "tel:+15550123456",
-  email: "hello@uzcasa.com",
-  emailHref: "mailto:hello@uzcasa.com",
-  gmail: "uzcasa.services@gmail.com",
-  gmailHref: "mailto:uzcasa.services@gmail.com",
-  instagram: "https://instagram.com/uzcasa",
-  facebook: "https://facebook.com/uzcasa",
-  tiktok: "https://tiktok.com/@uzcasa",
-  instagramHandle: "@uzcasa",
+  phone: "(617) 571-1114",
+  phoneHref: "tel:+16175711114",
+  email: "uzcasa8@gmail.com",
+  emailHref: "mailto:uzcasa8@gmail.com",
+  gmail: "uzcasa8@gmail.com",
+  gmailHref: "mailto:uzcasa8@gmail.com",
+  instagram: "https://www.instagram.com/uzcasa8/",
+  facebook: "https://www.facebook.com/uzcasa8",
+  tiktok: "https://www.tiktok.com/@uzcasa",
+  instagramHandle: "@uzcasa8",
 }
 
 export const stats: { value: string; label: string }[] = [
