@@ -146,7 +146,7 @@ function ReviewSlide({
         onInteractionEnd={onComparisonInteractionEnd}
       />
 
-      <figure className="flex min-h-[19rem] flex-col justify-between bg-[#235b57] p-7 text-[#fffdf8] sm:p-9 lg:min-h-full lg:p-10">
+      <figure className="flex min-h-[27.5rem] flex-col justify-between bg-[#235b57] p-7 text-[#fffdf8] min-[340px]:min-h-[25.5rem] min-[375px]:min-h-[23.5rem] sm:min-h-[19rem] sm:p-9 lg:min-h-full lg:p-10">
         <div
           className="flex text-[#e8b39f]"
           aria-label={review.rating + " out of 5 stars"}
