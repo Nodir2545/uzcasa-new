@@ -123,3 +123,21 @@ test("the project index renders every project through one accessible grid", asyn
     /<MobileContactBar alwaysVisible quoteHref="\/#contact"\s*\/>/,
   )
 })
+
+test("case studies are static, project-specific, and honest about sample reviews", async () => {
+  const page = await readSource("app/our-work/[slug]/page.tsx")
+
+  assert.match(page, /generateStaticParams/)
+  assert.match(page, /portfolioProjects\.map/)
+  assert.match(page, /generateMetadata/)
+  assert.match(page, /getPortfolioProject/)
+  assert.match(page, /notFound\(\)/)
+  assert.match(page, /<BeforeAfter/)
+  assert.match(page, /<blockquote/)
+  assert.match(page, /<cite/)
+  assert.match(page, /Sample review/)
+  assert.doesNotMatch(page, /aggregateRating|reviewRating|ratingValue/)
+  assert.match(page, /Get a Free Quote/)
+  assert.match(page, /Previous project/)
+  assert.match(page, /Next project/)
+})

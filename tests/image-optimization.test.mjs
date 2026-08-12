@@ -52,3 +52,14 @@ test("hero and supporting projects use the intended responsive image policy", as
     /\bpriority\b|\bpreload\b/,
   )
 })
+
+test("case-study media reserves space and uses responsive image sizes", async () => {
+  const page = await readSource("app/our-work/[slug]/page.tsx")
+
+  assert.match(page, /aspect-\[4\/3\].*lg:aspect-\[16\/10\]/s)
+  assert.match(page, /loading="eager"/)
+  assert.match(page, /loading="lazy"/)
+  assert.match(page, /sizes="\(min-width: 1280px\) 1200px/)
+  assert.match(page, /sizes="\(min-width: 1280px\) 580px/)
+  assert.doesNotMatch(page, /<img\b/)
+})
