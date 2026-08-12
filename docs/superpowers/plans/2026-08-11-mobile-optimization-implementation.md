@@ -36,7 +36,7 @@
 - Produces: `MobileContactBar()` with `data-mobile-contact-bar`, `Call`, and `Get a Quote` actions.
 - Consumes: `contact` from `lib/content.ts`, `#top`, and `#contact` DOM anchors.
 
-- [ ] **Step 1: Write the failing pure visibility tests**
+- [x] **Step 1: Write the failing pure visibility tests**
 
 Create `tests/mobile-contact.test.mjs`:
 
@@ -87,7 +87,7 @@ test("stays hidden if hero and contact both intersect on a tall viewport", () =>
 })
 ```
 
-- [ ] **Step 2: Run the test and verify the module is missing**
+- [x] **Step 2: Run the test and verify the module is missing**
 
 Run:
 
@@ -97,7 +97,7 @@ node --experimental-strip-types --test tests/mobile-contact.test.mjs
 
 Expected: FAIL with `ERR_MODULE_NOT_FOUND` for `lib/mobile-contact.ts`.
 
-- [ ] **Step 3: Implement the pure visibility rule**
+- [x] **Step 3: Implement the pure visibility rule**
 
 Create `lib/mobile-contact.ts`:
 
@@ -115,7 +115,7 @@ export function shouldShowMobileContactBar({
 }
 ```
 
-- [ ] **Step 4: Run the focused test and TypeScript check**
+- [x] **Step 4: Run the focused test and TypeScript check**
 
 Run:
 
@@ -126,7 +126,7 @@ node --experimental-strip-types --test tests/mobile-contact.test.mjs
 
 Expected: four subtests pass and TypeScript exits 0.
 
-- [ ] **Step 5: Implement the isolated mobile contact bar**
+- [x] **Step 5: Implement the isolated mobile contact bar**
 
 Create `components/mobile-contact-bar.tsx`:
 
@@ -231,7 +231,7 @@ export function MobileContactBar() {
 }
 ```
 
-- [ ] **Step 6: Verify source quality and commit the focused component**
+- [x] **Step 6: Verify source quality and commit the focused component**
 
 Run:
 
@@ -258,7 +258,7 @@ Expected: tests and TypeScript pass, diff check exits 0, and one focused commit 
 - Consumes: existing section anchors `#services`, `#work`, `#process`, `#reviews`, and `#contact`.
 - Consumes: `MobileContactBar()` from Task 1.
 
-- [ ] **Step 1: Create the mobile menu Client Component**
+- [x] **Step 1: Create the mobile menu Client Component**
 
 Create `components/mobile-header-nav.tsx`:
 
@@ -342,7 +342,7 @@ export function MobileHeaderNav() {
 }
 ```
 
-- [ ] **Step 2: Integrate mobile and desktop navigation without changing desktop intent**
+- [x] **Step 2: Integrate mobile and desktop navigation without changing desktop intent**
 
 In `app/page.tsx`, add:
 
@@ -396,7 +396,7 @@ Increase footer social targets without changing the desktop visual size:
 className="flex h-11 w-11 items-center justify-center rounded-full border border-[#30261f]/10 transition-colors hover:bg-[#f7f1e7] md:h-9 md:w-9"
 ```
 
-- [ ] **Step 3: Run static checks and commit the mobile shell**
+- [x] **Step 3: Run static checks and commit the mobile shell**
 
 Run:
 
@@ -422,7 +422,7 @@ Expected: six subtests pass, TypeScript exits 0, and one navigation integration 
 - Consumes: current `homeHero`, `homeServices`, and verified `contact` data.
 - Produces: responsive server-rendered markup; no new runtime state.
 
-- [ ] **Step 1: Apply the approved hero sizing and action behavior**
+- [x] **Step 1: Apply the approved hero sizing and action behavior**
 
 In `components/home-hero.tsx`, use these exact responsive class changes:
 
@@ -473,7 +473,7 @@ Each trust item uses:
 className="flex min-h-11 items-center justify-center gap-1 border-r border-[#30261f]/10 px-1.5 py-2.5 last:border-r-0 sm:min-h-12 sm:gap-2 sm:px-2 sm:py-3"
 ```
 
-- [ ] **Step 2: Convert supporting services into compact mobile rows**
+- [x] **Step 2: Convert supporting services into compact mobile rows**
 
 In `components/services-section.tsx`, change section/header spacing to:
 
@@ -522,7 +522,7 @@ Replace each supporting article with:
 
 Use `p-5 sm:p-7`, `text-xl sm:text-2xl`, and `min-h-12` for the additional-service article, title, and quote action respectively. Preserve its current layout switch at `sm:grid-cols-[auto_1fr_auto]`.
 
-- [ ] **Step 3: Run source checks and commit hero/services together**
+- [x] **Step 3: Run source checks and commit hero/services together**
 
 Run:
 
@@ -551,7 +551,7 @@ Expected: TypeScript and diff check pass; one visual-system commit is created.
 - Produces: native `scroll-snap-type` supporting-project rail on phones.
 - Consumes: existing proof, trust, and process content without copy removal.
 
-- [ ] **Step 1: Add the one native-scroll utility**
+- [x] **Step 1: Add the one native-scroll utility**
 
 Append to `app/globals.css`:
 
@@ -574,7 +574,7 @@ Append to `app/globals.css`:
 
 This gives mobile anchor/focus scrolling room above the fixed action bar while it is available. Do not add global component styling or a dependency.
 
-- [ ] **Step 2: Tighten narrow-screen comparison labels while preserving the 48-pixel handle**
+- [x] **Step 2: Tighten narrow-screen comparison labels while preserving the 48-pixel handle**
 
 In `components/before-after.tsx`, replace the two label class names with:
 
@@ -588,7 +588,7 @@ className="pointer-events-none absolute right-3 top-3 rounded-full bg-[#fffdf8]/
 
 Keep the slider button at `h-12 w-12` and keep all existing pointer/keyboard handlers unchanged.
 
-- [ ] **Step 3: Build the native scroll-snap project rail**
+- [x] **Step 3: Build the native scroll-snap project rail**
 
 In `components/proof-of-work.tsx`, use:
 
@@ -637,7 +637,7 @@ Replace the supporting-project container with:
 </div>
 ```
 
-- [ ] **Step 4: Compact the trust panels without removing proof points**
+- [x] **Step 4: Compact the trust panels without removing proof points**
 
 In `components/why-choose.tsx`, use `py-16 sm:py-20 lg:py-28`, `text-[2rem] sm:text-4xl lg:text-5xl`, and `mt-9 sm:mt-12` for section, H2, and panel grid.
 
@@ -653,7 +653,7 @@ className={`rounded-[1.5rem] border p-6 sm:rounded-3xl sm:p-8 lg:p-10 ${
 
 Each list item uses `gap-3 py-4 sm:gap-4 sm:py-5`; its icon container uses `h-9 w-9 sm:h-10 sm:w-10`; its title uses `text-[1.0625rem] sm:text-lg`; and its description uses `mt-1.5 text-sm leading-6 sm:mt-2`.
 
-- [ ] **Step 5: Convert the process to compact responsive cards**
+- [x] **Step 5: Convert the process to compact responsive cards**
 
 In `components/how-it-works.tsx`, use `py-16 sm:py-20 lg:py-28`, `text-[2rem] sm:text-4xl lg:text-5xl`, and replace the ordered list with:
 
@@ -685,7 +685,7 @@ In `components/how-it-works.tsx`, use `py-16 sm:py-20 lg:py-28`, `text-[2rem] sm
 </ol>
 ```
 
-- [ ] **Step 6: Run source checks and commit the evidence-browsing sections**
+- [x] **Step 6: Run source checks and commit the evidence-browsing sections**
 
 Run:
 
@@ -714,7 +714,7 @@ Expected: TypeScript and diff check pass; one cohesive section commit is created
 - Preserves: `QuoteEmailForm` native validation and `buildQuoteMailto` handoff.
 - Produces: compact mobile presentation only; no new data or runtime dependency.
 
-- [ ] **Step 1: Refine testimonial section and slide proportions**
+- [x] **Step 1: Refine testimonial section and slide proportions**
 
 In `components/home-testimonials.tsx`, use:
 
@@ -742,7 +742,7 @@ Replace the quote figure and blockquote classes with:
 
 Change the carousel stage to `py-5 sm:py-9`.
 
-- [ ] **Step 2: Replace mobile dot buttons with a compact position label**
+- [x] **Step 2: Replace mobile dot buttons with a compact position label**
 
 In the controls row, use `gap-2 sm:gap-3`. Before the existing dot-button container, add:
 
@@ -760,7 +760,7 @@ className="hidden items-center gap-1 sm:flex"
 
 Keep previous, next, pause/play, disabled, announcement, and autoplay logic unchanged. Remove `ml-1` from the pause/play button on mobile by changing it to `sm:ml-1`.
 
-- [ ] **Step 3: Compact the contact shell without changing contact behavior**
+- [x] **Step 3: Compact the contact shell without changing contact behavior**
 
 In `components/home-contact.tsx`, use:
 
@@ -781,7 +781,7 @@ className="m-1.5 rounded-[1.25rem] bg-[#fffdf8] p-5 text-[#30261f] sm:m-3 sm:rou
 
 Use `gap-4 sm:gap-5` for the form grid. Keep every input at `min-h-12`, the submit button at `min-h-13`, every field name/autocomplete/required attribute, the disclosure, and the `window.location.href = href` handoff unchanged.
 
-- [ ] **Step 4: Reduce mobile footer spacing and preserve 44-pixel targets**
+- [x] **Step 4: Reduce mobile footer spacing and preserve 44-pixel targets**
 
 In `app/page.tsx`, change footer spacing to:
 
@@ -791,7 +791,7 @@ In `app/page.tsx`, change footer spacing to:
 
 Use `gap-4 sm:gap-5` for its inner wrapper. Keep social links at `h-11 w-11 md:h-9 md:w-9` as established in Task 2.
 
-- [ ] **Step 5: Run tests, build, and commit the final responsive section pass**
+- [x] **Step 5: Run tests, build, and commit the final responsive section pass**
 
 Run:
 
@@ -824,7 +824,7 @@ Expected: one final responsive-section commit and no untracked build artifact.
 - Validates: every explicit requirement in `docs/superpowers/specs/2026-08-11-mobile-optimization-design.md`.
 - Leaves: final production preview running at `http://127.0.0.1:3011/`.
 
-- [ ] **Step 1: Start the rebuilt production preview**
+- [x] **Step 1: Start the rebuilt production preview**
 
 Stop the prior preview session and run:
 
@@ -834,7 +834,7 @@ npm run start -- --hostname 127.0.0.1 --port 3011
 
 Expected: Next.js reports Ready on port 3011.
 
-- [ ] **Step 2: Verify the 390-pixel primary journey**
+- [x] **Step 2: Verify the 390-pixel primary journey**
 
 At 390×844, inspect the page from top to bottom and verify:
 
@@ -853,7 +853,7 @@ At 390×844, inspect the page from top to bottom and verify:
 
 Expected: the page is visibly composed for mobile and the document is substantially shorter than the prior 9,876-pixel baseline without removing sections or credibility content.
 
-- [ ] **Step 3: Verify navigation accessibility and anchor behavior**
+- [x] **Step 3: Verify navigation accessibility and anchor behavior**
 
 At 390×844:
 
@@ -865,7 +865,7 @@ At 390×844:
 
 Expected: menu behavior is keyboard-operable, accurately announced, and breakpoint-correct.
 
-- [ ] **Step 4: Verify sticky contact-bar visibility and actions**
+- [x] **Step 4: Verify sticky contact-bar visibility and actions**
 
 At 390×844:
 
@@ -879,7 +879,7 @@ At 390×844:
 
 Expected: both actions remain available during middle-page browsing and never obstruct the hero or contact form.
 
-- [ ] **Step 5: Verify the required viewport matrix**
+- [x] **Step 5: Verify the required viewport matrix**
 
 Check 320×720, 360×800, 430×932, and 768×1024 in addition to 390×844:
 
@@ -891,7 +891,7 @@ Check 320×720, 360×800, 430×932, and 768×1024 in addition to 390×844:
 
 Expected: `scrollWidth === innerWidth` at all five mobile/tablet widths.
 
-- [ ] **Step 6: Regression-check interactions and alternate routes**
+- [x] **Step 6: Regression-check interactions and alternate routes**
 
 Verify:
 
@@ -905,7 +905,7 @@ Verify:
 
 Expected: mobile changes do not regress established components or alternate routes.
 
-- [ ] **Step 7: Run the final reproducible audit**
+- [x] **Step 7: Run the final reproducible audit**
 
 Run:
 
@@ -921,7 +921,7 @@ git log --oneline -10
 
 Expected: six subtests pass; TypeScript and build succeed; the old-value scan is empty; only this plan is modified after removing `next-env.d.ts` if generated.
 
-- [ ] **Step 8: Mark the plan complete and commit it**
+- [x] **Step 8: Mark the plan complete and commit it**
 
 After all browser and command checks pass, change every checkbox in this plan from `[ ]` to `[x]`, then run:
 
