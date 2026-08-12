@@ -5,14 +5,14 @@ import { contact, homeHero } from "@/lib/content"
 
 export function HomeHero() {
   return (
-    <section id="top" className="bg-[#f2f1ec]">
+    <section id="top" aria-labelledby="home-heading" className="bg-[#f2f1ec]">
       <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-14 lg:px-10 lg:py-10 xl:py-12">
         <div className="grid items-center gap-7 sm:gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-12 xl:gap-16">
           <div className="max-w-xl">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#b85f42]">
               {homeHero.eyebrow}
             </p>
-            <h1 className="font-poppins mt-4 text-balance text-[2.5rem] font-semibold leading-[0.96] tracking-[-0.04em] text-[#30261f] min-[380px]:text-[2.75rem] sm:mt-5 sm:text-6xl sm:leading-[0.98] lg:text-5xl 2xl:text-[3.5rem]">
+            <h1 id="home-heading" className="font-poppins mt-4 text-balance text-[2.5rem] font-semibold leading-[0.96] tracking-[-0.04em] text-[#30261f] min-[380px]:text-[2.75rem] sm:mt-5 sm:text-6xl sm:leading-[0.98] lg:text-5xl 2xl:text-[3.5rem]">
               {homeHero.title}
             </h1>
             <p className="mt-4 max-w-lg text-pretty text-base leading-7 text-[#6f6258] sm:mt-6 sm:text-lg sm:leading-8">

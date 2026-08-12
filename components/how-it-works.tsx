@@ -2,10 +2,10 @@ import { homeProcessSteps } from "@/lib/content"
 
 export function HowItWorks() {
   return (
-    <section id="process" className="bg-[#f2f1ec] py-16 sm:py-20 lg:py-28">
+    <section id="process" aria-labelledby="process-heading" className="bg-[#f2f1ec] py-16 sm:py-20 lg:py-28">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16 lg:px-10">
         <div className="max-w-xl">
-          <h2 className="font-poppins text-balance text-[2rem] font-semibold leading-[1.08] tracking-[-0.025em] text-[#30261f] sm:text-4xl lg:text-5xl">
+          <h2 id="process-heading" className="font-poppins text-balance text-[2rem] font-semibold leading-[1.08] tracking-[-0.025em] text-[#30261f] sm:text-4xl lg:text-5xl">
             How It Works
           </h2>
           <p className="mt-5 max-w-md text-base leading-7 text-[#6f6258]">

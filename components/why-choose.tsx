@@ -4,10 +4,10 @@ import { homeTrust } from "@/lib/content"
 
 export function WhyChoose() {
   return (
-    <section className="bg-[#fcfbf8] py-16 sm:py-20 lg:py-28">
+    <section aria-labelledby="why-choose-heading" className="bg-[#fcfbf8] py-16 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="max-w-2xl">
-          <h2 className="font-poppins text-balance text-[2rem] font-semibold leading-[1.08] tracking-[-0.025em] text-[#30261f] sm:text-4xl lg:text-5xl">
+          <h2 id="why-choose-heading" className="font-poppins text-balance text-[2rem] font-semibold leading-[1.08] tracking-[-0.025em] text-[#30261f] sm:text-4xl lg:text-5xl">
             Why Choose UZCASA
           </h2>
           <p className="mt-5 max-w-xl text-base leading-7 text-[#6f6258]">

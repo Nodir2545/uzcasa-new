@@ -12,11 +12,11 @@ const socialLinks = [
 
 export function HomeContact() {
   return (
-    <section id="contact" className="scroll-mt-18 bg-[#fcfbf8] px-3 pb-3 sm:px-8 sm:pb-8">
+    <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-18 bg-[#fcfbf8] px-3 pb-3 sm:px-8 sm:pb-8">
       <div className="mx-auto max-w-7xl overflow-hidden rounded-2xl bg-[#30261f] text-[#fcfbf8]">
         <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
           <div className="p-6 sm:p-12 lg:p-14">
-            <h2 className="font-poppins text-balance text-[2rem] font-semibold leading-tight tracking-[-0.025em] sm:text-5xl">
+            <h2 id="contact-heading" className="font-poppins text-balance text-[2rem] font-semibold leading-tight tracking-[-0.025em] sm:text-5xl">
               {homeContact.title}
             </h2>
             <p className="mt-4 max-w-md text-base leading-7 text-[#fffdf8]/62 sm:mt-5">
@@ -56,7 +56,7 @@ export function HomeContact() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`UZCASA on ${social.label}`}
+                    aria-label={`Follow UZCASA on ${social.label}`}
                     className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#fffdf8]/14 px-3 text-xs font-semibold text-[#fffdf8]/78 transition-colors hover:border-[#e8b39f]/55 hover:text-[#fffdf8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8b39f]"
                   >
                     <social.icon className="h-4 w-4 text-[#e8b39f]" />

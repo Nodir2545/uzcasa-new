@@ -7,13 +7,13 @@ export function ProofOfWork() {
   const { feature, highlights } = proofOfWork
 
   return (
-    <section id="work" className="bg-[#f2f1ec] py-16 sm:py-20 lg:py-28">
+    <section id="work" aria-labelledby="work-heading" className="bg-[#f2f1ec] py-16 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#b85f42]">
             Proof of work
           </p>
-          <h2 className="font-poppins mt-4 text-balance text-[2rem] font-semibold leading-[1.08] tracking-[-0.025em] text-[#30261f] sm:text-4xl lg:text-5xl">
+          <h2 id="work-heading" className="font-poppins mt-4 text-balance text-[2rem] font-semibold leading-[1.08] tracking-[-0.025em] text-[#30261f] sm:text-4xl lg:text-5xl">
             See the care behind every transformation
           </h2>
           <p className="mt-5 max-w-xl text-base leading-7 text-[#6f6258]">

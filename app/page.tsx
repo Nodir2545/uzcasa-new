@@ -1,28 +1,29 @@
-import { contact } from "@/lib/content"
-import { HomeHero } from "@/components/home-hero"
-import { ServicesSection } from "@/components/services-section"
-import { ProofOfWork } from "@/components/proof-of-work"
-import { WhyChoose } from "@/components/why-choose"
-import { HowItWorks } from "@/components/how-it-works"
-import { HomeTestimonials } from "@/components/home-testimonials"
+import { ArrowRight } from "lucide-react"
+
 import { HomeContact } from "@/components/home-contact"
+import { HomeHero } from "@/components/home-hero"
+import { HomeTestimonials } from "@/components/home-testimonials"
+import { HowItWorks } from "@/components/how-it-works"
 import { MobileContactBar } from "@/components/mobile-contact-bar"
 import { MobileHeaderNav } from "@/components/mobile-header-nav"
-import { ArrowRight } from "lucide-react"
-import { Instagram, Facebook, TikTok } from "@/components/social-icons"
+import { ProofOfWork } from "@/components/proof-of-work"
+import { ServicesSection } from "@/components/services-section"
+import { Facebook, Instagram, TikTok } from "@/components/social-icons"
+import { WhyChoose } from "@/components/why-choose"
+import { contact } from "@/lib/content"
 import { housePainterJsonLd } from "@/lib/seo"
 import { serializeJsonLd } from "@/lib/structured-data"
 
 export default function HomePage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(housePainterJsonLd),
-        }}
-      />
-      <main className="font-inter min-h-screen overflow-hidden bg-[#fcfbf8] text-[#30261f]">
+    <div className="font-inter min-h-screen overflow-hidden bg-[#fcfbf8] text-[#30261f]">
+      <a
+        href="#main-content"
+        className="sr-only fixed left-4 top-4 z-[70] rounded-full bg-[#235b57] px-4 py-3 text-sm font-semibold text-white focus:not-sr-only focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b85f42]"
+      >
+        Skip to main content
+      </a>
+
       <header className="sticky top-0 z-50 border-b border-[#30261f]/8 bg-[#fcfbf8]/94 backdrop-blur-md">
         <div className="relative mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
           <a href="#top" className="font-poppins inline-flex min-h-11 items-center text-2xl font-semibold tracking-[-0.04em]" aria-label="UZCASA home">
@@ -42,30 +43,32 @@ export default function HomePage() {
         </div>
       </header>
 
-      <HomeHero />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(housePainterJsonLd),
+        }}
+      />
 
-      <ServicesSection />
-
-      <ProofOfWork />
-
-      <WhyChoose />
-
-      <HowItWorks />
-
-      <HomeTestimonials />
-
-      <HomeContact />
+      <main id="main-content" tabIndex={-1}>
+        <HomeHero />
+        <ServicesSection />
+        <ProofOfWork />
+        <WhyChoose />
+        <HowItWorks />
+        <HomeTestimonials />
+        <HomeContact />
+      </main>
 
       <footer className="bg-[#fcfbf8] py-7 sm:py-9">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 text-center text-sm text-[#6f6258] sm:gap-5 sm:px-8 md:flex-row md:text-left lg:px-10">
-          <a href="#top" className="font-poppins text-xl font-semibold text-[#30261f]">UZCASA<span className="text-[#b85f42]">.</span></a>
+          <a href="#top" className="font-poppins text-xl font-semibold text-[#30261f]" aria-label="UZCASA home">UZCASA<span className="text-[#b85f42]">.</span></a>
           <p>© {new Date().getFullYear()} UZCASA Painting &amp; Maintenance</p>
-          <div className="flex gap-2">{[{ href: contact.instagram, icon: Instagram, label: "Instagram" }, { href: contact.facebook, icon: Facebook, label: "Facebook" }, { href: contact.tiktok, icon: TikTok, label: "TikTok" }].map((social) => <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label} className="flex h-11 w-11 items-center justify-center rounded-full border border-[#30261f]/10 transition-colors hover:bg-[#f2f1ec] md:h-9 md:w-9"><social.icon className="h-4 w-4" /></a>)}</div>
+          <div className="flex gap-2">{[{ href: contact.instagram, icon: Instagram, label: "Instagram" }, { href: contact.facebook, icon: Facebook, label: "Facebook" }, { href: contact.tiktok, icon: TikTok, label: "TikTok" }].map((social) => <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`Follow UZCASA on ${social.label}`} className="flex h-11 w-11 items-center justify-center rounded-full border border-[#30261f]/10 transition-colors hover:bg-[#f2f1ec] md:h-9 md:w-9"><social.icon className="h-4 w-4" /></a>)}</div>
         </div>
       </footer>
 
       <MobileContactBar />
-      </main>
-    </>
+    </div>
   )
 }

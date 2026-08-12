@@ -735,7 +735,7 @@ test("homepage landmarks and links are accessible without changing destinations"
   const contact = await readSource("components/home-contact.tsx")
 
   assert.match(page, /href="#main-content"/)
-  assert.match(page, />Skip to main content</)
+  assert.match(page, />\s*Skip to main content\s*</)
   assert.match(page, /<main\s+id="main-content"\s+tabIndex=\{-1\}/)
   assert.ok(page.indexOf("<header") < page.indexOf("<main"))
   assert.ok(page.indexOf("</main>") < page.indexOf("<footer"))

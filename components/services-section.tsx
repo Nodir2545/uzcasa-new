@@ -6,10 +6,10 @@ export function ServicesSection() {
   const FeaturedIcon = homeServices.featured.icon
 
   return (
-    <section id="services" className="bg-[#fcfbf8] py-16 sm:py-20 lg:py-28">
+    <section id="services" aria-labelledby="services-heading" className="bg-[#fcfbf8] py-16 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="max-w-3xl">
-          <h2 className="font-poppins text-balance text-[2rem] font-semibold leading-[1.08] tracking-[-0.025em] text-[#30261f] sm:text-4xl lg:text-5xl">
+          <h2 id="services-heading" className="font-poppins text-balance text-[2rem] font-semibold leading-[1.08] tracking-[-0.025em] text-[#30261f] sm:text-4xl lg:text-5xl">
             One trusted team for the work your home needs
           </h2>
           <p className="mt-5 max-w-2xl text-base leading-7 text-[#6f6258]">

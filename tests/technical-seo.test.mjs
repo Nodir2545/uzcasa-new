@@ -130,3 +130,66 @@ test("design-preview routes are noindex and canonicalize to the homepage", async
     assert.match(source, /googleBot:\s*\{/)
   }
 })
+
+test("the approved landing page keeps one H1 and a logical section hierarchy", async () => {
+  const paths = [
+    "components/home-hero.tsx",
+    "components/services-section.tsx",
+    "components/proof-of-work.tsx",
+    "components/why-choose.tsx",
+    "components/how-it-works.tsx",
+    "components/home-testimonials.tsx",
+    "components/home-contact.tsx",
+  ]
+  const sources = await Promise.all(paths.map(readSource))
+  const combined = sources.join("\n")
+
+  assert.equal((combined.match(/<h1\b/g) || []).length, 1)
+  assert.equal((combined.match(/<h2\b/g) || []).length, 6)
+  assert.ok((combined.match(/<h3\b/g) || []).length > 6)
+
+  for (const headingId of [
+    "home-heading",
+    "services-heading",
+    "work-heading",
+    "why-choose-heading",
+    "process-heading",
+    "reviews-heading",
+    "contact-heading",
+  ]) {
+    assert.match(combined, new RegExp(`aria-labelledby=["']${headingId}["']`))
+    assert.match(combined, new RegExp(`id=["']${headingId}["']`))
+  }
+})
+
+test("homepage landmarks and links are accessible without changing destinations", async () => {
+  const page = await readSource("app/page.tsx")
+  const contact = await readSource("components/home-contact.tsx")
+
+  assert.match(page, /href="#main-content"/)
+  assert.match(page, />\s*Skip to main content\s*</)
+  assert.match(page, /<main\s+id="main-content"\s+tabIndex=\{-1\}/)
+  assert.ok(page.indexOf("<header") < page.indexOf("<main"))
+  assert.ok(page.indexOf("</main>") < page.indexOf("<footer"))
+  assert.ok(page.indexOf("</footer>") < page.indexOf("<MobileContactBar"))
+  assert.match(page, /aria-label=\{`Follow UZCASA on \$\{social\.label\}`\}/)
+  assert.match(contact, /aria-label=\{`Follow UZCASA on \$\{social\.label\}`\}/)
+  assert.match(page, /href="#services"/)
+  assert.match(page, /href="#work"/)
+  assert.match(page, /href="#process"/)
+  assert.match(page, /href="#reviews"/)
+  assert.match(page, /href="#contact"/)
+})
+
+test("meaningful images remain descriptive and duplicate comparison layers stay silent", async () => {
+  const content = await readSource("lib/content.ts")
+  const comparison = await readSource("components/before-after.tsx")
+
+  assert.match(content, /Professional painter applying a fresh coat/)
+  assert.match(content, /Representative exterior painting transformation/)
+  assert.match(content, /Representative finished kitchen/)
+  assert.match(content, /Representative hand-painted decorative tile/)
+  assert.match(comparison, /alt=\{`\$\{alt\}, after completion`\}/)
+  assert.match(comparison, /alt=""/)
+  assert.doesNotMatch(content, /alt:\s*["'](?:image|photo|project)["']/i)
+})
