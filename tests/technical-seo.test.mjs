@@ -39,3 +39,64 @@ test("root metadata defines canonical search and social fields", async () => {
   assert.match(seo, /home maintenance/)
   assert.match(seo, /homeHero\.image\.alt/)
 })
+
+test("HousePainter structured data contains verified facts and no local inventions", async () => {
+  const { buildHousePainterJsonLd, serializeJsonLd } = await import(
+    "../lib/structured-data.ts"
+  )
+  const data = buildHousePainterJsonLd({
+    id: "https://example.com/#business",
+    name: "UZCASA",
+    url: "https://example.com/",
+    description: "Residential painting and home maintenance.",
+    telephone: "+16175711114",
+    email: "uzcasa8@gmail.com",
+    image: "https://example.com/hero.webp",
+    sameAs: ["https://www.instagram.com/uzcasa8/"],
+    services: [
+      { name: "Drywall Repair", description: "Repair damaged walls." },
+      { name: "Pressure Washing", description: "Clean exterior surfaces." },
+    ],
+  })
+
+  assert.equal(data["@type"], "HousePainter")
+  assert.equal(data.telephone, "+16175711114")
+  assert.equal(data.email, "uzcasa8@gmail.com")
+  assert.deepEqual(data.sameAs, ["https://www.instagram.com/uzcasa8/"])
+  assert.deepEqual(
+    data.hasOfferCatalog.itemListElement.map((offer) => offer.itemOffered.name),
+    ["Drywall Repair", "Pressure Washing"],
+  )
+
+  const serialized = serializeJsonLd({ value: "</script><script>alert(1)</script>" })
+  assert.doesNotMatch(serialized, /<\/script>/)
+  assert.match(serialized, /\\u003c\/script>/)
+
+  for (const unsupported of [
+    "address",
+    "areaServed",
+    "aggregateRating",
+    "review",
+    "openingHours",
+    "priceRange",
+    "geo",
+  ]) {
+    assert.equal(unsupported in data, false)
+  }
+})
+
+test("the homepage renders one verified UZCASA JSON-LD entity", async () => {
+  const page = await readSource("app/page.tsx")
+  const seo = await readSource("lib/seo.ts")
+
+  assert.equal((page.match(/type="application\/ld\+json"/g) || []).length, 1)
+  assert.match(page, /serializeJsonLd\(housePainterJsonLd\)/)
+  assert.match(seo, /buildHousePainterJsonLd/)
+  assert.match(seo, /contact\.phoneHref\.replace\(["']tel:["'],\s*["']["']\)/)
+  assert.match(seo, /contact\.instagram/)
+  assert.match(seo, /contact\.facebook/)
+  assert.match(seo, /contact\.tiktok/)
+  assert.match(seo, /homeServices\.featured/)
+  assert.match(seo, /homeServices\.supporting/)
+  assert.match(seo, /homeServices\.additional/)
+})

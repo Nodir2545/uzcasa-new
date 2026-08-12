@@ -10,10 +10,19 @@ import { MobileContactBar } from "@/components/mobile-contact-bar"
 import { MobileHeaderNav } from "@/components/mobile-header-nav"
 import { ArrowRight } from "lucide-react"
 import { Instagram, Facebook, TikTok } from "@/components/social-icons"
+import { housePainterJsonLd } from "@/lib/seo"
+import { serializeJsonLd } from "@/lib/structured-data"
 
 export default function HomePage() {
   return (
-    <main className="font-inter min-h-screen overflow-hidden bg-[#fcfbf8] text-[#30261f]">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(housePainterJsonLd),
+        }}
+      />
+      <main className="font-inter min-h-screen overflow-hidden bg-[#fcfbf8] text-[#30261f]">
       <header className="sticky top-0 z-50 border-b border-[#30261f]/8 bg-[#fcfbf8]/94 backdrop-blur-md">
         <div className="relative mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
           <a href="#top" className="font-poppins inline-flex min-h-11 items-center text-2xl font-semibold tracking-[-0.04em]" aria-label="UZCASA home">
@@ -56,6 +65,7 @@ export default function HomePage() {
       </footer>
 
       <MobileContactBar />
-    </main>
+      </main>
+    </>
   )
 }
