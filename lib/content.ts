@@ -160,55 +160,6 @@ export const projects: Project[] = [
   },
 ]
 
-export type ProofOfWorkFeature = {
-  title: string
-  category: string
-  description: string
-  before: string
-  after: string
-  alt: string
-}
-
-export type ProofOfWorkHighlight = {
-  title: string
-  category: string
-  src: string
-  alt: string
-  aspect: "landscape" | "square"
-}
-
-// Replace this placeholder imagery and project copy with verified UZCASA work before launch.
-export const proofOfWork: {
-  feature: ProofOfWorkFeature
-  highlights: ProofOfWorkHighlight[]
-} = {
-  feature: {
-    title: "Craftsman Exterior Refresh",
-    category: "Exterior Painting",
-    description:
-      "Careful preparation and a crisp two-color finish brought the facade back to life.",
-    before: "/portfolio/placeholders/exterior-feature-before.webp",
-    after: "/portfolio/placeholders/exterior-feature-after.webp",
-    alt: "Representative exterior painting transformation of a craftsman home",
-  },
-  highlights: [
-    {
-      title: "Warm Kitchen Repaint",
-      category: "Interior Painting",
-      src: "/portfolio/placeholders/interior-kitchen-after.webp",
-      alt: "Representative finished kitchen with newly painted walls and cabinetry",
-      aspect: "landscape",
-    },
-    {
-      title: "Hand-Painted Tile Detail",
-      category: "Decorative Tile Painting",
-      src: "/portfolio/placeholders/tile-detail-after.webp",
-      alt: "Representative hand-painted decorative tile with terracotta and teal detail",
-      aspect: "square",
-    },
-  ],
-}
-
 export type GalleryItem = { src: string; title: string; category: string }
 
 export const gallery: GalleryItem[] = [

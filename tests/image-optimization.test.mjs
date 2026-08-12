@@ -32,6 +32,7 @@ test("before-and-after images use responsive Next Image layers", async () => {
 test("hero and supporting projects use the intended responsive image policy", async () => {
   const hero = await readSource("components/home-hero.tsx")
   const proof = await readSource("components/proof-of-work.tsx")
+  const projectCard = await readSource("components/portfolio-project-card.tsx")
   const comparison = await readSource("components/before-after.tsx")
   const testimonials = await readSource("components/testimonial-carousel.tsx")
 
@@ -39,12 +40,15 @@ test("hero and supporting projects use the intended responsive image policy", as
   assert.doesNotMatch(hero, /<img\b/)
   assert.match(hero, /priority/)
   assert.match(hero, /sizes="\(min-width: 1280px\) 650px/)
-  assert.match(proof, /import Image from "next\/image"/)
-  assert.doesNotMatch(proof, /<img\b/)
-  assert.match(proof, /fill/)
-  assert.match(proof, /loading="lazy"/)
-  assert.match(proof, /\(min-width: 1280px\) 696px/)
-  assert.match(proof, /\(min-width: 1280px\) 464px/)
+  assert.match(projectCard, /import Image from "next\/image"/)
+  assert.doesNotMatch(projectCard, /<img\b/)
+  assert.match(projectCard, /fill/)
+  assert.match(projectCard, /loading="lazy"/)
+  assert.match(projectCard, /sizes=\{sizes\}/)
+  assert.match(proof, /\(min-width: 1280px\) 580px/)
   assert.match(proof, /82vw/)
-  assert.doesNotMatch(comparison + proof + testimonials, /\bpriority\b|\bpreload\b/)
+  assert.doesNotMatch(
+    comparison + proof + projectCard + testimonials,
+    /\bpriority\b|\bpreload\b/,
+  )
 })

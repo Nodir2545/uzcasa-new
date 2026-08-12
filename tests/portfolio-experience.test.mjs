@@ -89,3 +89,20 @@ test("shared navigation routes Our work to the project index", async () => {
   assert.match(contactBar, /alwaysVisible\?: boolean/)
   assert.match(contactBar, /quoteHref\?: string/)
 })
+
+test("homepage proof of work keeps captions attached and supporting images aligned", async () => {
+  const proof = await readSource("components/proof-of-work.tsx")
+  const card = await readSource("components/portfolio-project-card.tsx")
+
+  assert.match(proof, /featuredPortfolioProject/)
+  assert.match(proof, /homepagePortfolioProjects/)
+  assert.match(proof, /View all projects/)
+  assert.match(proof, /href="\/our-work"/)
+  assert.doesNotMatch(proof, /minmax\(18rem,0\.75fr\)/)
+  assert.doesNotMatch(proof, /sm:text-right/)
+  assert.match(proof, /md:grid-cols-2/)
+  assert.match(proof, /md:items-start/)
+  assert.match(card, /aspect-\[4\/3\]/)
+  assert.match(card, /headingLevel/)
+  assert.match(card, /href=\{`\/our-work\/\$\{project\.slug\}`\}/)
+})

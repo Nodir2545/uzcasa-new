@@ -188,13 +188,18 @@ test("homepage landmarks and links are accessible without changing destinations"
 
 test("meaningful images remain descriptive and duplicate comparison layers stay silent", async () => {
   const content = await readSource("lib/content.ts")
+  const portfolio = await readSource("lib/portfolio-projects.ts")
   const comparison = await readSource("components/before-after.tsx")
+  const combinedContent = `${content}\n${portfolio}`
 
-  assert.match(content, /Professional painter applying a fresh coat/)
-  assert.match(content, /Representative exterior painting transformation/)
-  assert.match(content, /Representative finished kitchen/)
-  assert.match(content, /Representative hand-painted decorative tile/)
+  assert.match(combinedContent, /Professional painter applying a fresh coat/)
+  assert.match(combinedContent, /craftsman house exterior/i)
+  assert.match(combinedContent, /finished kitchen/i)
+  assert.match(combinedContent, /hand-painted.*tile detail/i)
   assert.match(comparison, /alt=\{`\$\{alt\}, after completion`\}/)
   assert.match(comparison, /alt=""/)
-  assert.doesNotMatch(content, /alt:\s*["'](?:image|photo|project)["']/i)
+  assert.doesNotMatch(
+    combinedContent,
+    /alt:\s*["'](?:image|photo|project)["']/i,
+  )
 })
