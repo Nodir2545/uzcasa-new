@@ -38,7 +38,7 @@ export function HomeTestimonials() {
                   href={google.reviewsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#30261f]/12 px-4 text-sm font-semibold text-[#30261f] transition-colors hover:bg-[#f7f1e7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235b57]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#30261f]/12 px-4 text-sm font-semibold text-[#30261f] transition-colors hover:bg-[#f2f1ec] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235b57]"
                 >
                   Read Google Reviews
                   <ArrowUpRight aria-hidden="true" className="h-4 w-4" />

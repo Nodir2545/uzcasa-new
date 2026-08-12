@@ -1,6 +1,6 @@
 # UZCASA Final Visual Design Refinement Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Refine the UZCASA homepage into a neutral, craft-led, custom local-services website by reducing repeated cards, decorative labels, icon containers, shadows, and floating elements while preserving all content, interactions, conversion paths, and responsive behavior.
 
@@ -68,7 +68,7 @@ No shared content type or data-flow change is required.
 - Consumes: existing `homeHero`, `contact`, `MobileHeaderNav`, and `MobileContactBar` APIs without changes.
 - Produces: the authoritative homepage surface tokens `#fcfbf8` and `#f2f1ec`; a neutral header/footer/menu; the same hero content and CTAs with a quieter assurance list.
 
-- [ ] **Step 1: Add the failing palette and hero-structure test**
+- [x] **Step 1: Add the failing palette and hero-structure test**
 
 Create `tests/visual-refinement.test.mjs` with:
 
@@ -117,7 +117,7 @@ test("hero assurances are one quiet list without repeated dividers", async () =>
 })
 ```
 
-- [ ] **Step 2: Run the focused test and verify it fails**
+- [x] **Step 2: Run the focused test and verify it fails**
 
 Run:
 
@@ -127,7 +127,7 @@ node --test tests/visual-refinement.test.mjs
 
 Expected: FAIL because current homepage files contain `#f7f1e7`, the canvas is `#fffdf8`, and the hero reassurance items use repeated borders and `Check` icons.
 
-- [ ] **Step 3: Apply the neutral document, header, footer, and menu surfaces**
+- [x] **Step 3: Apply the neutral document, header, footer, and menu surfaces**
 
 In `app/layout.tsx`, update the viewport and HTML class exactly:
 
@@ -182,7 +182,7 @@ components/testimonial-carousel.tsx
   bg-[#f7f1e7] -> bg-[#f2f1ec]
 ```
 
-- [ ] **Step 4: Simplify the hero assurance row**
+- [x] **Step 4: Simplify the hero assurance row**
 
 In `components/home-hero.tsx`, replace the imports and section surface:
 
@@ -213,7 +213,7 @@ Replace the assurance list with:
 </ul>
 ```
 
-- [ ] **Step 5: Run focused checks**
+- [x] **Step 5: Run focused checks**
 
 Run:
 
@@ -224,7 +224,7 @@ node --test tests/visual-refinement.test.mjs
 
 Expected: both tests PASS and TypeScript exits 0.
 
-- [ ] **Step 6: Commit the foundation**
+- [x] **Step 6: Commit the foundation**
 
 ```bash
 git add tests/visual-refinement.test.mjs app/layout.tsx app/page.tsx components/mobile-header-nav.tsx components/home-hero.tsx components/services-section.tsx components/proof-of-work.tsx components/why-choose.tsx components/how-it-works.tsx components/home-testimonials.tsx components/testimonial-carousel.tsx
@@ -243,7 +243,7 @@ git commit -m "feat: establish refined homepage surfaces"
 - Consumes: `homeServices.featured`, `homeServices.supporting`, and `homeServices.additional` without content or type changes.
 - Produces: one contained featured-service field, four open supporting-service rows, and one unboxed additional-services closing row with the existing contact CTA.
 
-- [ ] **Step 1: Add the failing services-structure test**
+- [x] **Step 1: Add the failing services-structure test**
 
 Append to `tests/visual-refinement.test.mjs`:
 
@@ -259,7 +259,7 @@ test("services use open rows instead of a repeated card grid", async () => {
 })
 ```
 
-- [ ] **Step 2: Run the focused test and verify it fails**
+- [x] **Step 2: Run the focused test and verify it fails**
 
 Run:
 
@@ -269,7 +269,7 @@ node --test tests/visual-refinement.test.mjs
 
 Expected: the new services test FAILS because the eyebrow, `AdditionalIcon`, and rounded supporting cards still exist.
 
-- [ ] **Step 3: Replace the services component with the approved composition**
+- [x] **Step 3: Replace the services component with the approved composition**
 
 Replace `components/services-section.tsx` with:
 
@@ -361,7 +361,7 @@ export function ServicesSection() {
 }
 ```
 
-- [ ] **Step 4: Run focused checks**
+- [x] **Step 4: Run focused checks**
 
 Run:
 
@@ -372,7 +372,7 @@ node --test tests/visual-refinement.test.mjs
 
 Expected: all visual-refinement tests PASS and TypeScript exits 0.
 
-- [ ] **Step 5: Commit the services composition**
+- [x] **Step 5: Commit the services composition**
 
 ```bash
 git add tests/visual-refinement.test.mjs components/services-section.tsx
@@ -394,7 +394,7 @@ git commit -m "feat: open up the services composition"
 - Consumes: existing `proofOfWork`, `homeTrust`, `homeProcessSteps`, and `BeforeAfter` props without changes.
 - Produces: the stone portfolio surface, one green trust field paired with an open trust list, and a non-card process sequence.
 
-- [ ] **Step 1: Add failing trust and process structure tests**
+- [x] **Step 1: Add failing trust and process structure tests**
 
 Append to `tests/visual-refinement.test.mjs`:
 
@@ -419,7 +419,7 @@ test("process uses open numbered rows instead of cards", async () => {
 })
 ```
 
-- [ ] **Step 2: Run the focused test and verify it fails**
+- [x] **Step 2: Run the focused test and verify it fails**
 
 Run:
 
@@ -429,7 +429,7 @@ node --test tests/visual-refinement.test.mjs
 
 Expected: the new trust and process tests FAIL against the two-panel trust map and numbered-card process layout.
 
-- [ ] **Step 3: Align the portfolio with the neutral system**
+- [x] **Step 3: Align the portfolio with the neutral system**
 
 In `components/proof-of-work.tsx`:
 
@@ -440,7 +440,7 @@ In `components/proof-of-work.tsx`:
 
 In `components/before-after.tsx`, change the light `After` label surface from `bg-[#fffdf8]/90` to `bg-[#fcfbf8]/92`. Do not change pointer, touch, keyboard, image loading, or slider semantics.
 
-- [ ] **Step 4: Replace the trust section with one field and one open list**
+- [x] **Step 4: Replace the trust section with one field and one open list**
 
 Replace `components/why-choose.tsx` with:
 
@@ -517,7 +517,7 @@ export function WhyChoose() {
 }
 ```
 
-- [ ] **Step 5: Replace process cards with an editorial sequence**
+- [x] **Step 5: Replace process cards with an editorial sequence**
 
 Replace `components/how-it-works.tsx` with:
 
@@ -561,7 +561,7 @@ export function HowItWorks() {
 }
 ```
 
-- [ ] **Step 6: Run focused and behavior checks**
+- [x] **Step 6: Run focused and behavior checks**
 
 Run:
 
@@ -573,7 +573,7 @@ node --experimental-strip-types --test tests/mobile-contact.test.mjs tests/quote
 
 Expected: visual invariants PASS, all six existing behavior tests PASS, and TypeScript exits 0.
 
-- [ ] **Step 7: Commit the evidence and trust sections**
+- [x] **Step 7: Commit the evidence and trust sections**
 
 ```bash
 git add tests/visual-refinement.test.mjs components/proof-of-work.tsx components/before-after.tsx components/why-choose.tsx components/how-it-works.tsx
@@ -595,7 +595,7 @@ git commit -m "feat: refine work trust and process layouts"
 - Consumes: existing `TestimonialCarousel` props, `HomeTestimonial`, `contact`, `homeContact`, `QuoteEmailForm` props, and `buildQuoteMailto` behavior unchanged.
 - Produces: one central testimonial composition without decorative side previews and a single continuous dark/light contact split without a floating form card.
 
-- [ ] **Step 1: Add failing testimonial and contact structure tests**
+- [x] **Step 1: Add failing testimonial and contact structure tests**
 
 Append to `tests/visual-refinement.test.mjs`:
 
@@ -621,7 +621,7 @@ test("contact form is a flush pane inside one structural block", async () => {
 })
 ```
 
-- [ ] **Step 2: Run the focused test and verify it fails**
+- [x] **Step 2: Run the focused test and verify it fails**
 
 Run:
 
@@ -631,7 +631,7 @@ node --test tests/visual-refinement.test.mjs
 
 Expected: the new tests FAIL because the preview component and inset form container still exist.
 
-- [ ] **Step 3: Remove decorative carousel previews without changing state behavior**
+- [x] **Step 3: Remove decorative carousel previews without changing state behavior**
 
 In `components/testimonial-carousel.tsx`:
 
@@ -687,7 +687,7 @@ Keep all state variables, timers, reduced-motion handling, navigation, live anno
 
 In `components/home-testimonials.tsx`, retain the Task 1 `hover:bg-[#f2f1ec]` treatment. Keep the section, copy, disclaimer, and optional Google actions unchanged.
 
-- [ ] **Step 4: Make contact one continuous structural block**
+- [x] **Step 4: Make contact one continuous structural block**
 
 In `components/home-contact.tsx`:
 
@@ -717,7 +717,7 @@ className="bg-[#fcfbf8] p-5 text-[#30261f] sm:p-9 lg:border-l lg:border-[#30261f
 
 Keep the form ID, accessible label, submit handler, controls, validation attributes, field order, CTA, and note unchanged.
 
-- [ ] **Step 5: Run all focused checks**
+- [x] **Step 5: Run all focused checks**
 
 Run:
 
@@ -729,7 +729,7 @@ node --experimental-strip-types --test tests/mobile-contact.test.mjs tests/quote
 
 Expected: all visual tests PASS, all six behavior tests PASS, and TypeScript exits 0.
 
-- [ ] **Step 6: Commit the testimonial and contact close**
+- [x] **Step 6: Commit the testimonial and contact close**
 
 ```bash
 git add tests/visual-refinement.test.mjs components/home-testimonials.tsx components/testimonial-carousel.tsx components/home-contact.tsx components/quote-email-form.tsx
@@ -748,7 +748,7 @@ git commit -m "feat: focus reviews and unify contact close"
 - Consumes: complete refined homepage and all preserved interactive components.
 - Produces: verified production output, clean responsive screenshots, a completed plan checklist, and a clean Git worktree.
 
-- [ ] **Step 1: Run the complete reproducible source audit**
+- [x] **Step 1: Run the complete reproducible source audit**
 
 Run:
 
@@ -761,7 +761,7 @@ git diff --check
 
 Expected: every test passes, TypeScript exits 0, and `git diff --check` prints no errors.
 
-- [ ] **Step 2: Build the production site**
+- [x] **Step 2: Build the production site**
 
 Run:
 
@@ -777,7 +777,7 @@ Expected:
 
 If Next.js regenerates untracked `next-env.d.ts`, remove only that generated untracked file with `apply_patch`; do not remove any tracked user file.
 
-- [ ] **Step 3: Start a fresh production preview**
+- [x] **Step 3: Start a fresh production preview**
 
 Stop only the known UZCASA preview process bound to `127.0.0.1:3011`, then run:
 
@@ -787,7 +787,7 @@ npm run start -- --hostname 127.0.0.1 --port 3011
 
 Expected: Next.js reports `Ready` and serves `http://127.0.0.1:3011/`.
 
-- [ ] **Step 4: Verify the complete desktop composition at 1280x900**
+- [x] **Step 4: Verify the complete desktop composition at 1280x900**
 
 Open `http://127.0.0.1:3011/` in the in-app browser at 1280x900 and capture a full-page screenshot.
 
@@ -806,7 +806,7 @@ Verify:
 - no gradient, decorative badge, unnecessary icon circle, or new animation is visible;
 - there is no horizontal overflow.
 
-- [ ] **Step 5: Verify mobile composition at 320x720 and 390x844**
+- [x] **Step 5: Verify mobile composition at 320x720 and 390x844**
 
 At each width, capture the hero and one full-page screenshot.
 
@@ -825,11 +825,11 @@ Verify:
 - sticky Call and Get a Quote actions remain at least 46 pixels in the 56-pixel bar, hide over hero/contact, and show between them;
 - no horizontal overflow or covered content appears.
 
-- [ ] **Step 6: Verify the tablet transition at 768x1024**
+- [x] **Step 6: Verify the tablet transition at 768x1024**
 
 At 768x1024, verify the desktop navigation is active, the mobile menu and sticky contact bar are hidden, Services and Why Choose use their intended two-column transitions, the project rail is a static grid, Process remains readable, and there is no horizontal overflow.
 
-- [ ] **Step 7: Regression-test interactive behavior**
+- [x] **Step 7: Regression-test interactive behavior**
 
 In the browser:
 
@@ -841,7 +841,7 @@ In the browser:
 6. Verify phone links resolve to `tel:+16175711114` and quote links resolve to `#contact`.
 7. Open `/warm` and `/bold`; verify both render without an application error or horizontal overflow.
 
-- [ ] **Step 8: Fix any verified visual or responsive regressions**
+- [x] **Step 8: Fix any verified visual or responsive regressions**
 
 Use this bounded correction table and edit only the smallest responsible component with `apply_patch`:
 
@@ -857,7 +857,7 @@ Use this bounded correction table and edit only the smallest responsible compone
 
 After any correction, repeat Steps 1, 2, and the affected viewport or interaction check. Do not broaden the redesign or change copy to hide a layout problem.
 
-- [ ] **Step 9: Complete the plan checklist and commit the audit**
+- [x] **Step 9: Complete the plan checklist and commit the audit**
 
 Change every checkbox in this file from `[ ]` to `[x]`, then run:
 

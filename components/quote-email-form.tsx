@@ -31,7 +31,7 @@ export function QuoteEmailForm({ recipient, note }: Props) {
   return (
     <form
       id="quote-form"
-      className="m-1.5 rounded-[1.25rem] bg-[#fffdf8] p-5 text-[#30261f] sm:m-3 sm:rounded-[1.5rem] sm:p-9"
+      className="bg-[#fcfbf8] p-5 text-[#30261f] sm:p-9 lg:border-l lg:border-[#30261f]/10 lg:p-12"
       aria-label="Free quote request"
       onSubmit={handleSubmit}
     >

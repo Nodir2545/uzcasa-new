@@ -5,7 +5,7 @@ export function ProofOfWork() {
   const { feature, highlights } = proofOfWork
 
   return (
-    <section id="work" className="bg-[#f7f1e7] py-16 sm:py-20 lg:py-28">
+    <section id="work" className="bg-[#f2f1ec] py-16 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#b85f42]">
@@ -25,7 +25,7 @@ export function ProofOfWork() {
             after={feature.after}
             alt={feature.alt}
             aspectClassName="aspect-[4/3] lg:aspect-[16/10]"
-            className="shadow-[0_24px_60px_rgba(48,38,31,0.14)]"
+            className="shadow-[0_22px_54px_rgba(48,38,31,0.11)]"
             rounded="rounded-[1.25rem] sm:rounded-[1.5rem]"
           />
           <figcaption className="mt-5 grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(18rem,0.75fr)] sm:items-end sm:gap-8">

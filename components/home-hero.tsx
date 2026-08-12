@@ -1,11 +1,11 @@
 import Image from "next/image"
-import { ArrowRight, Check, Phone } from "lucide-react"
+import { ArrowRight, Phone } from "lucide-react"
 
 import { contact, homeHero } from "@/lib/content"
 
 export function HomeHero() {
   return (
-    <section id="top" className="bg-[#f7f1e7]">
+    <section id="top" className="bg-[#f2f1ec]">
       <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-14 lg:px-10 lg:py-10 xl:py-12">
         <div className="grid items-center gap-7 sm:gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-12 xl:gap-16">
           <div className="max-w-xl">
@@ -28,7 +28,7 @@ export function HomeHero() {
               </a>
               <a
                 href={contact.phoneHref}
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-[#30261f]/15 bg-[#fffdf8]/60 px-4 text-sm font-semibold text-[#30261f] transition-colors hover:bg-[#fffdf8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235b57] sm:min-h-13 sm:w-auto sm:px-7"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-[#30261f]/15 bg-[#fcfbf8]/70 px-4 text-sm font-semibold text-[#30261f] transition-colors hover:bg-[#fcfbf8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235b57] sm:min-h-13 sm:w-auto sm:px-7"
               >
                 <Phone className="h-4 w-4 text-[#235b57]" aria-hidden="true" />
                 Call Now
@@ -36,7 +36,7 @@ export function HomeHero() {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-[1.5rem] bg-[#d9cbbd] shadow-[0_20px_50px_rgba(48,38,31,0.14)] sm:rounded-[2rem] lg:shadow-[0_28px_70px_rgba(48,38,31,0.16)]">
+          <div className="overflow-hidden rounded-[1.25rem] bg-[#d9cbbd] shadow-[0_20px_50px_rgba(48,38,31,0.12)] sm:rounded-[1.5rem]">
             <Image
               src={homeHero.image.src}
               alt={homeHero.image.alt}
@@ -51,16 +51,10 @@ export function HomeHero() {
 
         <ul
           aria-label="Service assurances"
-          className="mt-5 grid grid-cols-3 border-t border-[#30261f]/10 text-center text-[10px] font-semibold leading-4 text-[#235b57] sm:mt-8 sm:text-xs"
+          className="mt-5 flex min-h-11 items-center justify-between gap-3 border-t border-[#30261f]/10 pt-4 text-[10px] font-semibold leading-4 text-[#235b57] sm:mt-8 sm:min-h-12 sm:justify-start sm:gap-10 sm:pt-5 sm:text-xs"
         >
           {homeHero.trustSignals.map((signal) => (
-            <li
-              key={signal}
-              className="flex min-h-11 items-center justify-center gap-1 border-r border-[#30261f]/10 px-1.5 py-2.5 last:border-r-0 sm:min-h-12 sm:gap-2 sm:px-2 sm:py-3"
-            >
-              <Check className="h-3.5 w-3.5 shrink-0 text-[#b85f42]" aria-hidden="true" />
-              <span>{signal}</span>
-            </li>
+            <li key={signal}>{signal}</li>
           ))}
         </ul>
       </div>

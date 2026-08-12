@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#f7f1e7',
+  themeColor: '#fcfbf8',
 }
 
 export default function RootLayout({
@@ -32,7 +32,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${playfair.variable} ${poppins.variable} ${spaceGrotesk.variable} light bg-[#fffdf8]`}
+      className={`${inter.variable} ${playfair.variable} ${poppins.variable} ${spaceGrotesk.variable} light bg-[#fcfbf8]`}
     >
       <body className="antialiased">
         {children}

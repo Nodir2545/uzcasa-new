@@ -37,7 +37,7 @@ export function MobileHeaderNav() {
         aria-expanded={open}
         aria-controls="mobile-primary-navigation"
         onClick={() => setOpen((current) => !current)}
-        className="flex h-11 w-11 items-center justify-center rounded-full border border-[#30261f]/10 bg-[#fffdf8] text-[#30261f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235b57] active:scale-[0.98]"
+        className="flex h-11 w-11 items-center justify-center rounded-full border border-[#30261f]/10 bg-[#fcfbf8] text-[#30261f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235b57] active:scale-[0.98]"
       >
         {open ? (
           <X className="h-5 w-5" aria-hidden="true" />
@@ -58,13 +58,13 @@ export function MobileHeaderNav() {
             : "pointer-events-none scale-y-95 opacity-0")
         }
       >
-        <div className="mx-auto grid max-w-7xl overflow-hidden rounded-2xl border border-[#30261f]/10 bg-[#fffdf8]/98 p-2 shadow-[0_20px_50px_rgba(48,38,31,0.16)] backdrop-blur-md">
+        <div className="mx-auto grid max-w-7xl overflow-hidden rounded-2xl border border-[#30261f]/10 bg-[#fcfbf8]/98 p-2 shadow-[0_20px_50px_rgba(48,38,31,0.16)] backdrop-blur-md">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="flex min-h-12 items-center justify-between rounded-xl px-4 text-sm font-semibold text-[#30261f] transition-colors hover:bg-[#f7f1e7] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#235b57]"
+              className="flex min-h-12 items-center justify-between rounded-xl px-4 text-sm font-semibold text-[#30261f] transition-colors hover:bg-[#f2f1ec] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#235b57]"
             >
               {link.label}
               <span aria-hidden="true" className="text-[#b85f42]">

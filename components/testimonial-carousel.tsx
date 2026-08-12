@@ -64,43 +64,6 @@ function getLayerStyle(
   }
 }
 
-function ReviewPreview({
-  review,
-  side,
-  dimmed,
-}: {
-  review: HomeTestimonial
-  side: "previous" | "next"
-  dimmed: boolean
-}) {
-  const position =
-    side === "previous"
-      ? "right-[calc(100%+1rem)]"
-      : "left-[calc(100%+1rem)]"
-
-  return (
-    <div
-      aria-hidden="true"
-      className={
-        "pointer-events-none absolute inset-y-8 hidden w-full overflow-hidden rounded-[1.35rem] border border-[#30261f]/8 bg-[#f7f1e7] transition-opacity duration-[420ms] lg:block " +
-        (dimmed ? "opacity-[0.38] " : "opacity-[0.55] ") +
-        position
-      }
-    >
-      <img
-        src={review.after}
-        alt=""
-        width={1200}
-        height={800}
-        loading="lazy"
-        decoding="async"
-        className="h-full w-full object-cover saturate-[0.75]"
-      />
-      <div className="absolute inset-0 bg-[#30261f]/18" />
-    </div>
-  )
-}
-
 function ReviewSlide({
   review,
   index,
@@ -133,7 +96,7 @@ function ReviewSlide({
       aria-label={accessible ? slideLabel : undefined}
       aria-hidden={accessible ? undefined : true}
       inert={accessible ? undefined : true}
-      className="relative z-10 grid overflow-hidden rounded-[1.5rem] border border-[#30261f]/8 bg-[#f7f1e7] shadow-[0_24px_60px_rgba(48,38,31,0.13)] lg:min-h-[28rem] lg:grid-cols-[minmax(0,1.25fr)_minmax(18rem,0.75fr)]"
+      className="relative z-10 grid overflow-hidden rounded-[1.5rem] border border-[#30261f]/8 bg-[#f2f1ec] shadow-[0_24px_60px_rgba(48,38,31,0.13)] lg:min-h-[28rem] lg:grid-cols-[minmax(0,1.25fr)_minmax(18rem,0.75fr)]"
     >
       <BeforeAfter
         before={review.before}
@@ -358,10 +321,6 @@ export function TestimonialCarousel({
     }
   }
 
-  const previewBaseIndex = outgoingIndex ?? activeIndex
-  const previousIndex = wrapIndex(previewBaseIndex - 1, total)
-  const nextIndex = wrapIndex(previewBaseIndex + 1, total)
-
   return (
     <div
       role="region"
@@ -376,22 +335,7 @@ export function TestimonialCarousel({
       onPointerCancelCapture={handlePointerEnd}
     >
       <div className="relative overflow-hidden py-5 sm:py-9">
-        <div className="relative mx-auto lg:w-[calc(100%-10rem)]">
-          {total > 1 && (
-            <>
-              <ReviewPreview
-                review={reviews[previousIndex]}
-                side="previous"
-                dimmed={transitioning}
-              />
-              <ReviewPreview
-                review={reviews[nextIndex]}
-                side="next"
-                dimmed={transitioning}
-              />
-            </>
-          )}
-
+        <div className="relative mx-auto lg:max-w-6xl">
           <div className="grid">
             {outgoingIndex !== null && (
               <div
@@ -453,12 +397,12 @@ export function TestimonialCarousel({
           onClick={showPrevious}
           disabled={transitioning}
           aria-label="Show previous review"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#30261f]/12 bg-[#fffdf8] text-[#30261f] transition-colors hover:bg-[#f7f1e7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235b57] disabled:cursor-wait disabled:opacity-[0.45]"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#30261f]/12 bg-[#fcfbf8] text-[#30261f] transition-colors hover:bg-[#f2f1ec] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235b57] disabled:cursor-wait disabled:opacity-[0.45]"
         >
           <ChevronLeft aria-hidden="true" className="h-5 w-5" />
         </button>
 
-        <span className="inline-flex h-11 min-w-14 items-center justify-center rounded-full border border-[#30261f]/10 bg-[#f7f1e7] px-3 text-xs font-semibold tabular-nums text-[#6f6258] sm:hidden">
+        <span className="inline-flex h-11 min-w-14 items-center justify-center rounded-full border border-[#30261f]/10 bg-[#f2f1ec] px-3 text-xs font-semibold tabular-nums text-[#6f6258] sm:hidden">
           {activeIndex + 1} / {total}
         </span>
 
@@ -491,7 +435,7 @@ export function TestimonialCarousel({
           onClick={showNext}
           disabled={transitioning}
           aria-label="Show next review"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#30261f]/12 bg-[#fffdf8] text-[#30261f] transition-colors hover:bg-[#f7f1e7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235b57] disabled:cursor-wait disabled:opacity-[0.45]"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#30261f]/12 bg-[#fcfbf8] text-[#30261f] transition-colors hover:bg-[#f2f1ec] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235b57] disabled:cursor-wait disabled:opacity-[0.45]"
         >
           <ChevronRight aria-hidden="true" className="h-5 w-5" />
         </button>
@@ -505,7 +449,7 @@ export function TestimonialCarousel({
               : "Pause automatic review rotation"
           }
           aria-pressed={rotationStopped}
-          className="inline-flex h-11 items-center gap-2 rounded-full border border-[#30261f]/12 bg-[#fffdf8] px-4 text-xs font-semibold text-[#6f6258] transition-colors hover:bg-[#f7f1e7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235b57] sm:ml-1"
+          className="inline-flex h-11 items-center gap-2 rounded-full border border-[#30261f]/12 bg-[#fcfbf8] px-4 text-xs font-semibold text-[#6f6258] transition-colors hover:bg-[#f2f1ec] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235b57] sm:ml-1"
         >
           {rotationStopped ? (
             <Play aria-hidden="true" className="h-4 w-4" />

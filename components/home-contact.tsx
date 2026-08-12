@@ -12,14 +12,11 @@ const socialLinks = [
 
 export function HomeContact() {
   return (
-    <section id="contact" className="scroll-mt-18 px-3 pb-3 sm:px-8 sm:pb-8">
-      <div className="mx-auto max-w-7xl overflow-hidden rounded-[1.5rem] bg-[#30261f] text-[#fffdf8] sm:rounded-[2rem]">
+    <section id="contact" className="scroll-mt-18 bg-[#fcfbf8] px-3 pb-3 sm:px-8 sm:pb-8">
+      <div className="mx-auto max-w-7xl overflow-hidden rounded-2xl bg-[#30261f] text-[#fcfbf8]">
         <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
           <div className="p-6 sm:p-12 lg:p-14">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e8b39f]">
-              {homeContact.eyebrow}
-            </p>
-            <h2 className="font-poppins mt-4 text-balance text-[2rem] font-semibold leading-tight tracking-[-0.025em] sm:text-5xl">
+            <h2 className="font-poppins text-balance text-[2rem] font-semibold leading-tight tracking-[-0.025em] sm:text-5xl">
               {homeContact.title}
             </h2>
             <p className="mt-4 max-w-md text-base leading-7 text-[#fffdf8]/62 sm:mt-5">
@@ -49,7 +46,7 @@ export function HomeContact() {
             </div>
 
             <div className="mt-7 border-t border-[#fffdf8]/10 pt-5 sm:mt-8 sm:pt-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#fffdf8]/46">
+              <p className="text-sm font-semibold text-[#fcfbf8]/62">
                 Follow UZCASA
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
