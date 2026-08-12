@@ -76,7 +76,7 @@ export function MobileContactBar() {
           : "pointer-events-none translate-y-[calc(100%_+_1rem)] opacity-0")
       }
     >
-      <div className="mx-auto grid h-14 max-w-sm grid-cols-[0.8fr_1.2fr] gap-1.5 rounded-[1.15rem] border border-white/10 bg-[#30261f]/96 p-1.5 text-[#fffdf8] shadow-[0_16px_44px_rgba(48,38,31,0.28)] backdrop-blur-md">
+      <div className="mx-auto grid h-14 max-w-sm grid-cols-[0.8fr_1.2fr] gap-1.5 rounded-[1.15rem] border border-white/10 bg-[#30261f]/96 p-1 text-[#fffdf8] shadow-[0_16px_44px_rgba(48,38,31,0.28)] backdrop-blur-md">
         <a
           href={contact.phoneHref}
           aria-label={`Call UZCASA at ${contact.phone}`}
