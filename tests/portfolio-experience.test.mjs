@@ -1,0 +1,66 @@
+import assert from "node:assert/strict"
+import { access, readFile } from "node:fs/promises"
+import test from "node:test"
+
+const projectRoot = new URL("../", import.meta.url)
+const readSource = (path) => readFile(new URL(path, projectRoot), "utf8")
+
+test("portfolio data defines six complete and unique service projects", async () => {
+  const {
+    featuredPortfolioProject,
+    getPortfolioProject,
+    homepagePortfolioProjects,
+    portfolioProjects,
+  } = await import("../lib/portfolio-projects.ts")
+
+  const expectedCategories = [
+    "Interior & Exterior Painting",
+    "Decorative / Tile Painting",
+    "Drywall Repair",
+    "Pressure Washing",
+    "Home Maintenance",
+    "Other Home Improvement Services",
+  ]
+
+  assert.equal(portfolioProjects.length, 6)
+  assert.deepEqual(
+    portfolioProjects.map((project) => project.category),
+    expectedCategories,
+  )
+  assert.equal(new Set(portfolioProjects.map((project) => project.slug)).size, 6)
+  assert.equal(featuredPortfolioProject, portfolioProjects[0])
+  assert.deepEqual(homepagePortfolioProjects, portfolioProjects.slice(1, 3))
+
+  for (const project of portfolioProjects) {
+    assert.equal(getPortfolioProject(project.slug), project)
+    assert.equal(project.gallery.length, 2)
+    assert.equal(project.review.isSample, true)
+    assert.equal(project.review.attribution, "Sample homeowner")
+    assert.ok(project.summary.length > 30)
+    assert.ok(project.condition.length > 20)
+    assert.ok(project.workCompleted.length > 20)
+    assert.ok(project.result.length > 20)
+
+    for (const image of [project.before, project.after, ...project.gallery]) {
+      assert.match(image.src, /^\/portfolio\//)
+      assert.ok(image.alt.length > 24)
+      assert.doesNotMatch(image.alt, /^(image|photo|project)$/i)
+      await access(new URL(`../public${image.src}`, import.meta.url))
+    }
+  }
+
+  assert.equal(getPortfolioProject("missing-project"), undefined)
+})
+
+test("portfolio source contains no unsupported trust claims", async () => {
+  const source = await readSource("lib/portfolio-projects.ts")
+
+  for (const unsupported of [
+    "aggregateRating",
+    "verified customer",
+    "project price",
+    "project duration",
+  ]) {
+    assert.doesNotMatch(source.toLowerCase(), new RegExp(unsupported))
+  }
+})
