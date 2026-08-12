@@ -65,7 +65,7 @@
 - Produces: `SITE_NAME`, `SEO_TITLE`, `SEO_DESCRIPTION`, and `socialImage` in `lib/seo.ts`.
 - Produces: static Next.js `metadata` containing canonical, Open Graph, Twitter, and robots fields.
 
-- [ ] **Step 1: Write the failing canonical and metadata tests**
+- [x] **Step 1: Write the failing canonical and metadata tests**
 
 Create `tests/technical-seo.test.mjs`:
 
@@ -113,7 +113,7 @@ test("root metadata defines canonical search and social fields", async () => {
 })
 ```
 
-- [ ] **Step 2: Run the focused test and verify the expected failure**
+- [x] **Step 2: Run the focused test and verify the expected failure**
 
 Run:
 
@@ -123,7 +123,7 @@ node --experimental-strip-types --test tests/technical-seo.test.mjs
 
 Expected: FAIL because `lib/site-url.ts` and `lib/seo.ts` do not exist and the root layout has no canonical, Open Graph, or Twitter metadata.
 
-- [ ] **Step 3: Implement canonical URL resolution**
+- [x] **Step 3: Implement canonical URL resolution**
 
 Create `lib/site-url.ts`:
 
@@ -149,7 +149,7 @@ export function absoluteUrl(path = "/"): string {
 }
 ```
 
-- [ ] **Step 4: Add the shared page SEO values**
+- [x] **Step 4: Add the shared page SEO values**
 
 Create `lib/seo.ts`:
 
@@ -172,7 +172,7 @@ export const socialImage = {
 export { absoluteUrl, siteOrigin }
 ```
 
-- [ ] **Step 5: Replace the root metadata with complete search and sharing metadata**
+- [x] **Step 5: Replace the root metadata with complete search and sharing metadata**
 
 Replace the imports and metadata block at the top of `app/layout.tsx` with:
 
@@ -241,7 +241,7 @@ export const metadata: Metadata = {
 
 Leave the `viewport` export and `RootLayout` markup unchanged.
 
-- [ ] **Step 6: Run the focused tests and TypeScript**
+- [x] **Step 6: Run the focused tests and TypeScript**
 
 Run:
 
@@ -252,7 +252,7 @@ node --experimental-strip-types --test tests/technical-seo.test.mjs
 
 Expected: both SEO tests pass and TypeScript exits 0.
 
-- [ ] **Step 7: Commit canonical and metadata support**
+- [x] **Step 7: Commit canonical and metadata support**
 
 ```bash
 git add app/layout.tsx lib/site-url.ts lib/seo.ts tests/technical-seo.test.mjs
@@ -274,7 +274,7 @@ git commit -m "feat: add canonical and social metadata"
 - Produces: `buildHousePainterJsonLd(input)`, `serializeJsonLd(value)`, and `housePainterJsonLd`.
 - Renders: one server-side `<script type="application/ld+json">` on `/`.
 
-- [ ] **Step 1: Append failing structured-data tests**
+- [x] **Step 1: Append failing structured-data tests**
 
 Append to `tests/technical-seo.test.mjs`:
 
@@ -341,7 +341,7 @@ test("the homepage renders one verified UZCASA JSON-LD entity", async () => {
 })
 ```
 
-- [ ] **Step 2: Run the focused tests and verify the expected failure**
+- [x] **Step 2: Run the focused tests and verify the expected failure**
 
 Run:
 
@@ -351,7 +351,7 @@ node --experimental-strip-types --test tests/technical-seo.test.mjs
 
 Expected: the two new tests fail because the structured-data builder and homepage JSON-LD script do not exist.
 
-- [ ] **Step 3: Implement the pure structured-data builder and safe serializer**
+- [x] **Step 3: Implement the pure structured-data builder and safe serializer**
 
 Create `lib/structured-data.ts`:
 
@@ -405,7 +405,7 @@ export function serializeJsonLd(value: unknown): string {
 }
 ```
 
-- [ ] **Step 4: Build the UZCASA structured-data instance from verified content**
+- [x] **Step 4: Build the UZCASA structured-data instance from verified content**
 
 Replace `lib/seo.ts` with:
 
@@ -450,7 +450,7 @@ export const housePainterJsonLd = buildHousePainterJsonLd({
 export { absoluteUrl, siteOrigin }
 ```
 
-- [ ] **Step 5: Render JSON-LD in the server component**
+- [x] **Step 5: Render JSON-LD in the server component**
 
 Add this import to `app/page.tsx`:
 
@@ -481,7 +481,7 @@ Change the closing `</main>` to:
 
 Do not move any visual element yet; Task 4 performs the landmark-only restructuring.
 
-- [ ] **Step 6: Run the focused tests and TypeScript**
+- [x] **Step 6: Run the focused tests and TypeScript**
 
 Run:
 
@@ -492,7 +492,7 @@ node --experimental-strip-types --test tests/technical-seo.test.mjs
 
 Expected: all four SEO tests pass and TypeScript exits 0.
 
-- [ ] **Step 7: Commit the structured data**
+- [x] **Step 7: Commit the structured data**
 
 ```bash
 git add app/page.tsx lib/seo.ts lib/structured-data.ts tests/technical-seo.test.mjs
@@ -515,7 +515,7 @@ git commit -m "feat: add verified HousePainter structured data"
 - Produces: Next.js metadata routes `/sitemap.xml` and `/robots.txt`.
 - Produces: route-level `Metadata` exports marking both preview routes `noindex, nofollow`.
 
-- [ ] **Step 1: Append failing crawl-policy tests**
+- [x] **Step 1: Append failing crawl-policy tests**
 
 Append to `tests/technical-seo.test.mjs`:
 
@@ -551,7 +551,7 @@ test("design-preview routes are noindex and canonicalize to the homepage", async
 })
 ```
 
-- [ ] **Step 2: Run the focused tests and verify the expected failure**
+- [x] **Step 2: Run the focused tests and verify the expected failure**
 
 Run:
 
@@ -561,7 +561,7 @@ node --experimental-strip-types --test tests/technical-seo.test.mjs
 
 Expected: the two crawl-policy tests fail because the metadata routes and preview metadata do not exist.
 
-- [ ] **Step 3: Add the sitemap route**
+- [x] **Step 3: Add the sitemap route**
 
 Create `app/sitemap.ts`:
 
@@ -581,7 +581,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 }
 ```
 
-- [ ] **Step 4: Add the robots route**
+- [x] **Step 4: Add the robots route**
 
 Create `app/robots.ts`:
 
@@ -603,7 +603,7 @@ export default function robots(): MetadataRoute.Robots {
 }
 ```
 
-- [ ] **Step 5: Add noindex metadata to the warm preview**
+- [x] **Step 5: Add noindex metadata to the warm preview**
 
 At the top of `app/warm/page.tsx`, add:
 
@@ -630,7 +630,7 @@ export const metadata: Metadata = {
 }
 ```
 
-- [ ] **Step 6: Add noindex metadata to the bold preview**
+- [x] **Step 6: Add noindex metadata to the bold preview**
 
 At the top of `app/bold/page.tsx`, add:
 
@@ -657,7 +657,7 @@ export const metadata: Metadata = {
 }
 ```
 
-- [ ] **Step 7: Run focused tests and TypeScript**
+- [x] **Step 7: Run focused tests and TypeScript**
 
 Run:
 
@@ -668,7 +668,7 @@ node --experimental-strip-types --test tests/technical-seo.test.mjs
 
 Expected: all six SEO tests pass and TypeScript exits 0.
 
-- [ ] **Step 8: Commit crawl routes and preview exclusions**
+- [x] **Step 8: Commit crawl routes and preview exclusions**
 
 ```bash
 git add app/sitemap.ts app/robots.ts app/warm/page.tsx app/bold/page.tsx tests/technical-seo.test.mjs
@@ -694,7 +694,7 @@ git commit -m "feat: add crawl routes and preview exclusions"
 - Preserves: every existing section ID, class string, CTA destination, visual component order, and client interaction.
 - Produces: one working skip link, correctly ordered page landmarks, stable section-heading relationships, and destination-specific social accessible names.
 
-- [ ] **Step 1: Append failing semantic-source tests**
+- [x] **Step 1: Append failing semantic-source tests**
 
 Append to `tests/technical-seo.test.mjs`:
 
@@ -763,7 +763,7 @@ test("meaningful images remain descriptive and duplicate comparison layers stay 
 })
 ```
 
-- [ ] **Step 2: Run the focused tests and verify the expected failure**
+- [x] **Step 2: Run the focused tests and verify the expected failure**
 
 Run:
 
@@ -773,7 +773,7 @@ node --experimental-strip-types --test tests/technical-seo.test.mjs
 
 Expected: the semantic hierarchy and image tests partially pass, while landmark, heading-ID, section-label, and social-label assertions fail.
 
-- [ ] **Step 3: Restructure only the homepage outer landmarks**
+- [x] **Step 3: Restructure only the homepage outer landmarks**
 
 Replace `app/page.tsx` with:
 
@@ -854,7 +854,7 @@ export default function HomePage() {
 }
 ```
 
-- [ ] **Step 4: Connect the hero and every major section to its heading**
+- [x] **Step 4: Connect the hero and every major section to its heading**
 
 Apply these exact attribute changes:
 
@@ -917,7 +917,7 @@ Apply these exact attribute changes:
 +            <h2 id="contact-heading" className="font-poppins text-balance text-[2rem] font-semibold leading-tight tracking-[-0.025em] sm:text-5xl">
 ```
 
-- [ ] **Step 5: Strengthen contact social accessible names**
+- [x] **Step 5: Strengthen contact social accessible names**
 
 In `components/home-contact.tsx`, replace:
 
@@ -931,7 +931,7 @@ with:
 aria-label={`Follow UZCASA on ${social.label}`}
 ```
 
-- [ ] **Step 6: Run focused tests and TypeScript**
+- [x] **Step 6: Run focused tests and TypeScript**
 
 Run:
 
@@ -943,7 +943,7 @@ git diff --check
 
 Expected: all nine SEO tests pass, TypeScript exits 0, and `git diff --check` reports no whitespace errors.
 
-- [ ] **Step 7: Commit semantic improvements**
+- [x] **Step 7: Commit semantic improvements**
 
 ```bash
 git add app/page.tsx components/home-hero.tsx components/services-section.tsx components/proof-of-work.tsx components/why-choose.tsx components/how-it-works.tsx components/home-testimonials.tsx components/home-contact.tsx tests/technical-seo.test.mjs
@@ -962,7 +962,7 @@ git commit -m "feat: improve landing page SEO semantics"
 - Consumes: the committed technical SEO implementation.
 - Produces: automated, rendered, responsive, interaction, and crawl-route evidence for the exact source intended for deployment.
 
-- [ ] **Step 1: Run every source and behavior test**
+- [x] **Step 1: Run every source and behavior test**
 
 Run:
 
@@ -972,7 +972,7 @@ node --experimental-strip-types --test tests/*.test.mjs
 
 Expected: all image, mobile-contact, quote-email, visual-refinement, and technical-SEO tests pass.
 
-- [ ] **Step 2: Run TypeScript and whitespace checks**
+- [x] **Step 2: Run TypeScript and whitespace checks**
 
 Run:
 
@@ -983,7 +983,7 @@ git diff --check
 
 Expected: both commands exit 0.
 
-- [ ] **Step 3: Create a production build**
+- [x] **Step 3: Create a production build**
 
 Run:
 
@@ -993,7 +993,7 @@ npm run build -- --webpack
 
 Expected: the Next.js production build succeeds and includes `/`, `/warm`, `/bold`, `/robots.txt`, and `/sitemap.xml` without type or prerender errors.
 
-- [ ] **Step 4: Start the production build locally**
+- [x] **Step 4: Start the production build locally**
 
 Run in a persistent terminal session:
 
@@ -1003,7 +1003,7 @@ npm run start -- -H 127.0.0.1 -p 3021
 
 Expected: Next.js reports `Ready` at `http://127.0.0.1:3021`.
 
-- [ ] **Step 5: Verify the crawl endpoints and generated metadata**
+- [x] **Step 5: Verify the crawl endpoints and generated metadata**
 
 Run:
 
@@ -1023,7 +1023,7 @@ Verify from the returned source:
 - the JSON-LD parses as one `HousePainter`, contains the verified phone/email/social profiles and six service offers, and lacks address, area, rating, review, hours, geo, and price fields;
 - `/warm` and `/bold` contain `noindex, nofollow` and canonicalize to `/`.
 
-- [ ] **Step 6: Verify the rendered homepage at 390×844**
+- [x] **Step 6: Verify the rendered homepage at 390×844**
 
 Use the in-app browser at `http://127.0.0.1:3021/` with a 390×844 viewport. Verify:
 
@@ -1038,7 +1038,7 @@ Use the in-app browser at `http://127.0.0.1:3021/` with a 390×844 viewport. Ver
 - Instagram, Facebook, and TikTok retain the verified UZCASA destinations;
 - there is no horizontal overflow or visible visual change.
 
-- [ ] **Step 7: Verify the rendered homepage at 1280×900**
+- [x] **Step 7: Verify the rendered homepage at 1280×900**
 
 Use the same production server with a 1280×900 viewport. Verify:
 
@@ -1048,15 +1048,15 @@ Use the same production server with a 1280×900 viewport. Verify:
 - responsive images still use `/_next/image`;
 - there is no horizontal overflow, layout shift, missing image, or browser error.
 
-- [ ] **Step 8: Verify both preview routes still render**
+- [x] **Step 8: Verify both preview routes still render**
 
 Open `/warm` and `/bold` at 768×1024. Verify each page loads without a runtime error or horizontal overflow and exposes `noindex, nofollow` in the rendered document.
 
-- [ ] **Step 9: Commit only proven corrections**
+- [x] **Step 9: Commit only proven corrections**
 
 If Steps 1–8 expose a regression, make the smallest in-scope correction, rerun every affected check plus Steps 1–3, then commit with a message describing that exact correction. If no correction is required, make no empty commit.
 
-- [ ] **Step 10: Prove the deployment source is clean and committed**
+- [x] **Step 10: Prove the deployment source is clean and committed**
 
 Run:
 
@@ -1079,7 +1079,7 @@ Expected: status output is empty. Record the exact runtime-source commit ID for 
 - Consumes: the exact clean runtime-source commit verified in Task 5 and the existing linked Vercel project.
 - Produces: a production deployment at `https://uzcasa.vercel.app` with live crawl, metadata, structured-data, responsive, and error-log evidence.
 
-- [ ] **Step 1: Confirm Vercel authentication and project linkage**
+- [x] **Step 1: Confirm Vercel authentication and project linkage**
 
 Run:
 
@@ -1090,7 +1090,7 @@ npx --yes vercel@latest inspect https://uzcasa.vercel.app
 
 Expected: the CLI identifies the authenticated account and reports the current `uzcasa` production deployment.
 
-- [ ] **Step 2: Deploy the verified commit to production**
+- [x] **Step 2: Deploy the verified commit to production**
 
 Run:
 
@@ -1100,7 +1100,7 @@ npx --yes vercel@latest deploy --prod --yes --logs
 
 Expected: the remote Next.js build succeeds, Vercel prints an immutable HTTPS deployment URL, and the `https://uzcasa.vercel.app` production alias is assigned.
 
-- [ ] **Step 3: Confirm deployment state and public responses**
+- [x] **Step 3: Confirm deployment state and public responses**
 
 Copy the immutable URL printed by Step 2, then run:
 
@@ -1114,7 +1114,7 @@ curl -fsS -o /dev/null -w 'robots=%{http_code}\n' https://uzcasa.vercel.app/robo
 
 Paste the exact immutable URL at the `read` prompt; do not infer it from the project name. Expected: deployment status is `Ready` and all three public responses return 200.
 
-- [ ] **Step 4: Verify live crawl and metadata output**
+- [x] **Step 4: Verify live crawl and metadata output**
 
 Run:
 
@@ -1128,11 +1128,11 @@ curl -fsS https://uzcasa.vercel.app/bold
 
 Verify the same assertions as Task 5 Step 5 using the canonical production responses, including the canonical URL, full social metadata, parseable truthful JSON-LD, homepage-only sitemap, robots exclusions, and preview-route `noindex, nofollow`.
 
-- [ ] **Step 5: Run the live responsive browser smoke test**
+- [x] **Step 5: Run the live responsive browser smoke test**
 
 Open `https://uzcasa.vercel.app` in the in-app browser at 390×844 and 1280×900. Repeat the Task 5 interaction, landmark, overflow, image, and console checks. Confirm the first keyboard target is the skip link and the approved visual design is unchanged.
 
-- [ ] **Step 6: Check bounded production error logs**
+- [x] **Step 6: Check bounded production error logs**
 
 Run:
 
@@ -1142,7 +1142,7 @@ npx --yes vercel@latest logs --environment production --level error --since 15m 
 
 Expected: no application errors for the new deployment.
 
-- [ ] **Step 7: Complete and commit the deployment record**
+- [x] **Step 7: Complete and commit the deployment record**
 
 Change every implementation checkbox in this plan from `[ ]` to `[x]`, then run:
 
