@@ -11,22 +11,22 @@ export function HomeTestimonials() {
   )
 
   return (
-    <section id="reviews" className="py-20 sm:py-28">
+    <section id="reviews" className="py-16 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="max-w-2xl">
-          <h2 className="font-poppins text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#30261f] sm:text-5xl">
+          <h2 className="font-poppins text-balance text-[2rem] font-semibold leading-[1.08] tracking-[-0.025em] text-[#30261f] sm:text-4xl lg:text-5xl">
             {heading}
           </h2>
-          <p className="mt-5 max-w-xl text-base leading-7 text-[#6f6258]">
+          <p className="mt-4 max-w-xl text-base leading-7 text-[#6f6258] sm:mt-5">
             {description}
           </p>
         </div>
 
-        <div className="mt-5 sm:mt-7">
+        <div className="mt-3 sm:mt-7">
           <TestimonialCarousel reviews={reviews} />
         </div>
 
-        <div className="mt-6 flex flex-col gap-5 border-t border-[#30261f]/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-5 flex flex-col gap-4 border-t border-[#30261f]/10 pt-4 sm:mt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:pt-5">
           <p className="max-w-2xl text-xs leading-5 text-[#6f6258]">
             {disclaimer}
           </p>

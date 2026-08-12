@@ -12,21 +12,21 @@ const socialLinks = [
 
 export function HomeContact() {
   return (
-    <section id="contact" className="px-5 pb-5 sm:px-8 sm:pb-8">
-      <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#30261f] text-[#fffdf8]">
+    <section id="contact" className="scroll-mt-18 px-3 pb-3 sm:px-8 sm:pb-8">
+      <div className="mx-auto max-w-7xl overflow-hidden rounded-[1.5rem] bg-[#30261f] text-[#fffdf8] sm:rounded-[2rem]">
         <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="p-7 sm:p-12 lg:p-14">
+          <div className="p-6 sm:p-12 lg:p-14">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e8b39f]">
               {homeContact.eyebrow}
             </p>
-            <h2 className="font-poppins mt-4 text-balance text-4xl font-semibold leading-tight tracking-[-0.025em] sm:text-5xl">
+            <h2 className="font-poppins mt-4 text-balance text-[2rem] font-semibold leading-tight tracking-[-0.025em] sm:text-5xl">
               {homeContact.title}
             </h2>
-            <p className="mt-5 max-w-md text-base leading-7 text-[#fffdf8]/62">
+            <p className="mt-4 max-w-md text-base leading-7 text-[#fffdf8]/62 sm:mt-5">
               {homeContact.description}
             </p>
 
-            <div className="mt-8 grid gap-3">
+            <div className="mt-7 grid gap-3 sm:mt-8">
               <a
                 href={contact.phoneHref}
                 className="flex min-h-14 w-full items-center justify-between gap-2 rounded-xl bg-[#b85f42] px-3 text-white transition-colors hover:bg-[#a65138] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8b39f] sm:gap-3 sm:px-4"
@@ -48,7 +48,7 @@ export function HomeContact() {
               </a>
             </div>
 
-            <div className="mt-8 border-t border-[#fffdf8]/10 pt-6">
+            <div className="mt-7 border-t border-[#fffdf8]/10 pt-5 sm:mt-8 sm:pt-6">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#fffdf8]/46">
                 Follow UZCASA
               </p>

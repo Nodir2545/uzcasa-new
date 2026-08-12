@@ -31,11 +31,11 @@ export function QuoteEmailForm({ recipient, note }: Props) {
   return (
     <form
       id="quote-form"
-      className="m-2 rounded-[1.5rem] bg-[#fffdf8] p-6 text-[#30261f] sm:m-3 sm:p-9"
+      className="m-1.5 rounded-[1.25rem] bg-[#fffdf8] p-5 text-[#30261f] sm:m-3 sm:rounded-[1.5rem] sm:p-9"
       aria-label="Free quote request"
       onSubmit={handleSubmit}
     >
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
         <label className="grid gap-2 text-sm font-semibold">
           Name
           <input

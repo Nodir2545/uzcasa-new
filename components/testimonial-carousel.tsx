@@ -139,14 +139,14 @@ function ReviewSlide({
         before={review.before}
         after={review.after}
         alt={review.alt}
-        aspectClassName="aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[28rem]"
+        aspectClassName="aspect-[16/10] lg:aspect-auto lg:min-h-[28rem]"
         className="lg:h-full"
         rounded="rounded-none"
         onInteractionStart={onComparisonInteractionStart}
         onInteractionEnd={onComparisonInteractionEnd}
       />
 
-      <figure className="flex min-h-[27.5rem] flex-col justify-between bg-[#235b57] p-7 text-[#fffdf8] min-[340px]:min-h-[25.5rem] min-[375px]:min-h-[23.5rem] sm:min-h-[19rem] sm:p-9 lg:min-h-full lg:p-10">
+      <figure className="flex min-h-[23rem] flex-col justify-between bg-[#235b57] p-6 text-[#fffdf8] min-[375px]:min-h-[21rem] sm:min-h-[19rem] sm:p-9 lg:min-h-full lg:p-10">
         <div
           className="flex text-[#e8b39f]"
           aria-label={review.rating + " out of 5 stars"}
@@ -160,7 +160,7 @@ function ReviewSlide({
           ))}
         </div>
 
-        <blockquote className="font-poppins my-8 text-xl leading-8 tracking-[-0.015em] sm:text-2xl sm:leading-9">
+        <blockquote className="font-poppins my-6 text-lg leading-7 tracking-[-0.015em] sm:my-8 sm:text-2xl sm:leading-9">
           “{review.quote}”
         </blockquote>
 
@@ -375,7 +375,7 @@ export function TestimonialCarousel({
       onPointerUpCapture={handlePointerEnd}
       onPointerCancelCapture={handlePointerEnd}
     >
-      <div className="relative overflow-hidden py-7 sm:py-9">
+      <div className="relative overflow-hidden py-5 sm:py-9">
         <div className="relative mx-auto lg:w-[calc(100%-10rem)]">
           {total > 1 && (
             <>
@@ -458,7 +458,11 @@ export function TestimonialCarousel({
           <ChevronLeft aria-hidden="true" className="h-5 w-5" />
         </button>
 
-        <div className="flex items-center gap-1" aria-label="Choose a review">
+        <span className="inline-flex h-11 min-w-14 items-center justify-center rounded-full border border-[#30261f]/10 bg-[#f7f1e7] px-3 text-xs font-semibold tabular-nums text-[#6f6258] sm:hidden">
+          {activeIndex + 1} / {total}
+        </span>
+
+        <div className="hidden items-center gap-1 sm:flex" aria-label="Choose a review">
           {reviews.map((review, index) => (
             <button
               key={review.id}
@@ -501,7 +505,7 @@ export function TestimonialCarousel({
               : "Pause automatic review rotation"
           }
           aria-pressed={rotationStopped}
-          className="ml-1 inline-flex h-11 items-center gap-2 rounded-full border border-[#30261f]/12 bg-[#fffdf8] px-4 text-xs font-semibold text-[#6f6258] transition-colors hover:bg-[#f7f1e7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235b57]"
+          className="inline-flex h-11 items-center gap-2 rounded-full border border-[#30261f]/12 bg-[#fffdf8] px-4 text-xs font-semibold text-[#6f6258] transition-colors hover:bg-[#f7f1e7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235b57] sm:ml-1"
         >
           {rotationStopped ? (
             <Play aria-hidden="true" className="h-4 w-4" />
