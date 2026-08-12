@@ -85,8 +85,8 @@ export function BeforeAfter({
         />
       </div>
 
-      <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-[#30261f]/82 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm">Before</span>
-      <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-[#fffdf8]/90 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#30261f] backdrop-blur-sm">After</span>
+      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-[#30261f]/82 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm sm:left-4 sm:top-4 sm:px-3 sm:py-1.5 sm:text-[11px]">Before</span>
+      <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-[#fffdf8]/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#30261f] backdrop-blur-sm sm:right-4 sm:top-4 sm:px-3 sm:py-1.5 sm:text-[11px]">After</span>
 
       <div className="pointer-events-none absolute inset-y-0 z-10 w-px bg-white shadow-[0_0_0_1px_rgba(48,38,31,0.12)]" style={{ left: `${position}%` }}>
         <button

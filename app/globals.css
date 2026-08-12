@@ -209,3 +209,18 @@
 .uz-reveal {
   animation: uz-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+.uz-scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.uz-scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 47.999rem) {
+  html {
+    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+}
