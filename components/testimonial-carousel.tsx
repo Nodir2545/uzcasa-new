@@ -105,6 +105,7 @@ function ReviewSlide({
         aspectClassName="aspect-[16/10] lg:aspect-auto lg:min-h-[28rem]"
         className="lg:h-full"
         rounded="rounded-none"
+        sizes="(min-width: 1280px) 720px, (min-width: 1024px) 58vw, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
         onInteractionStart={onComparisonInteractionStart}
         onInteractionEnd={onComparisonInteractionEnd}
       />

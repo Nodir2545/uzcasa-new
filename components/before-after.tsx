@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { useCallback, useRef, useState } from "react"
 import { MoveHorizontal } from "lucide-react"
 
@@ -11,6 +12,7 @@ type Props = {
   rounded?: string
   aspectClassName?: string
   loading?: "eager" | "lazy"
+  sizes?: string
   onInteractionStart?: () => void
   onInteractionEnd?: () => void
 }
@@ -23,6 +25,7 @@ export function BeforeAfter({
   rounded = "rounded-2xl",
   aspectClassName = "aspect-[4/3]",
   loading = "lazy",
+  sizes = "(min-width: 1024px) 50vw, 100vw",
   onInteractionStart,
   onInteractionEnd,
 }: Props) {
@@ -42,7 +45,9 @@ export function BeforeAfter({
   const handleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return
     event.preventDefault()
-    setPosition((current) => Math.min(96, Math.max(4, current + (event.key === "ArrowRight" ? 4 : -4))))
+    setPosition((current) =>
+      Math.min(96, Math.max(4, current + (event.key === "ArrowRight" ? 4 : -4))),
+    )
   }
 
   return (
@@ -61,34 +66,42 @@ export function BeforeAfter({
       role="group"
       aria-label={`Before and after comparison for ${alt}`}
     >
-      <img
+      <Image
         src={after}
         alt={`${alt}, after completion`}
-        width={1200}
-        height={800}
+        fill
+        sizes={sizes}
         loading={loading}
-        decoding="async"
-        className="absolute inset-0 h-full w-full object-cover"
+        className="object-cover"
         draggable={false}
       />
-      <div className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${position}%` }} aria-hidden="true">
-        <img
+      <div
+        className="absolute inset-0"
+        style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
+        aria-hidden="true"
+      >
+        <Image
           src={before}
           alt=""
-          width={1200}
-          height={800}
+          fill
+          sizes={sizes}
           loading={loading}
-          decoding="async"
-          className="absolute inset-0 h-full max-w-none object-cover"
-          style={{ width: ref.current?.offsetWidth ?? "100%" }}
+          className="object-cover"
           draggable={false}
         />
       </div>
 
-      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-[#30261f]/82 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm sm:left-4 sm:top-4 sm:px-3 sm:py-1.5 sm:text-[11px]">Before</span>
-      <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-[#fcfbf8]/92 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#30261f] backdrop-blur-sm sm:right-4 sm:top-4 sm:px-3 sm:py-1.5 sm:text-[11px]">After</span>
+      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-[#30261f]/82 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm sm:left-4 sm:top-4 sm:px-3 sm:py-1.5 sm:text-[11px]">
+        Before
+      </span>
+      <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-[#fcfbf8]/92 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#30261f] backdrop-blur-sm sm:right-4 sm:top-4 sm:px-3 sm:py-1.5 sm:text-[11px]">
+        After
+      </span>
 
-      <div className="pointer-events-none absolute inset-y-0 z-10 w-px bg-white shadow-[0_0_0_1px_rgba(48,38,31,0.12)]" style={{ left: `${position}%` }}>
+      <div
+        className="pointer-events-none absolute inset-y-0 z-10 w-px bg-white shadow-[0_0_0_1px_rgba(48,38,31,0.12)]"
+        style={{ left: `${position}%` }}
+      >
         <button
           type="button"
           aria-label="Adjust before and after comparison. Use left and right arrow keys."

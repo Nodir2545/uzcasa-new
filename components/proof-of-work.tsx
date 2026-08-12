@@ -27,6 +27,7 @@ export function ProofOfWork() {
             aspectClassName="aspect-[4/3] lg:aspect-[16/10]"
             className="shadow-[0_22px_54px_rgba(48,38,31,0.11)]"
             rounded="rounded-[1.25rem] sm:rounded-[1.5rem]"
+            sizes="(min-width: 1280px) 1200px, (min-width: 768px) calc(100vw - 5rem), calc(100vw - 2.5rem)"
           />
           <figcaption className="mt-5 grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(18rem,0.75fr)] sm:items-end sm:gap-8">
             <div>

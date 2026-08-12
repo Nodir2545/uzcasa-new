@@ -12,3 +12,19 @@ test("Next.js image optimization is enabled", async () => {
   assert.doesNotMatch(config, /loader\s*:/)
   assert.doesNotMatch(config, /loaderFile\s*:/)
 })
+
+test("before-and-after images use responsive Next Image layers", async () => {
+  const comparison = await readSource("components/before-after.tsx")
+  const proof = await readSource("components/proof-of-work.tsx")
+  const testimonials = await readSource("components/testimonial-carousel.tsx")
+
+  assert.match(comparison, /import Image from "next\/image"/)
+  assert.doesNotMatch(comparison, /<img\b/)
+  assert.match(comparison, /sizes\?: string/)
+  assert.match(comparison, /sizes=\{sizes\}/)
+  assert.match(comparison, /fill/)
+  assert.match(comparison, /clipPath/)
+  assert.match(comparison, /loading=\{loading\}/)
+  assert.match(proof, /sizes="\(min-width: 1280px\) 1200px/)
+  assert.match(testimonials, /sizes="\(min-width: 1280px\) 720px/)
+})
