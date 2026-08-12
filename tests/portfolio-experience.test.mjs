@@ -64,3 +64,28 @@ test("portfolio source contains no unsupported trust claims", async () => {
     assert.doesNotMatch(source.toLowerCase(), new RegExp(unsupported))
   }
 })
+
+test("shared navigation routes Our work to the project index", async () => {
+  const navigation = await readSource("lib/site-navigation.ts")
+  const page = await readSource("app/page.tsx")
+  const header = await readSource("components/site-header.tsx")
+  const footer = await readSource("components/site-footer.tsx")
+  const mobile = await readSource("components/mobile-header-nav.tsx")
+  const contactBar = await readSource("components/mobile-contact-bar.tsx")
+
+  assert.match(
+    navigation,
+    /href:\s*["']\/our-work["'].*label:\s*["']Our work["']/s,
+  )
+  assert.match(navigation, /href:\s*["']\/#services["']/)
+  assert.match(navigation, /href:\s*["']\/#process["']/)
+  assert.match(navigation, /href:\s*["']\/#reviews["']/)
+  assert.match(header, /primaryNavigation\.map/)
+  assert.match(mobile, /primaryNavigation/)
+  assert.match(page, /<SiteSkipLink\s*\/>/)
+  assert.match(page, /<SiteHeader\s*\/>/)
+  assert.match(page, /<SiteFooter\s*\/>/)
+  assert.match(footer, /Follow UZCASA on/)
+  assert.match(contactBar, /alwaysVisible\?: boolean/)
+  assert.match(contactBar, /quoteHref\?: string/)
+})

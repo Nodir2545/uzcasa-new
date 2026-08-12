@@ -20,10 +20,20 @@ const initialState: ObservedState = {
   contactMeasured: false,
 }
 
-export function MobileContactBar() {
+type Props = {
+  alwaysVisible?: boolean
+  quoteHref?: string
+}
+
+export function MobileContactBar({
+  alwaysVisible = false,
+  quoteHref = "#contact",
+}: Props) {
   const [state, setState] = useState<ObservedState>(initialState)
 
   useEffect(() => {
+    if (alwaysVisible) return
+
     const hero = document.getElementById("top")
     const contactSection = document.getElementById("contact")
 
@@ -58,10 +68,11 @@ export function MobileContactBar() {
     observer.observe(contactSection)
 
     return () => observer.disconnect()
-  }, [])
+  }, [alwaysVisible])
 
   const measured = state.heroMeasured && state.contactMeasured
-  const visible = measured && shouldShowMobileContactBar(state)
+  const visible =
+    alwaysVisible || (measured && shouldShowMobileContactBar(state))
 
   return (
     <aside
@@ -89,7 +100,7 @@ export function MobileContactBar() {
           Call
         </a>
         <a
-          href="#contact"
+          href={quoteHref}
           className="inline-flex min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-[0.8rem] bg-[#b85f42] px-3 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#fffdf8] active:scale-[0.98]"
         >
           Get a Quote

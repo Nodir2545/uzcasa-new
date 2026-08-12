@@ -8,6 +8,9 @@ const readSource = (path) => readFile(new URL(path, projectRoot), "utf8")
 const homepageFiles = [
   "app/layout.tsx",
   "app/page.tsx",
+  "components/site-skip-link.tsx",
+  "components/site-header.tsx",
+  "components/site-footer.tsx",
   "components/mobile-header-nav.tsx",
   "components/home-hero.tsx",
   "components/services-section.tsx",

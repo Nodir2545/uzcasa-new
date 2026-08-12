@@ -3,13 +3,12 @@
 import { useEffect, useRef, useState } from "react"
 import { Menu, X } from "lucide-react"
 
-const links = [
-  { href: "#services", label: "Services" },
-  { href: "#work", label: "Our Work" },
-  { href: "#process", label: "Process" },
-  { href: "#reviews", label: "Reviews" },
-  { href: "#contact", label: "Contact" },
-]
+import { primaryNavigation } from "@/lib/site-navigation"
+
+const mobileNavigation = [
+  ...primaryNavigation,
+  { href: "/#contact", label: "Contact" },
+] as const
 
 export function MobileHeaderNav() {
   const [open, setOpen] = useState(false)
@@ -59,7 +58,7 @@ export function MobileHeaderNav() {
         }
       >
         <div className="mx-auto grid max-w-7xl overflow-hidden rounded-2xl border border-[#30261f]/10 bg-[#fcfbf8]/98 p-2 shadow-[0_20px_50px_rgba(48,38,31,0.16)] backdrop-blur-md">
-          {links.map((link) => (
+          {mobileNavigation.map((link) => (
             <a
               key={link.href}
               href={link.href}
