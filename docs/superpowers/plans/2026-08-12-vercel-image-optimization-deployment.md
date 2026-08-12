@@ -53,7 +53,7 @@ No content data, route, form, navigation, visual token, or package manifest chan
 - Consumes: the existing `NextConfig` object and Vercel's standard Next.js runtime.
 - Produces: a configuration without `images.unoptimized`, allowing every `next/image` instance to emit responsive optimizer URLs.
 
-- [ ] **Step 1: Write the failing configuration test**
+- [x] **Step 1: Write the failing configuration test**
 
 Create `tests/image-optimization.test.mjs` with:
 
@@ -74,7 +74,7 @@ test("Next.js image optimization is enabled", async () => {
 })
 ```
 
-- [ ] **Step 2: Run the test and verify the expected failure**
+- [x] **Step 2: Run the test and verify the expected failure**
 
 Run:
 
@@ -84,7 +84,7 @@ node --test tests/image-optimization.test.mjs
 
 Expected: FAIL at `assert.doesNotMatch(config, /unoptimized\s*:\s*true/)` because the current configuration explicitly disables optimization.
 
-- [ ] **Step 3: Remove the global optimization bypass**
+- [x] **Step 3: Remove the global optimization bypass**
 
 Replace `next.config.mjs` with:
 
@@ -101,7 +101,7 @@ export default nextConfig
 
 Do not add `images.formats`, `deviceSizes`, `imageSizes`, `qualities`, `localPatterns`, `remotePatterns`, or a custom loader. The current local content images are compatible with the framework defaults, and this pass should not create unnecessary transformations or deployment configuration.
 
-- [ ] **Step 4: Run the focused test and TypeScript**
+- [x] **Step 4: Run the focused test and TypeScript**
 
 Run:
 
@@ -112,7 +112,7 @@ node --test tests/image-optimization.test.mjs
 
 Expected: the image-configuration test passes and TypeScript exits 0.
 
-- [ ] **Step 5: Commit the configuration change**
+- [x] **Step 5: Commit the configuration change**
 
 ```bash
 git add next.config.mjs tests/image-optimization.test.mjs
@@ -134,7 +134,7 @@ git commit -m "perf: enable Next.js image optimization"
 - Produces: the same `BeforeAfter` component with one additive optional prop, `sizes?: string`, defaulting to `"(min-width: 1024px) 50vw, 100vw"`.
 - Preserves: `loading?: "eager" | "lazy"`, pointer and keyboard behavior, ARIA values, and the public callback signatures.
 
-- [ ] **Step 1: Append the failing comparison-image test**
+- [x] **Step 1: Append the failing comparison-image test**
 
 Append to `tests/image-optimization.test.mjs`:
 
@@ -156,7 +156,7 @@ test("before-and-after images use responsive Next Image layers", async () => {
 })
 ```
 
-- [ ] **Step 2: Run the test and verify the expected failure**
+- [x] **Step 2: Run the test and verify the expected failure**
 
 Run:
 
@@ -166,7 +166,7 @@ node --test tests/image-optimization.test.mjs
 
 Expected: the configuration test passes and the new comparison test fails because `BeforeAfter` still contains raw `<img>` elements and no `sizes` prop.
 
-- [ ] **Step 3: Replace the comparison image layers without changing interaction behavior**
+- [x] **Step 3: Replace the comparison image layers without changing interaction behavior**
 
 Replace `components/before-after.tsx` with:
 
@@ -295,7 +295,7 @@ export function BeforeAfter({
 
 The clipped before layer must remain full-container width. Do not restore the old dynamic inner-image width calculation; clipping a full layer is what prevents the source from stretching as `position` changes.
 
-- [ ] **Step 4: Supply Proof of Work comparison sizes**
+- [x] **Step 4: Supply Proof of Work comparison sizes**
 
 In `components/proof-of-work.tsx`, add this prop to the existing featured `BeforeAfter` call after `rounded`:
 
@@ -317,7 +317,7 @@ The complete call must be:
 />
 ```
 
-- [ ] **Step 5: Supply testimonial comparison sizes**
+- [x] **Step 5: Supply testimonial comparison sizes**
 
 In `components/testimonial-carousel.tsx`, replace only the existing `BeforeAfter` call with:
 
@@ -337,7 +337,7 @@ In `components/testimonial-carousel.tsx`, replace only the existing `BeforeAfter
 
 Do not change any carousel state, timer, transition, focus, hover, reduced-motion, or announcement code.
 
-- [ ] **Step 6: Run focused, behavior, and type checks**
+- [x] **Step 6: Run focused, behavior, and type checks**
 
 Run:
 
@@ -349,7 +349,7 @@ node --experimental-strip-types --test tests/mobile-contact.test.mjs tests/quote
 
 Expected: nine source tests pass, six behavior tests pass, and TypeScript exits 0.
 
-- [ ] **Step 7: Commit the comparison optimization**
+- [x] **Step 7: Commit the comparison optimization**
 
 ```bash
 git add tests/image-optimization.test.mjs components/before-after.tsx components/proof-of-work.tsx components/testimonial-carousel.tsx
@@ -368,7 +368,7 @@ git commit -m "perf: optimize comparison imagery"
 - Consumes: `proofOfWork.highlights`, including each project's `src`, `alt`, and `aspect` values.
 - Produces: the same figures and responsive rail with `next/image` fill rendering and landscape/square `sizes` hints.
 
-- [ ] **Step 1: Append the failing supporting-image test**
+- [x] **Step 1: Append the failing supporting-image test**
 
 Append to `tests/image-optimization.test.mjs`:
 
@@ -394,7 +394,7 @@ test("hero and supporting projects use the intended responsive image policy", as
 })
 ```
 
-- [ ] **Step 2: Run the test and verify the expected failure**
+- [x] **Step 2: Run the test and verify the expected failure**
 
 Run:
 
@@ -404,7 +404,7 @@ node --test tests/image-optimization.test.mjs
 
 Expected: the first two tests pass and the supporting-image test fails because `proof-of-work.tsx` still renders a raw `<img>`.
 
-- [ ] **Step 3: Import Next Image**
+- [x] **Step 3: Import Next Image**
 
 Add this as the first import in `components/proof-of-work.tsx`:
 
@@ -412,7 +412,7 @@ Add this as the first import in `components/proof-of-work.tsx`:
 import Image from "next/image"
 ```
 
-- [ ] **Step 4: Replace the supporting raw image with a responsive fill image**
+- [x] **Step 4: Replace the supporting raw image with a responsive fill image**
 
 Inside the `highlights.map` block, replace the existing media wrapper with:
 
@@ -441,7 +441,7 @@ Inside the `highlights.map` block, replace the existing media wrapper with:
 
 Keep the enclosing figure, rail classes, captions, and map key unchanged.
 
-- [ ] **Step 5: Run all source, behavior, and type checks**
+- [x] **Step 5: Run all source, behavior, and type checks**
 
 Run:
 
@@ -454,7 +454,7 @@ git diff --check
 
 Expected: all ten source tests pass, all six behavior tests pass, TypeScript exits 0, and `git diff --check` prints nothing.
 
-- [ ] **Step 6: Commit the portfolio optimization**
+- [x] **Step 6: Commit the portfolio optimization**
 
 ```bash
 git add tests/image-optimization.test.mjs components/proof-of-work.tsx
@@ -472,7 +472,7 @@ git commit -m "perf: optimize portfolio project images"
 - Consumes: the complete optimized image implementation from Tasks 1-3.
 - Produces: a verified runtime-source commit ready for production deployment.
 
-- [ ] **Step 1: Run the complete automated audit**
+- [x] **Step 1: Run the complete automated audit**
 
 Run:
 
@@ -485,7 +485,7 @@ git diff --check
 
 Expected: ten source tests pass, six behavior tests pass, TypeScript exits 0, and the whitespace audit is clean.
 
-- [ ] **Step 2: Build the production site**
+- [x] **Step 2: Build the production site**
 
 Run:
 
@@ -501,7 +501,7 @@ Expected:
 
 If the build regenerates an untracked `next-env.d.ts`, delete only that generated untracked file with `apply_patch`. Do not remove any tracked file.
 
-- [ ] **Step 3: Start the verified production build locally**
+- [x] **Step 3: Start the verified production build locally**
 
 Stop only the known UZCASA process already bound to `127.0.0.1:3011`, then run:
 
@@ -511,7 +511,7 @@ npm run start -- --hostname 127.0.0.1 --port 3011
 
 Expected: Next.js reports `Ready` and serves `http://127.0.0.1:3011/`.
 
-- [ ] **Step 4: Verify image delivery in the rendered DOM**
+- [x] **Step 4: Verify image delivery in the rendered DOM**
 
 Open `http://127.0.0.1:3011/` and inspect all homepage content images.
 
@@ -524,7 +524,7 @@ Verify:
 - no homepage content image is missing its intended accessible alt text;
 - no image has zero natural width after it enters the viewport.
 
-- [ ] **Step 5: Verify desktop at 1280x900**
+- [x] **Step 5: Verify desktop at 1280x900**
 
 Capture the hero, Proof of Work, reviews, and contact close at 1280x900.
 
@@ -537,7 +537,7 @@ Verify:
 - the testimonial image and green review pane preserve their approved proportions;
 - no horizontal overflow or layout shift is visible.
 
-- [ ] **Step 6: Verify tablet at 768x1024**
+- [x] **Step 6: Verify tablet at 768x1024**
 
 Verify:
 
@@ -546,7 +546,7 @@ Verify:
 - supporting portfolio projects remain a static two-column grid;
 - no image is oversized, missing, or horizontally clipped by the page.
 
-- [ ] **Step 7: Verify mobile at 390x844 and 320x720**
+- [x] **Step 7: Verify mobile at 390x844 and 320x720**
 
 At both widths verify:
 
@@ -559,7 +559,7 @@ At both widths verify:
 - sticky Call/Get a Quote bar remains compact and hides over the hero and contact;
 - the contact form remains unobstructed.
 
-- [ ] **Step 8: Regression-test comparison and carousel behavior**
+- [x] **Step 8: Regression-test comparison and carousel behavior**
 
 In the browser:
 
@@ -570,11 +570,11 @@ In the browser:
 5. Click Next; verify two carousel layers exist during the transition and one remains after 500 milliseconds.
 6. Toggle Pause/Play; verify the label and `aria-pressed` state update.
 
-- [ ] **Step 9: Verify alternate routes and browser errors**
+- [x] **Step 9: Verify alternate routes and browser errors**
 
 Open `/warm` and `/bold` at 768x1024. Verify both render, have no application error, and have no horizontal overflow. Inspect captured browser logs and verify there are no console errors on `/`, `/warm`, or `/bold`.
 
-- [ ] **Step 10: Apply only bounded corrections if a regression is proven**
+- [x] **Step 10: Apply only bounded corrections if a regression is proven**
 
 Use this correction table and edit only the smallest responsible image component:
 
@@ -590,7 +590,7 @@ Use this correction table and edit only the smallest responsible image component
 
 After any correction, repeat Steps 1, 2, and the affected browser checks.
 
-- [ ] **Step 11: Commit the verified runtime source**
+- [x] **Step 11: Commit the verified runtime source**
 
 If Task 4 required no corrections, verify `git status --short` is empty and record the current commit with:
 
@@ -619,7 +619,7 @@ Expected: the recorded commit is the exact runtime source to deploy in Task 5.
 - Consumes: the clean verified runtime-source commit from Task 4 and the user's Vercel account authorization.
 - Produces: a Vercel production project named `uzcasa`, an HTTPS production deployment URL, a production smoke-test result, and a clean local worktree.
 
-- [ ] **Step 1: Prove the deployment source is committed and clean**
+- [x] **Step 1: Prove the deployment source is committed and clean**
 
 Run:
 
@@ -630,7 +630,7 @@ git rev-parse --short HEAD
 
 Expected: status output is empty. Record the exact short commit ID in the execution log; do not deploy with uncommitted runtime changes.
 
-- [ ] **Step 2: Check Vercel authentication without adding a dependency**
+- [x] **Step 2: Check Vercel authentication without adding a dependency**
 
 Run the CLI ephemerally:
 
@@ -648,7 +648,7 @@ npx --yes vercel@latest login
 
 Complete the official browser/email authentication flow, rerun `whoami`, and continue only after the identity is confirmed. Do not store or print an authentication token.
 
-- [ ] **Step 3: Link the local repository to the production project**
+- [x] **Step 3: Link the local repository to the production project**
 
 Run:
 
@@ -671,7 +671,7 @@ git status --short
 
 Expected: output remains empty because `.vercel/` is ignored.
 
-- [ ] **Step 4: Create the production deployment**
+- [x] **Step 4: Create the production deployment**
 
 Run:
 
@@ -688,7 +688,7 @@ Expected:
 
 Record the exact URL printed by this command as the production URL. Do not infer or construct a URL from the project name.
 
-- [ ] **Step 5: Verify the production deployment and logs**
+- [x] **Step 5: Verify the production deployment and logs**
 
 In the same terminal session, run `read`, paste the exact immutable deployment URL printed by Step 4, press Return, and use that captured value with the official CLI:
 
@@ -700,7 +700,7 @@ npx --yes vercel@latest logs --environment production --level error --since 5m
 
 Expected: the authenticated production request returns the homepage HTML and the recent production error log contains no application error.
 
-- [ ] **Step 6: Run the production browser smoke test**
+- [x] **Step 6: Run the production browser smoke test**
 
 Open the exact HTTPS URL returned by Step 4 in the in-app browser at 390x844 and 1280x900.
 
@@ -719,7 +719,7 @@ Verify:
 - Instagram, Facebook, and TikTok destinations remain the verified UZCASA URLs;
 - browser console logs contain no errors.
 
-- [ ] **Step 7: Complete and commit the deployment record**
+- [x] **Step 7: Complete and commit the deployment record**
 
 Change every checkbox in this plan from `[ ]` to `[x]`, then run:
 
