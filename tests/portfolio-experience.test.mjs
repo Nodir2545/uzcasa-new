@@ -106,3 +106,20 @@ test("homepage proof of work keeps captions attached and supporting images align
   assert.match(card, /headingLevel/)
   assert.match(card, /href=\{`\/our-work\/\$\{project\.slug\}`\}/)
 })
+
+test("the project index renders every project through one accessible grid", async () => {
+  const page = await readSource("app/our-work/page.tsx")
+
+  assert.match(page, /export const metadata:\s*Metadata/)
+  assert.match(page, /canonical:\s*["']\/our-work["']/)
+  assert.match(page, /<h1[^>]*>\s*Our work\s*<\/h1>/s)
+  assert.match(page, /portfolioProjects\.map/)
+  assert.match(page, /md:grid-cols-2/)
+  assert.match(page, /<PortfolioProjectCard/)
+  assert.match(page, /headingLevel=\{2\}/)
+  assert.doesNotMatch(page, /filter|search|masonry/i)
+  assert.match(
+    page,
+    /<MobileContactBar alwaysVisible quoteHref="\/#contact"\s*\/>/,
+  )
+})
