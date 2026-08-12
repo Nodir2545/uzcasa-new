@@ -28,3 +28,23 @@ test("before-and-after images use responsive Next Image layers", async () => {
   assert.match(proof, /sizes="\(min-width: 1280px\) 1200px/)
   assert.match(testimonials, /sizes="\(min-width: 1280px\) 720px/)
 })
+
+test("hero and supporting projects use the intended responsive image policy", async () => {
+  const hero = await readSource("components/home-hero.tsx")
+  const proof = await readSource("components/proof-of-work.tsx")
+  const comparison = await readSource("components/before-after.tsx")
+  const testimonials = await readSource("components/testimonial-carousel.tsx")
+
+  assert.match(hero, /import Image from "next\/image"/)
+  assert.doesNotMatch(hero, /<img\b/)
+  assert.match(hero, /priority/)
+  assert.match(hero, /sizes="\(min-width: 1280px\) 650px/)
+  assert.match(proof, /import Image from "next\/image"/)
+  assert.doesNotMatch(proof, /<img\b/)
+  assert.match(proof, /fill/)
+  assert.match(proof, /loading="lazy"/)
+  assert.match(proof, /\(min-width: 1280px\) 696px/)
+  assert.match(proof, /\(min-width: 1280px\) 464px/)
+  assert.match(proof, /82vw/)
+  assert.doesNotMatch(comparison + proof + testimonials, /\bpriority\b|\bpreload\b/)
+})

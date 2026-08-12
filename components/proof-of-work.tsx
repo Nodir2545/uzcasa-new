@@ -1,3 +1,5 @@
+import Image from "next/image"
+
 import { BeforeAfter } from "@/components/before-after"
 import { proofOfWork } from "@/lib/content"
 
@@ -51,20 +53,23 @@ export function ProofOfWork() {
               className="w-[82vw] max-w-[20rem] shrink-0 snap-start md:w-auto md:max-w-none"
             >
               <div
-                className={`overflow-hidden rounded-[1.25rem] bg-[#d9cbbd] sm:rounded-[1.5rem] ${
+                className={`relative overflow-hidden rounded-[1.25rem] bg-[#d9cbbd] sm:rounded-[1.5rem] ${
                   project.aspect === "square"
                     ? "aspect-[4/3] md:aspect-square"
                     : "aspect-[4/3]"
                 }`}
               >
-                <img
+                <Image
                   src={project.src}
                   alt={project.alt}
-                  width={project.aspect === "square" ? 800 : 1000}
-                  height={project.aspect === "square" ? 800 : 750}
+                  fill
+                  sizes={
+                    project.aspect === "square"
+                      ? "(min-width: 1280px) 464px, (min-width: 768px) 38vw, 82vw"
+                      : "(min-width: 1280px) 696px, (min-width: 768px) 58vw, 82vw"
+                  }
                   loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover"
+                  className="object-cover"
                 />
               </div>
               <figcaption className="mt-3 sm:mt-4">
