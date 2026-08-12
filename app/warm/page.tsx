@@ -1,3 +1,5 @@
+import type { Metadata } from "next"
+
 import {
   services,
   projects,
@@ -10,6 +12,21 @@ import {
 import { BeforeAfter } from "@/components/before-after"
 import { Phone, Mail, Star, ArrowRight, Heart, MapPin } from "lucide-react"
 import { Instagram, Facebook, TikTok } from "@/components/social-icons"
+
+export const metadata: Metadata = {
+  title: "Warm Design Preview | UZCASA",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: {
+      index: false,
+      follow: false,
+    },
+  },
+}
 
 const CREAM = "#fbf6ee"
 const TERRA = "#d1613b"

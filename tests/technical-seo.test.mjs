@@ -100,3 +100,33 @@ test("the homepage renders one verified UZCASA JSON-LD entity", async () => {
   assert.match(seo, /homeServices\.supporting/)
   assert.match(seo, /homeServices\.additional/)
 })
+
+test("sitemap and robots expose only the canonical landing page", async () => {
+  const sitemap = await readSource("app/sitemap.ts")
+  const robots = await readSource("app/robots.ts")
+
+  assert.match(sitemap, /MetadataRoute\.Sitemap/)
+  assert.match(sitemap, /url:\s*absoluteUrl\(["']\/["']\)/)
+  assert.match(sitemap, /changeFrequency:\s*["']monthly["']/)
+  assert.match(sitemap, /priority:\s*1/)
+  assert.doesNotMatch(sitemap, /new Date/)
+  assert.doesNotMatch(sitemap, /warm|bold/)
+
+  assert.match(robots, /MetadataRoute\.Robots/)
+  assert.match(robots, /allow:\s*["']\/["']/)
+  assert.match(robots, /disallow:\s*\[["']\/warm["'],\s*["']\/bold["']\]/)
+  assert.match(robots, /sitemap:\s*absoluteUrl\(["']\/sitemap\.xml["']\)/)
+  assert.match(robots, /host:\s*siteOrigin/)
+})
+
+test("design-preview routes are noindex and canonicalize to the homepage", async () => {
+  for (const path of ["app/warm/page.tsx", "app/bold/page.tsx"]) {
+    const source = await readSource(path)
+
+    assert.match(source, /export const metadata:\s*Metadata/)
+    assert.match(source, /canonical:\s*["']\/["']/)
+    assert.match(source, /index:\s*false/)
+    assert.match(source, /follow:\s*false/)
+    assert.match(source, /googleBot:\s*\{/)
+  }
+})

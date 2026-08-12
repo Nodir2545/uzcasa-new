@@ -1,3 +1,5 @@
+import type { Metadata } from "next"
+
 import {
   services,
   projects,
@@ -11,6 +13,21 @@ import {
 import { BeforeAfter } from "@/components/before-after"
 import { Phone, Mail, Star, ArrowUpRight } from "lucide-react"
 import { Instagram, Facebook, TikTok } from "@/components/social-icons"
+
+export const metadata: Metadata = {
+  title: "Bold Design Preview | UZCASA",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: {
+      index: false,
+      follow: false,
+    },
+  },
+}
 
 const BG = "#0e0f0d"
 const CARD = "#17190f"
