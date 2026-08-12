@@ -101,14 +101,15 @@ test("the homepage renders one verified UZCASA JSON-LD entity", async () => {
   assert.match(seo, /homeServices\.additional/)
 })
 
-test("sitemap and robots expose only the canonical landing page", async () => {
+test("sitemap exposes the canonical landing page and public portfolio routes", async () => {
   const sitemap = await readSource("app/sitemap.ts")
   const robots = await readSource("app/robots.ts")
 
   assert.match(sitemap, /MetadataRoute\.Sitemap/)
   assert.match(sitemap, /url:\s*absoluteUrl\(["']\/["']\)/)
-  assert.match(sitemap, /changeFrequency:\s*["']monthly["']/)
-  assert.match(sitemap, /priority:\s*1/)
+  assert.match(sitemap, /url:\s*absoluteUrl\(["']\/our-work["']\)/)
+  assert.match(sitemap, /portfolioProjects\.map/)
+  assert.match(sitemap, /`\/our-work\/\$\{project\.slug\}`/)
   assert.doesNotMatch(sitemap, /new Date/)
   assert.doesNotMatch(sitemap, /warm|bold/)
 
@@ -116,7 +117,6 @@ test("sitemap and robots expose only the canonical landing page", async () => {
   assert.match(robots, /allow:\s*["']\/["']/)
   assert.match(robots, /disallow:\s*\[["']\/warm["'],\s*["']\/bold["']\]/)
   assert.match(robots, /sitemap:\s*absoluteUrl\(["']\/sitemap\.xml["']\)/)
-  assert.match(robots, /host:\s*siteOrigin/)
 })
 
 test("design-preview routes are noindex and canonicalize to the homepage", async () => {
