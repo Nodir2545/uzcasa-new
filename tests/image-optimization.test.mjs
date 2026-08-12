@@ -43,7 +43,9 @@ test("hero and supporting projects use the intended responsive image policy", as
   assert.match(projectCard, /import Image from "next\/image"/)
   assert.doesNotMatch(projectCard, /<img\b/)
   assert.match(projectCard, /fill/)
-  assert.match(projectCard, /loading="lazy"/)
+  assert.match(projectCard, /loading\?: "eager" \| "lazy"/)
+  assert.match(projectCard, /loading = "lazy"/)
+  assert.match(projectCard, /loading=\{loading\}/)
   assert.match(projectCard, /sizes=\{sizes\}/)
   assert.match(proof, /\(min-width: 1280px\) 580px/)
   assert.match(proof, /82vw/)
@@ -62,4 +64,11 @@ test("case-study media reserves space and uses responsive image sizes", async ()
   assert.match(page, /sizes="\(min-width: 1280px\) 1200px/)
   assert.match(page, /sizes="\(min-width: 1280px\) 580px/)
   assert.doesNotMatch(page, /<img\b/)
+})
+
+test("the portfolio index eagerly loads only its likely LCP card", async () => {
+  const page = await readSource("app/our-work/page.tsx")
+
+  assert.match(page, /portfolioProjects\.map\(\(project, index\)/)
+  assert.match(page, /loading=\{index === 0 \? "eager" : "lazy"\}/)
 })

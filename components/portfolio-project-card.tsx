@@ -7,6 +7,7 @@ type Props = {
   headingLevel?: 2 | 3
   compact?: boolean
   sizes: string
+  loading?: "eager" | "lazy"
   className?: string
 }
 
@@ -15,6 +16,7 @@ export function PortfolioProjectCard({
   headingLevel = 2,
   compact = false,
   sizes,
+  loading = "lazy",
   className = "",
 }: Props) {
   const Heading = headingLevel === 2 ? "h2" : "h3"
@@ -32,7 +34,7 @@ export function PortfolioProjectCard({
             alt={project.after.alt}
             fill
             sizes={sizes}
-            loading="lazy"
+            loading={loading}
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025] motion-reduce:transition-none"
           />
         </div>

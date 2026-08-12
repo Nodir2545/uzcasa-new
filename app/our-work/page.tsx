@@ -60,11 +60,12 @@ export default function OurWorkPage() {
             </div>
 
             <div className="mt-12 grid gap-x-7 gap-y-12 md:grid-cols-2 lg:mt-16 lg:gap-x-10 lg:gap-y-16">
-              {portfolioProjects.map((project) => (
+              {portfolioProjects.map((project, index) => (
                 <PortfolioProjectCard
                   key={project.slug}
                   project={project}
                   headingLevel={2}
+                  loading={index === 0 ? "eager" : "lazy"}
                   sizes="(min-width: 1280px) 580px, (min-width: 768px) calc(50vw - 3.5rem), calc(100vw - 2.5rem)"
                 />
               ))}
