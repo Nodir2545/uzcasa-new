@@ -1,6 +1,6 @@
 # UZCASA Project Portfolio Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Repair the homepage Proof of Work composition and add a six-project portfolio index with a dedicated, SEO-ready case-study route for every service category.
 
@@ -42,11 +42,11 @@
 - Produces six 1200x900 representative images referenced by `PortfolioProject.before`, `PortfolioProject.after`, and `PortfolioProject.gallery` in Task 2.
 - Uses the existing visual style of `exterior-feature-before.webp`, `exterior-feature-after.webp`, `interior-kitchen-after.webp`, and `tile-detail-after.webp` as the quality and color reference.
 
-- [ ] **Step 1: Read the image-generation skill and inspect the existing reference assets**
+- [x] **Step 1: Read the image-generation skill and inspect the existing reference assets**
 
 Read the available `imagegen` skill completely. Inspect all four reference assets at original detail with `view_image` before generating anything.
 
-- [ ] **Step 2: Generate the decorative tile pair**
+- [x] **Step 2: Generate the decorative tile pair**
 
 Generate a realistic 4:3 residential close-up with this base prompt:
 
@@ -62,7 +62,7 @@ Keep the same camera, crop, light, grout grid, countertop, fixtures, and room ge
 
 Save the before and after outputs at the exact paths listed above.
 
-- [ ] **Step 3: Generate the maintenance entry pair**
+- [x] **Step 3: Generate the maintenance entry pair**
 
 Generate a realistic 4:3 entryway with this base prompt:
 
@@ -78,7 +78,7 @@ Keep the same camera, crop, light, door, floor, and room geometry. Repair the ca
 
 Save the pair at the maintenance paths listed above.
 
-- [ ] **Step 4: Generate the kitchen and fixture pair**
+- [x] **Step 4: Generate the kitchen and fixture pair**
 
 Generate a realistic 4:3 kitchen detail with this base prompt:
 
@@ -94,7 +94,7 @@ Keep the same camera, crop, cabinets, counter, light, and room geometry. Refresh
 
 Save the pair at the kitchen fixture paths listed above.
 
-- [ ] **Step 5: Normalize dimensions and validate the files**
+- [x] **Step 5: Normalize dimensions and validate the files**
 
 Use a non-destructive image conversion tool available on the Mac to center-crop each result to 4:3 and save WebP output at 1200x900. Then run:
 
@@ -106,11 +106,11 @@ done
 
 Expected: every file reports `pixelWidth: 1200` and `pixelHeight: 900`.
 
-- [ ] **Step 6: Visually inspect every final asset**
+- [x] **Step 6: Visually inspect every final asset**
 
 Open all six assets at original detail and verify each before/after pair has matching camera geometry, credible changes, no embedded text or logos, and no obvious AI defects in trim, tile, fixtures, grout, or perspective.
 
-- [ ] **Step 7: Commit the representative media**
+- [x] **Step 7: Commit the representative media**
 
 ```bash
 git add public/portfolio/placeholders/decorative-tile-before.webp public/portfolio/placeholders/decorative-tile-after.webp public/portfolio/placeholders/maintenance-entry-before.webp public/portfolio/placeholders/maintenance-entry-after.webp public/portfolio/placeholders/kitchen-fixture-before.webp public/portfolio/placeholders/kitchen-fixture-after.webp
@@ -129,7 +129,7 @@ git commit -m "assets: add representative portfolio project pairs"
 - Produces `ProjectImage`, `PortfolioProject`, `portfolioProjects`, `featuredPortfolioProject`, `homepagePortfolioProjects`, and `getPortfolioProject(slug)`.
 - Every later route and component must consume these exports instead of duplicating project copy or media paths.
 
-- [ ] **Step 1: Write the failing project-model tests**
+- [x] **Step 1: Write the failing project-model tests**
 
 Create `tests/portfolio-experience.test.mjs`:
 
@@ -200,7 +200,7 @@ test("portfolio source contains no unsupported trust claims", async () => {
 })
 ```
 
-- [ ] **Step 2: Run the project-model test and verify it fails**
+- [x] **Step 2: Run the project-model test and verify it fails**
 
 ```bash
 node --experimental-strip-types --test tests/portfolio-experience.test.mjs
@@ -208,7 +208,7 @@ node --experimental-strip-types --test tests/portfolio-experience.test.mjs
 
 Expected: FAIL because `lib/portfolio-projects.ts` does not exist.
 
-- [ ] **Step 3: Implement the project types and data**
+- [x] **Step 3: Implement the project types and data**
 
 Create `lib/portfolio-projects.ts` with these public interfaces:
 
@@ -473,7 +473,7 @@ export function getPortfolioProject(slug: string) {
 }
 ```
 
-- [ ] **Step 4: Run the project-model test and TypeScript**
+- [x] **Step 4: Run the project-model test and TypeScript**
 
 ```bash
 node --experimental-strip-types --test tests/portfolio-experience.test.mjs
@@ -482,7 +482,7 @@ node --experimental-strip-types --test tests/portfolio-experience.test.mjs
 
 Expected: both commands exit 0.
 
-- [ ] **Step 5: Commit the project model**
+- [x] **Step 5: Commit the project model**
 
 ```bash
 git add lib/portfolio-projects.ts tests/portfolio-experience.test.mjs
@@ -508,7 +508,7 @@ git commit -m "feat: add centralized portfolio project data"
 - Produces `primaryNavigation`, `SiteSkipLink`, `SiteHeader`, and `SiteFooter` for the homepage and portfolio routes.
 - Extends `MobileContactBar` with `alwaysVisible?: boolean` and `quoteHref?: string` while preserving existing homepage behavior by default.
 
-- [ ] **Step 1: Append failing navigation and shared-chrome tests**
+- [x] **Step 1: Append failing navigation and shared-chrome tests**
 
 Append to `tests/portfolio-experience.test.mjs`:
 
@@ -538,7 +538,7 @@ test("shared navigation routes Our work to the project index", async () => {
 
 Update `tests/technical-seo.test.mjs` so the homepage landmark test expects shared components and the new `/our-work` destination instead of literal header/footer markup and `href="#work"` inside `app/page.tsx`.
 
-- [ ] **Step 2: Run the focused tests and verify they fail**
+- [x] **Step 2: Run the focused tests and verify they fail**
 
 ```bash
 node --experimental-strip-types --test tests/portfolio-experience.test.mjs tests/technical-seo.test.mjs
@@ -546,7 +546,7 @@ node --experimental-strip-types --test tests/portfolio-experience.test.mjs tests
 
 Expected: FAIL because the shared modules and components do not exist.
 
-- [ ] **Step 3: Create the shared navigation model**
+- [x] **Step 3: Create the shared navigation model**
 
 Create `lib/site-navigation.ts`:
 
@@ -559,7 +559,7 @@ export const primaryNavigation = [
 ] as const
 ```
 
-- [ ] **Step 4: Extract the skip link, header, and footer**
+- [x] **Step 4: Extract the skip link, header, and footer**
 
 Move the current approved markup from `app/page.tsx` into focused server components:
 
@@ -581,7 +581,7 @@ export function SiteSkipLink() {
 
 `SiteFooter` must retain the current wordmark, year, company line, social URLs, accessible social names, and approved spacing. Its logo uses `href="/"`.
 
-- [ ] **Step 5: Update mobile navigation and contact behavior**
+- [x] **Step 5: Update mobile navigation and contact behavior**
 
 Replace the local `links` constant in `MobileHeaderNav` with `primaryNavigation` plus one final contact link:
 
@@ -608,7 +608,7 @@ export function MobileContactBar({
 
 Return early from the observer effect when `alwaysVisible` is true. Compute visibility as `alwaysVisible || (measured && shouldShowMobileContactBar(state))`, and use `href={quoteHref}` for the quote link. The homepage continues calling `<MobileContactBar />`; portfolio routes call `<MobileContactBar alwaysVisible quoteHref="/#contact" />`.
 
-- [ ] **Step 6: Replace duplicated homepage chrome**
+- [x] **Step 6: Replace duplicated homepage chrome**
 
 In `app/page.tsx`, preserve the existing JSON-LD script and main-section order, but replace raw skip-link, header, and footer markup with:
 
@@ -623,7 +623,7 @@ In `app/page.tsx`, preserve the existing JSON-LD script and main-section order, 
 <MobileContactBar />
 ```
 
-- [ ] **Step 7: Run focused tests and TypeScript**
+- [x] **Step 7: Run focused tests and TypeScript**
 
 ```bash
 node --experimental-strip-types --test tests/portfolio-experience.test.mjs tests/technical-seo.test.mjs tests/mobile-contact.test.mjs tests/visual-refinement.test.mjs
@@ -632,7 +632,7 @@ node --experimental-strip-types --test tests/portfolio-experience.test.mjs tests
 
 Expected: all tests and TypeScript pass.
 
-- [ ] **Step 8: Commit the shared chrome**
+- [x] **Step 8: Commit the shared chrome**
 
 ```bash
 git add app/page.tsx components/site-skip-link.tsx components/site-header.tsx components/site-footer.tsx components/mobile-header-nav.tsx components/mobile-contact-bar.tsx lib/site-navigation.ts tests/portfolio-experience.test.mjs tests/technical-seo.test.mjs
@@ -654,7 +654,7 @@ git commit -m "refactor: share UZCASA site navigation chrome"
 - Produces `PortfolioProjectCard({ project, headingLevel, compact, sizes, className })` for homepage and index use.
 - Changes `ProofOfWork` to consume `featuredPortfolioProject` and `homepagePortfolioProjects`.
 
-- [ ] **Step 1: Append failing homepage composition tests**
+- [x] **Step 1: Append failing homepage composition tests**
 
 Append:
 
@@ -677,7 +677,7 @@ test("homepage proof of work keeps captions attached and supporting images align
 })
 ```
 
-- [ ] **Step 2: Run the focused test and verify it fails**
+- [x] **Step 2: Run the focused test and verify it fails**
 
 ```bash
 node --experimental-strip-types --test tests/portfolio-experience.test.mjs
@@ -685,7 +685,7 @@ node --experimental-strip-types --test tests/portfolio-experience.test.mjs
 
 Expected: FAIL because the card does not exist and the proof section still uses detached caption and unequal highlights.
 
-- [ ] **Step 3: Implement the reusable project card**
+- [x] **Step 3: Implement the reusable project card**
 
 Create a server component that:
 
@@ -709,7 +709,7 @@ type Props = {
 }
 ```
 
-- [ ] **Step 4: Recompose `ProofOfWork`**
+- [x] **Step 4: Recompose `ProofOfWork`**
 
 Keep the current section header and slider. Replace the caption with a desktop `grid-cols-[minmax(0,1fr)_auto]` layout where category, title, and description all live in the first child. Put one bordered `View all projects` action in the second child.
 
@@ -732,13 +732,13 @@ Replace the mismatched highlight grid with:
 
 Use the featured project fields for the slider and coherent caption. Keep all images below the fold lazy.
 
-- [ ] **Step 5: Remove the superseded proof data from `lib/content.ts`**
+- [x] **Step 5: Remove the superseded proof data from `lib/content.ts`**
 
 Delete `ProofOfWorkFeature`, `ProofOfWorkHighlight`, and `proofOfWork`. Do not remove unrelated gallery or testimonial data in this task.
 
 Update `tests/image-optimization.test.mjs` to assert the new card's responsive `next/image` policy rather than old unequal 696px and 464px image sizes.
 
-- [ ] **Step 6: Run focused tests and TypeScript**
+- [x] **Step 6: Run focused tests and TypeScript**
 
 ```bash
 node --experimental-strip-types --test tests/portfolio-experience.test.mjs tests/image-optimization.test.mjs tests/technical-seo.test.mjs
@@ -747,7 +747,7 @@ node --experimental-strip-types --test tests/portfolio-experience.test.mjs tests
 
 Expected: all commands pass.
 
-- [ ] **Step 7: Commit the homepage repair**
+- [x] **Step 7: Commit the homepage repair**
 
 ```bash
 git add components/portfolio-project-card.tsx components/proof-of-work.tsx lib/content.ts tests/portfolio-experience.test.mjs tests/image-optimization.test.mjs
@@ -766,7 +766,7 @@ git commit -m "fix: align the proof of work composition"
 - Produces the static `/our-work` route and index metadata.
 - Consumes `portfolioProjects`, `PortfolioProjectCard`, shared chrome, and the always-visible mobile contact bar.
 
-- [ ] **Step 1: Append a failing index-route test**
+- [x] **Step 1: Append a failing index-route test**
 
 ```js
 test("the project index renders every project through one accessible grid", async () => {
@@ -784,7 +784,7 @@ test("the project index renders every project through one accessible grid", asyn
 })
 ```
 
-- [ ] **Step 2: Run the focused test and verify it fails**
+- [x] **Step 2: Run the focused test and verify it fails**
 
 ```bash
 node --experimental-strip-types --test tests/portfolio-experience.test.mjs
@@ -792,7 +792,7 @@ node --experimental-strip-types --test tests/portfolio-experience.test.mjs
 
 Expected: FAIL because `app/our-work/page.tsx` does not exist.
 
-- [ ] **Step 3: Implement `/our-work`**
+- [x] **Step 3: Implement `/our-work`**
 
 Create a server page with:
 
@@ -822,7 +822,7 @@ export const metadata: Metadata = {
 }
 ```
 
-- [ ] **Step 4: Run focused tests and TypeScript**
+- [x] **Step 4: Run focused tests and TypeScript**
 
 ```bash
 node --experimental-strip-types --test tests/portfolio-experience.test.mjs tests/technical-seo.test.mjs
@@ -831,7 +831,7 @@ node --experimental-strip-types --test tests/portfolio-experience.test.mjs tests
 
 Expected: both commands pass.
 
-- [ ] **Step 5: Commit the project index**
+- [x] **Step 5: Commit the project index**
 
 ```bash
 git add app/our-work/page.tsx tests/portfolio-experience.test.mjs
@@ -850,7 +850,7 @@ git commit -m "feat: add the UZCASA project index"
 - Produces six statically generated case-study pages and route-specific metadata.
 - Consumes `getPortfolioProject`, `portfolioProjects`, `BeforeAfter`, shared chrome, `next/image`, and `notFound()`.
 
-- [ ] **Step 1: Append failing case-study tests**
+- [x] **Step 1: Append failing case-study tests**
 
 ```js
 test("case studies are static, project-specific, and honest about sample reviews", async () => {
@@ -872,7 +872,7 @@ test("case studies are static, project-specific, and honest about sample reviews
 })
 ```
 
-- [ ] **Step 2: Run the focused test and verify it fails**
+- [x] **Step 2: Run the focused test and verify it fails**
 
 ```bash
 node --experimental-strip-types --test tests/portfolio-experience.test.mjs
@@ -880,7 +880,7 @@ node --experimental-strip-types --test tests/portfolio-experience.test.mjs
 
 Expected: FAIL because the dynamic project route does not exist.
 
-- [ ] **Step 3: Implement static params and metadata**
+- [x] **Step 3: Implement static params and metadata**
 
 Use Next.js 16 async route params:
 
@@ -916,7 +916,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 ```
 
-- [ ] **Step 4: Implement the case-study page**
+- [x] **Step 4: Implement the case-study page**
 
 Build the page sequence from the approved spec:
 
@@ -933,7 +933,7 @@ Build the page sequence from the approved spec:
 
 Use the project's after image as the likely LCP image with eager loading in the primary comparison. Keep gallery imagery lazy and pass exact `sizes` values for desktop, tablet, and mobile.
 
-- [ ] **Step 5: Run focused tests and TypeScript**
+- [x] **Step 5: Run focused tests and TypeScript**
 
 ```bash
 node --experimental-strip-types --test tests/portfolio-experience.test.mjs tests/image-optimization.test.mjs tests/technical-seo.test.mjs
@@ -942,7 +942,7 @@ node --experimental-strip-types --test tests/portfolio-experience.test.mjs tests
 
 Expected: all commands pass.
 
-- [ ] **Step 6: Commit the case studies**
+- [x] **Step 6: Commit the case studies**
 
 ```bash
 git add app/our-work/[slug]/page.tsx tests/portfolio-experience.test.mjs tests/image-optimization.test.mjs
@@ -961,7 +961,7 @@ git commit -m "feat: add portfolio case study pages"
 - Adds `/our-work` and all six `/our-work/[slug]` routes to the canonical sitemap.
 - Does not change preview-route exclusions or homepage LocalBusiness structured data.
 
-- [ ] **Step 1: Replace the outdated sitemap assertion with a failing public-route test**
+- [x] **Step 1: Replace the outdated sitemap assertion with a failing public-route test**
 
 Change the sitemap test to assert:
 
@@ -984,7 +984,7 @@ test("sitemap exposes the canonical landing page and public portfolio routes", a
 })
 ```
 
-- [ ] **Step 2: Run the SEO test and verify it fails**
+- [x] **Step 2: Run the SEO test and verify it fails**
 
 ```bash
 node --experimental-strip-types --test tests/technical-seo.test.mjs
@@ -992,7 +992,7 @@ node --experimental-strip-types --test tests/technical-seo.test.mjs
 
 Expected: FAIL because the sitemap still contains only `/`.
 
-- [ ] **Step 3: Extend the sitemap**
+- [x] **Step 3: Extend the sitemap**
 
 Implement:
 
@@ -1023,7 +1023,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 }
 ```
 
-- [ ] **Step 4: Run all source tests and TypeScript**
+- [x] **Step 4: Run all source tests and TypeScript**
 
 ```bash
 node --experimental-strip-types --test tests/*.test.mjs
@@ -1033,7 +1033,7 @@ git diff --check
 
 Expected: all tests pass, TypeScript exits 0, and whitespace check returns no output.
 
-- [ ] **Step 5: Commit sitemap coverage**
+- [x] **Step 5: Commit sitemap coverage**
 
 ```bash
 git add app/sitemap.ts tests/technical-seo.test.mjs
@@ -1050,7 +1050,7 @@ git commit -m "feat: add portfolio routes to the sitemap"
 **Interfaces:**
 - Proves every route builds, renders, responds, and preserves the approved design before deployment.
 
-- [ ] **Step 1: Run the complete automated verification suite**
+- [x] **Step 1: Run the complete automated verification suite**
 
 ```bash
 node --experimental-strip-types --test tests/*.test.mjs
@@ -1061,7 +1061,7 @@ npm run build -- --webpack
 
 Expected: every command exits 0. The build route table includes `/`, `/our-work`, and `/our-work/[slug]` with six statically generated params.
 
-- [ ] **Step 2: Start the production build locally**
+- [x] **Step 2: Start the production build locally**
 
 ```bash
 npm run start -- --hostname 127.0.0.1 --port 3022
@@ -1069,7 +1069,7 @@ npm run start -- --hostname 127.0.0.1 --port 3022
 
 Keep the server running for the remaining browser checks.
 
-- [ ] **Step 3: Verify homepage Proof of Work at 390x844**
+- [x] **Step 3: Verify homepage Proof of Work at 390x844**
 
 Open `http://127.0.0.1:3022/#work` in the in-app browser and verify:
 
@@ -1080,7 +1080,7 @@ Open `http://127.0.0.1:3022/#work` in the in-app browser and verify:
 - Supporting cards are the same rendered height and scroll-snap cleanly.
 - The sticky contact bar does not cover the caption, slider handle, or portfolio link.
 
-- [ ] **Step 4: Verify homepage Proof of Work at 1280x900**
+- [x] **Step 4: Verify homepage Proof of Work at 1280x900**
 
 Confirm:
 
@@ -1089,7 +1089,7 @@ Confirm:
 - Both cards use 4:3 frames.
 - The section still matches surrounding landing-page typography and spacing.
 
-- [ ] **Step 5: Verify `/our-work` at mobile, tablet, and desktop**
+- [x] **Step 5: Verify `/our-work` at mobile, tablet, and desktop**
 
 Use 390x844, 768x1024, and 1280x900. Confirm:
 
@@ -1101,7 +1101,7 @@ Use 390x844, 768x1024, and 1280x900. Confirm:
 - Mobile menu opens, Escape closes it, and focus returns to the menu button.
 - Sticky Call and Get a Quote actions remain usable.
 
-- [ ] **Step 6: Verify all six case-study routes**
+- [x] **Step 6: Verify all six case-study routes**
 
 Visit every slug from `portfolioProjects`. For each route confirm:
 
@@ -1114,7 +1114,7 @@ Visit every slug from `portfolioProjects`. For each route confirm:
 
 Visit `/our-work/not-a-project` and confirm it returns the Next.js 404 experience.
 
-- [ ] **Step 7: Verify generated metadata and crawl routes**
+- [x] **Step 7: Verify generated metadata and crawl routes**
 
 Check raw HTML and endpoints:
 
@@ -1126,11 +1126,11 @@ curl -fsS http://127.0.0.1:3022/our-work/craftsman-exterior-refresh
 
 Confirm canonical URLs, distinct titles and descriptions, Open Graph images, and all seven portfolio URLs in the sitemap. Confirm no sample review appears in JSON-LD.
 
-- [ ] **Step 8: Fix only proven issues and rerun verification**
+- [x] **Step 8: Fix only proven issues and rerun verification**
 
 Use `apply_patch` for code fixes. Repeat the relevant automated and browser checks after every correction. Run the full suite and build again after the final correction.
 
-- [ ] **Step 9: Run the frontend pre-flight audit**
+- [x] **Step 9: Run the frontend pre-flight audit**
 
 Confirm:
 
@@ -1143,7 +1143,7 @@ Confirm:
 - LCP imagery is eager only where appropriate; supporting media remains lazy.
 - No new dependency or client component was introduced unnecessarily.
 
-- [ ] **Step 10: Commit proven QA corrections**
+- [x] **Step 10: Commit proven QA corrections**
 
 If Task 8 required corrections:
 
@@ -1165,7 +1165,7 @@ If no correction was needed, do not create an empty commit.
 - Deploys the verified clean runtime commit to the existing UZCASA Vercel project.
 - Produces live evidence for homepage, index, six case-study routes, sitemap, metadata, interactions, and error logs.
 
-- [ ] **Step 1: Prove the deployment source is clean and committed**
+- [x] **Step 1: Prove the deployment source is clean and committed**
 
 ```bash
 git status --short
@@ -1174,7 +1174,7 @@ git rev-parse --short HEAD
 
 Expected: status output is empty. Record the exact runtime-source commit.
 
-- [ ] **Step 2: Deploy the verified commit**
+- [x] **Step 2: Deploy the verified commit**
 
 ```bash
 npx --yes vercel@latest deploy --prod --yes --logs
@@ -1182,7 +1182,7 @@ npx --yes vercel@latest deploy --prod --yes --logs
 
 Expected: build succeeds and `https://uzcasa.vercel.app` points to the new production deployment.
 
-- [ ] **Step 3: Verify public responses**
+- [x] **Step 3: Verify public responses**
 
 ```bash
 curl -fsS -o /dev/null -w 'homepage=%{http_code}\n' https://uzcasa.vercel.app/
@@ -1193,11 +1193,11 @@ curl -fsS -o /dev/null -w 'sitemap=%{http_code}\n' https://uzcasa.vercel.app/sit
 
 Expected: all responses return 200.
 
-- [ ] **Step 4: Run the production browser smoke test**
+- [x] **Step 4: Run the production browser smoke test**
 
 Repeat the critical homepage alignment, index-grid, one representative case-study, navigation, slider, mobile contact, console, and overflow checks at 390x844 and 1280x900.
 
-- [ ] **Step 5: Check bounded production errors**
+- [x] **Step 5: Check bounded production errors**
 
 ```bash
 npx --yes vercel@latest logs --environment production --level error --since 15m --limit 20 --no-color
@@ -1205,7 +1205,7 @@ npx --yes vercel@latest logs --environment production --level error --since 15m 
 
 Expected: no application errors for the deployment.
 
-- [ ] **Step 6: Complete and commit this plan record**
+- [x] **Step 6: Complete and commit this plan record**
 
 Change every implementation checkbox in this plan from `[ ]` to `[x]`, then run:
 
