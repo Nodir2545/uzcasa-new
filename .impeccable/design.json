@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T12:00:00Z",
+  "title": "Design System: UZCASA Painting & Maintenance",
+  "extensions": {
+    "colorMeta": {
+      "uniform-yellow": {
+        "role": "primary",
+        "displayName": "Uniform Yellow",
+        "canonical": "#f2c230",
+        "tonalRamp": [
+          "#3a2d05",
+          "#5e4a0a",
+          "#8a6c10",
+          "#b8901a",
+          "#e0b026",
+          "#f2c230",
+          "#f8dc7f",
+          "#fcf1cf"
+        ]
+      },
+      "uniform-yellow-hover": {
+        "role": "primary",
+        "displayName": "Uniform Yellow, fresh",
+        "canonical": "#ffd34d"
+      },
+      "uniform-yellow-lit": {
+        "role": "primary",
+        "displayName": "Uniform Yellow, lit",
+        "canonical": "#f6cb3d",
+        "purpose": "Leading stop of the yellow field sheen gradient (104deg, 0%). Field material only."
+      },
+      "uniform-yellow-shade": {
+        "role": "primary",
+        "displayName": "Uniform Yellow, shaded",
+        "canonical": "#ecba2a",
+        "purpose": "Trailing stop of the yellow field sheen gradient (100%). Field material only."
+      },
+      "forest": {
+        "role": "secondary",
+        "displayName": "Forest Green",
+        "canonical": "#1d4f45",
+        "tonalRamp": [
+          "#0b211c",
+          "#12362f",
+          "#163f37",
+          "#1d4f45",
+          "#2f6a5c",
+          "#6c9a88",
+          "#97b7a7",
+          "#e3ebe5"
+        ]
+      },
+      "forest-deep": {
+        "role": "secondary",
+        "displayName": "Forest Shade",
+        "canonical": "#12362f"
+      },
+      "forest-lit": {
+        "role": "secondary",
+        "displayName": "Forest, lit",
+        "canonical": "#215a4f",
+        "purpose": "Leading stop of the forest field sheen gradient (104deg, 0%). Field material only."
+      },
+      "forest-shade": {
+        "role": "secondary",
+        "displayName": "Forest, shaded",
+        "canonical": "#18453c",
+        "purpose": "Trailing stop of the forest field sheen gradient (100%). Field material only."
+      },
+      "thermal-ink": {
+        "role": "neutral",
+        "displayName": "Thermal Ink",
+        "canonical": "#141617",
+        "tonalRamp": [
+          "#000000",
+          "#141617",
+          "#2a2e30",
+          "#4b5156",
+          "#6b7075",
+          "#9a9ea2",
+          "#c9c9c1",
+          "#f1f1ec"
+        ]
+      },
+      "label-stock": {
+        "role": "neutral",
+        "displayName": "Label Stock",
+        "canonical": "#fdfdfa"
+      },
+      "primer": {
+        "role": "neutral",
+        "displayName": "Primer",
+        "canonical": "#f1f1ec"
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#4b5156"
+      },
+      "printed-rule": {
+        "role": "neutral",
+        "displayName": "Printed Rule Gray",
+        "canonical": "#c9c9c1"
+      },
+      "steel": {
+        "role": "neutral",
+        "displayName": "Steel",
+        "canonical": "#b9bec2"
+      },
+      "danger": {
+        "role": "status",
+        "displayName": "Danger",
+        "canonical": "#a4231b"
+      },
+      "ok": {
+        "role": "status",
+        "displayName": "OK Green",
+        "canonical": "#1b6b45"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page H1s: 88px max via clamp(46px, 6.2vw, 88px); 40px on phones, 46px from 420px. Archivo 820 at 72% width, word-spacing 0.06em."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2s up to 64px via clamp(38px, 4.8vw, 64px), max ~18ch."
+      },
+      "title-lg": {
+        "displayName": "Title, large",
+        "purpose": "Card and ticket titles at 34px; Archivo 800 at 86% width, open word spacing (0.08em)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Chip-strip service titles at 32px, same open narrow voice."
+      },
+      "step": {
+        "displayName": "Step heading",
+        "purpose": "Drawdown step headings, Figtree 800 at 24px."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The one paragraph under an H1/H2, 19-20px (18px in the hero on phones)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All paragraph text, inputs, row values and buttons at 18px."
+      },
+      "body-sm": {
+        "displayName": "Secondary",
+        "purpose": "Helper lines, footer, credential values, captions, nav links and small buttons at 16-17px."
+      },
+      "field-label": {
+        "displayName": "Field label",
+        "purpose": "Labels above inputs, Figtree 700 at 15-16px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Printed-label caps at 13-14px: header bands, row keys, pin tags, credential keys, footer column heads. Never a kicker above a heading."
+      },
+      "label-lockup": {
+        "displayName": "Lockup subtitle",
+        "purpose": "The 11px 'Painting & Maintenance' line under the header wordmark only; not part of the label scale."
+      }
+    },
+    "shadows": [
+      {
+        "name": "label-lift",
+        "value": "0 1px 0 rgb(0 0 0 / 0.05), 0 2px 3px rgb(60 40 0 / 0.12), 0 26px 50px -18px rgb(70 48 0 / 0.42)",
+        "purpose": "Every tint label and ticket lifting off a paint field."
+      },
+      {
+        "name": "can-lid",
+        "value": "0 2px 3px rgb(60 40 0 / 0.14), 0 30px 60px -22px rgb(70 48 0 / 0.5)",
+        "purpose": "The printed can lid in the hero."
+      },
+      {
+        "name": "chip-strip",
+        "value": "0 2px 3px rgb(0 0 0 / 0.08), 0 30px 60px -30px rgb(0 0 0 / 0.35)",
+        "purpose": "The services paint-chip strip."
+      },
+      {
+        "name": "button-lip",
+        "value": "inset 0 -3px 0 rgb(0 0 0 / 0.22)",
+        "purpose": "Printed bottom edge on solid buttons (0.14 on accent)."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 3px solid #141617; outline-offset: 3px; box-shadow: 0 0 0 7px #f2c230; border-radius: 4px",
+        "purpose": "Global focus-visible with a 4px radius (rounded.xs); inverted (yellow outline, ink halo) on dark fields."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "160ms interface transitions and press scale."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Reserved symmetric easing."
+      },
+      {
+        "name": "ease-roll",
+        "value": "cubic-bezier(0.65, 0, 0.2, 1)",
+        "purpose": "The roller pass: clip-path inset(0 100% 0 0) to inset(0), 1100ms hero on load, 1000ms per drawdown coat on scroll staggered 160ms; static under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "360px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ],
+    "layering": [
+      {
+        "name": "edge-roller",
+        "value": ".edge-roller { z-index: 2 } .edge-roller + .edge-roller { z-index: 1 }",
+        "purpose": "Each paint field's 14px roller lap lies over the section that follows it."
+      }
+    ],
+    "containerQueries": [
+      {
+        "name": "tint-label",
+        "value": "@container (max-width: 440px)",
+        "purpose": "Formula rows stack key-over-value in any label narrower than 440px."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Forest action button for every estimate request.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Get a free estimate</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 26px; border-radius: 6px; font: 800 18px/1 Figtree, system-ui, sans-serif; border: 2px solid transparent; cursor: pointer; transition: transform 160ms cubic-bezier(0.23,1,0.32,1), background-color 160ms ease, color 160ms ease; } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 3px solid #141617; outline-offset: 3px; box-shadow: 0 0 0 7px #f2c230; } .ds-btn-primary { background: #1d4f45; color: #fff; box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.22); } .ds-btn-primary:hover { background: #12362f; } @media (max-width: 639px) { .ds-btn { white-space: normal; text-align: center; line-height: 1.2; padding-block: 10px; } }"
+    },
+    {
+      "name": "Accent Button",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "Uniform yellow with ink stroke, for actions on ink or forest fields.",
+      "html": "<button class=\"ds-btn-accent\">Call now</button>",
+      "css": ".ds-btn-accent { display: inline-flex; align-items: center; min-height: 56px; padding: 0 26px; border-radius: 6px; font: 800 18px/1 Figtree, system-ui, sans-serif; background: #f2c230; color: #141617; border: 2px solid #141617; box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.14); cursor: pointer; transition: transform 160ms cubic-bezier(0.23,1,0.32,1), background-color 160ms ease; } .ds-btn-accent:hover { background: #ffd34d; } .ds-btn-accent:active { transform: scale(0.97); } .ds-btn-accent:focus-visible { outline: 3px solid #141617; outline-offset: 3px; box-shadow: 0 0 0 7px #f2c230; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ink-stroked outline button that fills ink on hover.",
+      "html": "<button class=\"ds-btn-secondary\">Call (617) 571-1114</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; min-height: 56px; padding: 0 26px; border-radius: 6px; font: 800 18px/1 Figtree, system-ui, sans-serif; background: transparent; color: #141617; border: 2px solid #141617; cursor: pointer; font-variant-numeric: tabular-nums; transition: background-color 160ms ease, color 160ms ease, transform 160ms cubic-bezier(0.23,1,0.32,1); } .ds-btn-secondary:hover { background: #141617; color: #fdfdfa; } .ds-btn-secondary:active { transform: scale(0.97); } .ds-btn-secondary:focus-visible { outline: 3px solid #141617; outline-offset: 3px; box-shadow: 0 0 0 7px #f2c230; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "54px white field with a 2px ink stroke and a yellow-in-ink focus ring.",
+      "html": "<label class=\"ds-field\"><span>Your name</span><input class=\"ds-input\" placeholder=\"Name\"></label>",
+      "css": ".ds-field { display: grid; gap: 6px; } .ds-field > span { font: 700 15px/1.2 Figtree, system-ui, sans-serif; color: #141617; } .ds-input { width: 100%; min-height: 54px; padding: 12px 14px; border-radius: 6px; background: #fff; color: #141617; border: 2px solid #141617; font: 500 18px/1.3 Figtree, system-ui, sans-serif; transition: box-shadow 160ms ease; } .ds-input::placeholder { color: #6b7075; } .ds-input:focus-visible { outline: none; box-shadow: 0 0 0 4px #f2c230, 0 0 0 6px #141617; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Pill picker; selected state inverts to ink.",
+      "html": "<button class=\"ds-chip\">Siding</button> <button class=\"ds-chip\" aria-pressed=\"true\">Trim</button>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; min-height: 46px; padding: 0 16px; border-radius: 999px; border: 2px solid #141617; background: #fdfdfa; color: #141617; font: 700 16px/1 Figtree, system-ui, sans-serif; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, transform 160ms cubic-bezier(0.23,1,0.32,1); } .ds-chip:active { transform: scale(0.97); } .ds-chip[aria-pressed=\"true\"] { background: #141617; color: #fdfdfa; } .ds-chip:focus-visible { outline: 3px solid #141617; outline-offset: 3px; box-shadow: 0 0 0 7px #f2c230; }"
+    },
+    {
+      "name": "Navigation Strip",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Sticky label-stock strip: expanded-caps wordmark with 11px lockup subtitle, 16px links, phone and Free estimate.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-mark\">UZCASA<small>Painting &amp; Maintenance</small></span><a href=\"#\">Our work</a><a href=\"#\" aria-current=\"page\">Services</a><a class=\"ds-nav-phone\" href=\"#\">(617) 571-1114</a><a class=\"ds-nav-cta\" href=\"#\">Free estimate</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 4px; min-height: 76px; padding: 8px 20px; background: #fdfdfa; border-bottom: 2px solid #141617; font-family: Figtree, system-ui, sans-serif; } .ds-nav-mark { font-family: Archivo, system-ui, sans-serif; font-stretch: 125%; font-weight: 750; letter-spacing: 0.2em; font-size: 19px; margin-right: auto; } .ds-nav a { padding: 8px 12px; border-radius: 6px; font-size: 16px; font-weight: 600; color: #141617; text-decoration: none; } .ds-nav a:hover { background: #f1f1ec; } .ds-nav a[aria-current=\"page\"] { text-decoration: underline; text-underline-offset: 0.22em; } .ds-nav .ds-nav-phone { font-weight: 800; font-size: 18px; font-variant-numeric: tabular-nums; } .ds-nav .ds-nav-cta { background: #1d4f45; color: #fff; font-weight: 800; font-size: 16px; min-height: 46px; display: inline-flex; align-items: center; padding: 0 18px; box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.22); } .ds-nav .ds-nav-cta:hover { background: #12362f; } .ds-nav a:focus-visible { outline: 3px solid #141617; outline-offset: 3px; box-shadow: 0 0 0 7px #f2c230; } .ds-nav-mark small { display: block; margin-top: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: #4b5156; }"
+    },
+    {
+      "name": "Tint Label",
+      "kind": "card",
+      "refersTo": "tint-label",
+      "description": "Signature label-stock card: ink header band, ruled formula rows, warm lift.",
+      "html": "<div class=\"ds-field-yellow\"><article class=\"ds-label\"><div class=\"ds-label-head\"><span>UZCASA custom mix</span><span>Watertown, MA</span></div><dl class=\"ds-label-rows\"><div><dt>Prep</dt><dd>Floors and furniture covered, walls patched and primed</dd></div><div><dt>Finish</dt><dd>Edges cut in by hand, rooms left clean every day</dd></div><div><dt>Price</dt><dd>A written estimate before any work starts</dd></div></dl></article></div>",
+      "css": ".ds-field-yellow { padding: 32px; background: linear-gradient(104deg, #f6cb3d 0%, #f2c230 46%, #ecba2a 100%); } .ds-label { container-type: inline-size; background: #fdfdfa; color: #141617; border-radius: 10px; overflow: clip; box-shadow: 0 1px 0 rgb(0 0 0 / 0.05), 0 2px 3px rgb(60 40 0 / 0.12), 0 26px 50px -18px rgb(70 48 0 / 0.42); } .ds-label-head { display: flex; justify-content: space-between; gap: 16px; background: #141617; color: #fdfdfa; padding: 12px 22px; font-family: Archivo, system-ui, sans-serif; font-stretch: 125%; font-weight: 750; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; } .ds-label-rows { margin: 0; border-top: 2px solid #141617; } .ds-label-rows > div { display: grid; grid-template-columns: minmax(8.5em, 11em) 1fr; gap: 14px; align-items: baseline; padding: 11px 22px; border-bottom: 2px solid #141617; } .ds-label-rows > div:last-child { border-bottom: 0; } .ds-label-rows dt { font-family: Archivo, system-ui, sans-serif; font-stretch: 125%; font-weight: 750; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: #4b5156; } .ds-label-rows dd { margin: 0; font: 650 18px/1.35 Figtree, system-ui, sans-serif; } @container (max-width: 440px) { .ds-label-rows > div { grid-template-columns: 1fr; gap: 3px; } }"
+    },
+    {
+      "name": "Annotation Pin",
+      "kind": "custom",
+      "refersTo": "pin-tag",
+      "description": "Leader-line pin for annotating real job photos.",
+      "html": "<span class=\"ds-pin\"><span class=\"ds-pin-dot\"></span><span class=\"ds-pin-line\"></span><span class=\"ds-pin-tag\">Window trim</span></span>",
+      "css": ".ds-pin { display: inline-flex; align-items: center; } .ds-pin-dot { width: 16px; height: 16px; border-radius: 50%; background: #f2c230; border: 3px solid #141617; } .ds-pin-line { height: 2px; width: 44px; background: #141617; } .ds-pin-tag { background: #fdfdfa; color: #141617; border: 2px solid #141617; border-radius: 4px; padding: 6px 10px; font-family: Archivo, system-ui, sans-serif; font-stretch: 125%; font-weight: 750; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }"
+    },
+    {
+      "name": "Job Photo",
+      "kind": "custom",
+      "refersTo": "job-photo",
+      "description": "Our Work photo button with a View larger pin tag; opens a native dialog.",
+      "html": "<button class=\"ds-photo\" type=\"button\"><span class=\"ds-photo-img\"></span><span class=\"ds-photo-tag\">View larger</span></button>",
+      "css": ".ds-photo { position: relative; display: block; width: 320px; aspect-ratio: 4 / 3; padding: 0; overflow: hidden; border: 2px solid #141617; border-radius: 10px; background: #141617; cursor: zoom-in; } .ds-photo-img { position: absolute; inset: 0; background: linear-gradient(160deg, #e3ebe5, #97b7a7 60%, #2f6a5c); } .ds-photo-tag { position: absolute; right: 12px; bottom: 12px; background: #fdfdfa; color: #141617; border: 2px solid #141617; border-radius: 4px; padding: 6px 10px; font-family: Archivo, system-ui, sans-serif; font-stretch: 125%; font-weight: 750; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; transition: transform 150ms ease; } .ds-photo:hover .ds-photo-tag { transform: translateY(-2px); } .ds-photo:focus-visible { outline: 3px solid #141617; outline-offset: 3px; box-shadow: 0 0 0 7px #f2c230; border-radius: 4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Mixed to Order",
+    "overview": "The site is the paint counter's custom-mix label system. Every job is spelled out like a gallon tinted to order: exact, itemised and labeled. Wet paint fields own whole regions of the page (uniform yellow for the hero, the crew and the estimate request; forest for the tools band and footer), and the content rides on bright label stock printed in thermal black: a black header band in expanded caps, 2px printed rules between formula rows, a barcode spine, a can lid printed in ink rings.\n\nThe density is that of a well-filled counter label: generous 18px+ body type for older readers, large controls, one monumental condensed display voice, and small expanded caps only where a printed label would carry them (label headers, row keys, pin tags, footer column heads). The paint metaphor lives in the chrome and the label headers; headings and step names stay literal (\"Painting & repairs in Greater Boston\", \"Free written estimate\").\n\nThe world refuses the local-contractor template (split hero photo, three icon cards, testimonial carousel, form) and its luxury-editorial opposite. Proof is real crew and real jobs, annotated like a spec sheet.",
+    "keyCharacteristics": [
+      "Full-bleed wet paint fields with roller nap texture and a roller-edged bottom that laps 14px over the next section.",
+      "Label-stock cards with a thermal-ink header band and ruled formula rows.",
+      "Archivo condensed heavy as the only display voice; Archivo expanded caps as the printed-label voice; Figtree for everything read.",
+      "Paint-counter artifacts per section: tint label, job ticket, chip strip, drawdown card, order ticket, can lid.",
+      "One signature motion: the roller pass, a left-to-right clip-path reveal."
+    ],
+    "rules": [
+      {
+        "name": "The Two Wet Colors Rule",
+        "body": "Only uniform yellow and forest may flood a region as a paint field. Everything else is label stock, primer or ink. The lit and shaded stops exist only inside those two fields' sheen gradients.",
+        "section": "colors"
+      },
+      {
+        "name": "The Forest Acts, Yellow Owns Rule",
+        "body": "The primary button is forest even on a yellow field; yellow is the field and the accent, not the default action.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Monumental Voice Rule",
+        "body": "Archivo condensed heavy is the only display face. No second display family, no italic display.",
+        "section": "typography"
+      },
+      {
+        "name": "The Printed Label Rule",
+        "body": "Expanded caps appear only where a printed label would carry them: header bands, row keys, pin tags, stickers, footer column heads. They never sit as a kicker above a section heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Floor of Eighteen Rule",
+        "body": "Anything a visitor reads as a paragraph is 18px or larger. Supporting lines (helper text, footer, nav, captions, credential values) sit at 16–17px, field labels at 15–16px, label caps at 13–14px, and only the logo lockup's subtitle goes to 11px. Nothing else drops below 13px.",
+        "section": "typography"
+      },
+      {
+        "name": "The Open Narrow Rule",
+        "body": "Below ~48px the display voice never stays at 72% width: any h3, h4, legend, label, p or span set in .display opens to 86% width, weight 800, letter-spacing 0, word-spacing 0.08em, line-height 1. A heading element outside that list set this small (the Our Work ticket h2 at 34px) applies the same values inline.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper On Paint Rule",
+        "body": "Only label stock casts shadows, and the shadow is warm (brown-tinted) to read against yellow. Paint fields and primer never cast.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do flood a whole region with uniform yellow or forest as a textured paint field, finished with the roller edge where it meets primer.",
+      "Do put content on label stock with a thermal-ink header band and 2px ink rules.",
+      "Do use the forest primary button for every estimate action, at 56px tall.",
+      "Do keep headings and step names literal; let the paint metaphor live in label headers, artifacts and chrome.",
+      "Do annotate real job photos with pins rather than captions in a grid.",
+      "Do keep reading text at 18px or larger and touch targets at 44px or larger.",
+      "Do make every roller reveal static under reduced motion."
+    ],
+    "donts": [
+      "Don't introduce a third paint field color or a second display family.",
+      "Don't use expanded caps as a kicker or eyebrow above a section heading.",
+      "Don't use hard offset shadows, glass, or decorative gradients outside the paint fields.",
+      "Don't fall back to the contractor template: split hero photo, three icon cards, testimonial carousel.",
+      "Don't fabricate proof: no review quotes, star ratings, counts or job histories; label blanks honestly (\"number on request\"). A proof link without a real destination (the Google reviews line) is hidden, not stubbed.",
+      "Don't set uniform yellow as text on primer or label stock."
+    ]
+  }
+}

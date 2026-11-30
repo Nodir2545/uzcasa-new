@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-30T19:55:04.078Z",
+        "reason": "Claude triage: the only src-less <img> is the lightbox #lbImg inside a closed <dialog>; JS sets its src on click (index.html:1293)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design/reference/index.html"
+        ],
+        "createdAt": "2026-11-30T20:19:07.845Z",
+        "reason": "Claude triage: design/reference/index.html is the designer's archived static page kept only as a visual reference on the rebuild branch; it is not served by the Next.js app"
+      }
+    ]
+  }
+}

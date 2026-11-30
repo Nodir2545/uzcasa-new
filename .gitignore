@@ -9,3 +9,11 @@ node_modules
 # OS / tooling
 .DS_Store
 .superpowers/
+
+!.env.example
+.next/
+*.tsbuildinfo
+.impeccable/review/
+.impeccable/sketches/
+.impeccable/hook.cache.json
+.impeccable/decision/
