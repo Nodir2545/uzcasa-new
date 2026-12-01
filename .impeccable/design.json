@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T12:00:00Z",
+  "generatedAt": "2026-11-30T21:00:00Z",
   "title": "Design System: UZCASA Painting & Maintenance",
   "extensions": {
     "colorMeta": {
@@ -122,7 +122,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Page H1s: 88px max via clamp(46px, 6.2vw, 88px); 40px on phones, 46px from 420px. Archivo 820 at 72% width, word-spacing 0.06em."
+        "purpose": "Page H1s, Archivo 820 at 72% width, word-spacing 0.06em: Our Work at clamp(46px, 6.2vw, 88px); the hero label H1 at 40px on phones, 46px from 420px, clamp(46px, 5vw, 72px) from 640px."
       },
       "headline": {
         "displayName": "Headline",
@@ -158,7 +158,7 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Printed-label caps at 13-14px: header bands, row keys, pin tags, credential keys, footer column heads. Never a kicker above a heading."
+        "purpose": "Printed-label caps at 13-14px: header bands, row keys, pin tags, credential keys, the hero form's 'Start your free estimate' line, footer column heads. Never a kicker above a heading."
       },
       "label-lockup": {
         "displayName": "Lockup subtitle",
@@ -170,11 +170,6 @@
         "name": "label-lift",
         "value": "0 1px 0 rgb(0 0 0 / 0.05), 0 2px 3px rgb(60 40 0 / 0.12), 0 26px 50px -18px rgb(70 48 0 / 0.42)",
         "purpose": "Every tint label and ticket lifting off a paint field."
-      },
-      {
-        "name": "can-lid",
-        "value": "0 2px 3px rgb(60 40 0 / 0.14), 0 30px 60px -22px rgb(70 48 0 / 0.5)",
-        "purpose": "The printed can lid in the hero."
       },
       {
         "name": "chip-strip",
@@ -196,17 +191,52 @@
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.23, 1, 0.32, 1)",
-        "purpose": "160ms interface transitions and press scale."
+        "purpose": "Interface feedback at 150-160ms and press scale; the printed-label feeds, pin landings, count tick, hero card landing and every reduced-motion fade."
       },
       {
         "name": "ease-in-out",
         "value": "cubic-bezier(0.77, 0, 0.175, 1)",
-        "purpose": "Reserved symmetric easing."
+        "purpose": "The job selection ring travelling between thumbnails (300ms)."
       },
       {
         "name": "ease-roll",
         "value": "cubic-bezier(0.65, 0, 0.2, 1)",
-        "purpose": "The roller pass: clip-path inset(0 100% 0 0) to inset(0), 1100ms hero on load, 1000ms per drawdown coat on scroll staggered 160ms; static under reduced motion."
+        "purpose": "The roller pass at load and on scroll: the hero's 14px roller stroke and the drawdown coats."
+      },
+      {
+        "name": "ease-pass",
+        "value": "cubic-bezier(0.4, 0, 0.4, 1)",
+        "purpose": "The roller pass on the home job switch (720ms), shared by the photo layer, the roller bar and the pin timing math."
+      },
+      {
+        "name": "roller-pass-hero",
+        "value": "clip-path inset(0 100% 0 0) -> inset(0); 1100ms var(--ease-roll) 80ms",
+        "purpose": "The hero's 14px yellow roller stroke rolls on at load, left to right. Skipped when the visitor returns to the home page in the same tab (html[data-hero-seen], set once the stroke's animation ends)."
+      },
+      {
+        "name": "roller-pass-drawdown",
+        "value": "clip-path inset(0 100% 0 0) -> inset(0); 1000ms var(--ease-roll), staggered 160ms",
+        "purpose": "Each drawdown coat rolls on as the card scrolls into view."
+      },
+      {
+        "name": "roller-pass-job",
+        "value": "clip-path from just outside one frame edge to just past the other; 720ms (--roll-ms) var(--ease-pass)",
+        "purpose": "Switching jobs paints the next photo over the last in the direction the visitor moved (forward ltr, back rtl). A yellow roller bar rides the wet edge on the same clock and leaves the frame. Each pin starts as the edge reaches its dot: dot 220ms, leader 200ms (+60ms), tag 240ms (+130ms), on --ease-out. Interrupted passes keep rolling underneath; choosing a job still on the stack rolls every pass above it back off. The last painted photo stays underneath, so the frame is never empty."
+      },
+      {
+        "name": "label-feed",
+        "value": "ticket: translateY(-100%) -> 0, 480ms (--feed-ms) var(--ease-out); receipts: translateY(-22px) + fade, 460ms var(--ease-out)",
+        "purpose": "Labels move like thermal-printed stock. A fresh ticket sheet feeds down out of the black head band over the old one, its leading edge inked (0 2px 0 ink) with a soft drop; the old sheet falls to 22% opacity at once. After a turned-around pass the feed runs on the roller's remaining time (min 240ms). The count ticks up in 260ms. Estimate receipts (.print-feed) print the same way."
+      },
+      {
+        "name": "supporting",
+        "value": "300ms ease-in-out ring; 600ms card land; 220ms/150ms dialog; 220ms/180ms menu; 240ms/200ms disclosure; 260ms thumb zoom; 150-160ms feedback",
+        "purpose": "Quiet and short: the selection ring travels between thumbnails; the hero card lands 20px on the first home view in a tab; the photo dialog scales in from 0.96 (220ms in, 150ms out); the phone menu feeds down from the header with a clip-path (220ms) and back up (180ms); the phone disclosure animates its height (240ms) and turns its chevron (200ms); thumbnails zoom their image 5% under a fine pointer (260ms); buttons, fields and pin tags respond in 150-160ms. Nothing loops."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "fades only, 120-220ms var(--ease-out)",
+        "purpose": "Reveals are static and painted: the hero stroke, hero card and drawdown coats are simply there. The job photo crossfades in 220ms with its pins; the new ticket fades in 180ms over blank label stock (old sheet hidden); receipts fade in 200ms; the menu and photo dialog fade in 150ms and out 120ms; the disclosure fades its content in 150ms; the selection ring jumps."
       }
     ],
     "breakpoints": [
@@ -236,6 +266,21 @@
         "name": "edge-roller",
         "value": ".edge-roller { z-index: 2 } .edge-roller + .edge-roller { z-index: 1 }",
         "purpose": "Each paint field's 14px roller lap lies over the section that follows it."
+      },
+      {
+        "name": "hero",
+        "value": "photo 0, pin tag 1, tint label 2, roller stroke 5",
+        "purpose": "The pin tag sits on the photo; the label and the roller stroke sit above it."
+      },
+      {
+        "name": "job-switcher",
+        "value": "job layer 1 + 2*pos, its roller bar 2 + 2*pos; unpainted layers 0 and hidden",
+        "purpose": "Each pass on the stack sits above the one before it with its roller bar just above it, so the newest pass always paints over the last."
+      },
+      {
+        "name": "phone-menu",
+        "value": "header z 50 (sticky); menu panel absolute at top: 100% inside it",
+        "purpose": "Below 1024px the menu is an overlay panel under the sticky header, over the page, ending on a 2px ink rule."
       }
     ],
     "containerQueries": [
@@ -291,7 +336,7 @@
       "name": "Navigation Strip",
       "kind": "nav",
       "refersTo": "nav",
-      "description": "Sticky label-stock strip: expanded-caps wordmark with 11px lockup subtitle, 16px links, phone and Free estimate.",
+      "description": "Sticky label-stock strip: expanded-caps wordmark with 11px lockup subtitle, 16px links, phone and Free estimate. Below 1024px the links fold into an overlay menu panel under the strip that ends on a 2px ink rule.",
       "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-mark\">UZCASA<small>Painting &amp; Maintenance</small></span><a href=\"#\">Our work</a><a href=\"#\" aria-current=\"page\">Services</a><a class=\"ds-nav-phone\" href=\"#\">(617) 571-1114</a><a class=\"ds-nav-cta\" href=\"#\">Free estimate</a></nav>",
       "css": ".ds-nav { display: flex; align-items: center; gap: 4px; min-height: 76px; padding: 8px 20px; background: #fdfdfa; border-bottom: 2px solid #141617; font-family: Figtree, system-ui, sans-serif; } .ds-nav-mark { font-family: Archivo, system-ui, sans-serif; font-stretch: 125%; font-weight: 750; letter-spacing: 0.2em; font-size: 19px; margin-right: auto; } .ds-nav a { padding: 8px 12px; border-radius: 6px; font-size: 16px; font-weight: 600; color: #141617; text-decoration: none; } .ds-nav a:hover { background: #f1f1ec; } .ds-nav a[aria-current=\"page\"] { text-decoration: underline; text-underline-offset: 0.22em; } .ds-nav .ds-nav-phone { font-weight: 800; font-size: 18px; font-variant-numeric: tabular-nums; } .ds-nav .ds-nav-cta { background: #1d4f45; color: #fff; font-weight: 800; font-size: 16px; min-height: 46px; display: inline-flex; align-items: center; padding: 0 18px; box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.22); } .ds-nav .ds-nav-cta:hover { background: #12362f; } .ds-nav a:focus-visible { outline: 3px solid #141617; outline-offset: 3px; box-shadow: 0 0 0 7px #f2c230; } .ds-nav-mark small { display: block; margin-top: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: #4b5156; }"
     },
@@ -299,15 +344,23 @@
       "name": "Tint Label",
       "kind": "card",
       "refersTo": "tint-label",
-      "description": "Signature label-stock card: ink header band, ruled formula rows, warm lift.",
-      "html": "<div class=\"ds-field-yellow\"><article class=\"ds-label\"><div class=\"ds-label-head\"><span>UZCASA custom mix</span><span>Watertown, MA</span></div><dl class=\"ds-label-rows\"><div><dt>Prep</dt><dd>Floors and furniture covered, walls patched and primed</dd></div><div><dt>Finish</dt><dd>Edges cut in by hand, rooms left clean every day</dd></div><div><dt>Price</dt><dd>A written estimate before any work starts</dd></div></dl></article></div>",
+      "description": "Signature label-stock card: ink header band, ruled formula rows (job tickets), warm lift. The hero variant carries the H1, lede and quick form instead of rows. The home job ticket stacks every job's body in one grid cell, so the label holds the tallest one's height.",
+      "html": "<div class=\"ds-field-yellow\"><article class=\"ds-label\"><div class=\"ds-label-head\"><span>UZCASA custom mix</span><span>Watertown, MA</span></div><dl class=\"ds-label-rows\"><div><dt>Service</dt><dd>Exterior painting</dd></div><div><dt>In the photo</dt><dd>Siding and trim repainted on a white colonial</dd></div></dl></article></div>",
       "css": ".ds-field-yellow { padding: 32px; background: linear-gradient(104deg, #f6cb3d 0%, #f2c230 46%, #ecba2a 100%); } .ds-label { container-type: inline-size; background: #fdfdfa; color: #141617; border-radius: 10px; overflow: clip; box-shadow: 0 1px 0 rgb(0 0 0 / 0.05), 0 2px 3px rgb(60 40 0 / 0.12), 0 26px 50px -18px rgb(70 48 0 / 0.42); } .ds-label-head { display: flex; justify-content: space-between; gap: 16px; background: #141617; color: #fdfdfa; padding: 12px 22px; font-family: Archivo, system-ui, sans-serif; font-stretch: 125%; font-weight: 750; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; } .ds-label-rows { margin: 0; border-top: 2px solid #141617; } .ds-label-rows > div { display: grid; grid-template-columns: minmax(8.5em, 11em) 1fr; gap: 14px; align-items: baseline; padding: 11px 22px; border-bottom: 2px solid #141617; } .ds-label-rows > div:last-child { border-bottom: 0; } .ds-label-rows dt { font-family: Archivo, system-ui, sans-serif; font-stretch: 125%; font-weight: 750; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: #4b5156; } .ds-label-rows dd { margin: 0; font: 650 18px/1.35 Figtree, system-ui, sans-serif; } @container (max-width: 440px) { .ds-label-rows > div { grid-template-columns: 1fr; gap: 3px; } }"
+    },
+    {
+      "name": "Job Switcher",
+      "kind": "custom",
+      "refersTo": "job-switcher",
+      "description": "Home work section: one constant 16:10 frame (4:3 on phones) holding one job; portrait jobs hang as an ink-edged print on the forest paint mat; pins on every job; three square thumbnails under the photo below 1024px (beside it, under the ticket, from 1024px) with one travelling yellow selection ring; all ticket bodies stacked in one grid cell.",
+      "html": "<div class=\"ds-job\"><figure class=\"ds-job-frame\"><div class=\"ds-job-mat\"><div class=\"ds-job-print\"></div><span class=\"ds-pin\" style=\"left:52%;top:44%\"><span class=\"ds-pin-dot\"></span><span class=\"ds-pin-line\"></span><span class=\"ds-pin-tag\">Bay window</span></span></div></figure><div class=\"ds-job-thumbs\"><button class=\"ds-job-thumb\" aria-pressed=\"false\"></button><button class=\"ds-job-thumb\" aria-pressed=\"true\"></button><button class=\"ds-job-thumb\" aria-pressed=\"false\"></button><span class=\"ds-job-ring\"></span></div></div>",
+      "css": ".ds-job { --thumb: clamp(84px, 24vw, 120px); display: grid; gap: 20px; max-width: 560px; } .ds-job-frame { margin: 0; position: relative; aspect-ratio: 16 / 10; overflow: hidden; border: 2px solid #141617; border-radius: 10px; background: #141617; } .ds-job-mat { position: absolute; inset: 0; background: linear-gradient(104deg, #215a4f 0%, #1d4f45 50%, #18453c 100%); } .ds-job-print { position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); aspect-ratio: 3 / 4; border-inline: 2px solid #141617; background: linear-gradient(160deg, #f4f2ea, #c9c9c1 55%, #7fa596); } .ds-pin { position: absolute; display: flex; align-items: center; transform: translate(-8px, -50%); } .ds-pin-dot { width: 16px; height: 16px; border-radius: 50%; background: #f2c230; border: 3px solid #141617; } .ds-pin-line { height: 2px; width: 22px; background: #141617; } .ds-pin-tag { background: #fdfdfa; color: #141617; border: 2px solid #141617; border-radius: 4px; padding: 6px 10px; font-family: Archivo, system-ui, sans-serif; font-stretch: 125%; font-weight: 750; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; } .ds-job-thumbs { position: relative; display: grid; grid-template-columns: repeat(3, var(--thumb)); gap: 12px; } .ds-job-thumb { aspect-ratio: 1; padding: 0; border-radius: 6px; border: 2px solid rgb(20 22 23 / 0.4); background: linear-gradient(160deg, #e3ebe5, #97b7a7 60%, #2f6a5c); cursor: pointer; transition: transform 150ms cubic-bezier(0.23,1,0.32,1); } .ds-job-thumb[aria-pressed=\"true\"] { border-color: #141617; } .ds-job-thumb:active { transform: scale(0.97); } .ds-job-ring { position: absolute; left: 0; top: 0; width: var(--thumb); aspect-ratio: 1; border-radius: 6px; box-shadow: 0 0 0 4px #f2c230; pointer-events: none; transform: translateX(calc(1 * (100% + 12px))); transition: transform 300ms cubic-bezier(0.77, 0, 0.175, 1); } @media (max-width: 639px) { .ds-job-frame { aspect-ratio: 4 / 3; } } @media (prefers-reduced-motion: reduce) { .ds-job-ring { transition: none; } }"
     },
     {
       "name": "Annotation Pin",
       "kind": "custom",
       "refersTo": "pin-tag",
-      "description": "Leader-line pin for annotating real job photos.",
+      "description": "Leader-line pin for annotating real job photos; on every home job from 640px (22px leader on portrait prints).",
       "html": "<span class=\"ds-pin\"><span class=\"ds-pin-dot\"></span><span class=\"ds-pin-line\"></span><span class=\"ds-pin-tag\">Window trim</span></span>",
       "css": ".ds-pin { display: inline-flex; align-items: center; } .ds-pin-dot { width: 16px; height: 16px; border-radius: 50%; background: #f2c230; border: 3px solid #141617; } .ds-pin-line { height: 2px; width: 44px; background: #141617; } .ds-pin-tag { background: #fdfdfa; color: #141617; border: 2px solid #141617; border-radius: 4px; padding: 6px 10px; font-family: Archivo, system-ui, sans-serif; font-stretch: 125%; font-weight: 750; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }"
     },
@@ -322,13 +375,14 @@
   ],
   "narrative": {
     "northStar": "Mixed to Order",
-    "overview": "The site is the paint counter's custom-mix label system. Every job is spelled out like a gallon tinted to order: exact, itemised and labeled. Wet paint fields own whole regions of the page (uniform yellow for the hero, the crew and the estimate request; forest for the tools band and footer), and the content rides on bright label stock printed in thermal black: a black header band in expanded caps, 2px printed rules between formula rows, a barcode spine, a can lid printed in ink rings.\n\nThe density is that of a well-filled counter label: generous 18px+ body type for older readers, large controls, one monumental condensed display voice, and small expanded caps only where a printed label would carry them (label headers, row keys, pin tags, footer column heads). The paint metaphor lives in the chrome and the label headers; headings and step names stay literal (\"Painting & repairs in Greater Boston\", \"Free written estimate\").\n\nThe world refuses the local-contractor template (split hero photo, three icon cards, testimonial carousel, form) and its luxury-editorial opposite. Proof is real crew and real jobs, annotated like a spec sheet.",
+    "overview": "The site is the paint counter's custom-mix label system. Every job is spelled out like a gallon tinted to order: exact, itemised and labeled. Wet paint fields own whole regions of the page (uniform yellow for the crew, the estimate request and the inner page heads; forest for the tools band and footer), and the content rides on bright label stock printed in thermal black: a black header band in expanded caps and 2px printed rules between formula rows.\n\nThe home hero is the one region that is not a paint field: one real job, one label. A real UZCASA exterior repaint is the one full-bleed photograph on the site, shown bright and as shot, with no scrim and no filter, and a single tint label sits low on its left carrying the literal headline and the working estimate form. On phones and tablets the photo stacks above the label and the label overlaps its lower edge. Yellow reaches the hero only as the roller stroke along its bottom edge, not as a field.\n\nThe density is that of a well-filled counter label: generous 18px+ body type for older readers, large controls, one monumental condensed display voice, and small expanded caps only where a printed label would carry them (label headers, row keys, pin tags, footer column heads). The paint metaphor lives in the chrome and the label headers; headings and step names stay literal (\"Painting & repairs in Greater Boston\", \"Free written estimate\").\n\nThe world refuses the local-contractor template (split hero photo, three icon cards, testimonial carousel, form) and its luxury-editorial opposite. Proof is real crew and real jobs, annotated like a spec sheet.",
     "keyCharacteristics": [
       "Full-bleed wet paint fields with roller nap texture and a roller-edged bottom that laps 14px over the next section.",
       "Label-stock cards with a thermal-ink header band and ruled formula rows.",
       "Archivo condensed heavy as the only display voice; Archivo expanded caps as the printed-label voice; Figtree for everything read.",
-      "Paint-counter artifacts per section: tint label, job ticket, chip strip, drawdown card, order ticket, can lid.",
-      "One signature motion: the roller pass, a left-to-right clip-path reveal."
+      "Paint-counter artifacts per section: tint label, job ticket, chip strip, drawdown card, order ticket.",
+      "A photographic hero: one real job shown as shot, with one tint label carrying the headline and the estimate form.",
+      "One signature motion: the roller pass, a hard-edged clip-path reveal that rolls left to right, or the way the visitor moved when switching jobs."
     ],
     "rules": [
       {
@@ -348,7 +402,7 @@
       },
       {
         "name": "The Printed Label Rule",
-        "body": "Expanded caps appear only where a printed label would carry them: header bands, row keys, pin tags, stickers, footer column heads. They never sit as a kicker above a section heading.",
+        "body": "Expanded caps appear only where a printed label would carry them: header bands, row keys, pin tags, credential keys, footer column heads. They never sit as a kicker above a section heading.",
         "section": "typography"
       },
       {
@@ -363,7 +417,7 @@
       },
       {
         "name": "The Paper On Paint Rule",
-        "body": "Only label stock casts shadows, and the shadow is warm (brown-tinted) to read against yellow. Paint fields and primer never cast.",
+        "body": "Only label stock casts shadows, and the shadow is warm (brown-tinted) to read against yellow; the hero label keeps the same warm lift over the photo. Paint fields, primer and the photo never cast.",
         "section": "elevation"
       }
     ],
@@ -379,7 +433,7 @@
     "donts": [
       "Don't introduce a third paint field color or a second display family.",
       "Don't use expanded caps as a kicker or eyebrow above a section heading.",
-      "Don't use hard offset shadows, glass, or decorative gradients outside the paint fields.",
+      "Don't use hard offset shadows, glass, or decorative gradients outside the paint fields. The hero photo is shown as shot, with no scrim or filter over it.",
       "Don't fall back to the contractor template: split hero photo, three icon cards, testimonial carousel.",
       "Don't fabricate proof: no review quotes, star ratings, counts or job histories; label blanks honestly (\"number on request\"). A proof link without a real destination (the Google reviews line) is hidden, not stubbed.",
       "Don't set uniform yellow as text on primer or label stock."

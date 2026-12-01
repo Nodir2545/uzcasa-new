@@ -4,6 +4,7 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  Icon as LucideIcon,
   MapPin,
   Mail,
   Menu,
@@ -33,7 +34,18 @@ const icons = {
 
 export type IconName = keyof typeof icons
 
-export function Icon({ name, ...props }: { name: IconName } & LucideProps) {
+export function Icon({ name, drawCheck, ...props }: { name: IconName; drawCheck?: boolean } & LucideProps) {
+  if (name === "check" && drawCheck) {
+    return (
+      <LucideIcon
+        aria-hidden="true"
+        strokeWidth={2.25}
+        // drawn from the short stroke to the long one, the way a hand ticks a box
+        iconNode={[["path", { d: "M4 12l5 5L20 6", pathLength: "1", key: "check" }]]}
+        {...props}
+      />
+    )
+  }
   const C = icons[name]
   return <C aria-hidden="true" strokeWidth={2.25} {...props} />
 }

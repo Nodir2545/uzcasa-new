@@ -27,6 +27,7 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-roll: cubic-bezier(0.65, 0, 0.2, 1);
+  --ease-pass: cubic-bezier(0.4, 0, 0.4, 1);
 }
 
 @layer base {
@@ -204,6 +205,50 @@
   .field-ink { background: var(--color-ink); color: var(--color-card); }
   .field-primer { background: var(--color-paper); }
 
+  /* ---------- paint as you scroll ---------- */
+  /* Each paint field below the fold is rolled on, left to right, the moment it scrolls into view: one
+     1000ms pass on --ease-roll with a roller riding the wet edge, so a field is never left half painted
+     wherever the visitor stops. Fields already on screen at load, reduced motion and failed scripts stay painted. */
+  .paint-roller { display: none; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .paint-scroll[data-paint="pending"] { clip-path: inset(0 100% -16px 0); }
+    .paint-scroll[data-paint="in"] { animation: field-roll 850ms var(--ease-pass) both; }
+    @keyframes field-roll { from { clip-path: inset(0 100% -16px 0); } to { clip-path: inset(0 0 -16px 0); } }
+    .paint-scroll[data-paint] .paint-roller {
+      display: block; position: absolute; top: 0; bottom: -14px; left: 0; right: 0; z-index: 6; pointer-events: none;
+      transform: translateX(-100%);
+    }
+    .paint-scroll[data-paint="in"] .paint-roller { animation: field-roller 850ms var(--ease-pass) both; }
+    .paint-scroll[data-paint="done"] .paint-roller { display: none; }
+    .paint-roller::before {
+      content: ""; position: absolute; top: -2px; bottom: 0; right: 0; width: 24px;
+      border-inline: 2px solid var(--color-ink);
+      background: linear-gradient(90deg, #c99a14 0%, #ffd34d 38%, #f2c230 64%, #b98c10 100%);
+      box-shadow: -8px 0 16px -6px rgb(20 22 23 / 0.35);
+    }
+    .field-forest .paint-roller::before { background: linear-gradient(90deg, #10302a 0%, #2f7566 38%, #1d4f45 64%, #0d2722 100%); }
+    /* a faint wet sheen trails the roller over the fresh paint */
+    .paint-roller::after {
+      content: ""; position: absolute; top: 0; bottom: 0; right: 24px; width: 90px;
+      background: linear-gradient(to left, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0));
+    }
+    @keyframes field-roller {
+      from { transform: translateX(-100%); }
+      88% { opacity: 1; }
+      to { transform: translateX(0); opacity: 0; }
+    }
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      /* the hero photo drifts slower than the page as it scrolls away */
+      .hero { view-timeline: --hero block; }
+      .hero-photo img { animation: hero-drift linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+      /* translate only: the gap it opens at the top of the photo is always already scrolled off screen */
+      @keyframes hero-drift { to { transform: translateY(8%); } }
+
+    }
+  }
+
   /* the signature move: a roller pass that rolls paint on, left to right */
   @keyframes roller-pass {
     from { clip-path: inset(0 100% 0 0); }
@@ -244,30 +289,52 @@
     .tint-label__row { grid-template-columns: 1fr; gap: 3px; padding: 10px 18px; }
     .tint-label__head { font-size: 13px; letter-spacing: 0.1em; padding: 11px 18px; flex-wrap: wrap; row-gap: 2px; }
   }
-  .barcode {
-    width: 20px; flex: none;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 300' preserveAspectRatio='none' fill='%23141617'%3E%3Crect y='0' width='26' height='4'/%3E%3Crect y='7' width='26' height='2'/%3E%3Crect y='12' width='26' height='6'/%3E%3Crect y='21' width='26' height='2'/%3E%3Crect y='26' width='26' height='3'/%3E%3Crect y='33' width='26' height='7'/%3E%3Crect y='43' width='26' height='2'/%3E%3Crect y='48' width='26' height='4'/%3E%3Crect y='56' width='26' height='2'/%3E%3Crect y='61' width='26' height='5'/%3E%3Crect y='70' width='26' height='3'/%3E%3Crect y='76' width='26' height='2'/%3E%3Crect y='81' width='26' height='8'/%3E%3Crect y='92' width='26' height='2'/%3E%3Crect y='97' width='26' height='3'/%3E%3Crect y='104' width='26' height='5'/%3E%3Crect y='112' width='26' height='2'/%3E%3Crect y='118' width='26' height='4'/%3E%3Crect y='126' width='26' height='2'/%3E%3Crect y='131' width='26' height='6'/%3E%3Crect y='141' width='26' height='3'/%3E%3Crect y='147' width='26' height='2'/%3E%3Crect y='152' width='26' height='7'/%3E%3Crect y='163' width='26' height='2'/%3E%3Crect y='168' width='26' height='4'/%3E%3Crect y='176' width='26' height='3'/%3E%3Crect y='182' width='26' height='2'/%3E%3Crect y='188' width='26' height='6'/%3E%3Crect y='197' width='26' height='2'/%3E%3Crect y='202' width='26' height='4'/%3E%3Crect y='210' width='26' height='2'/%3E%3Crect y='215' width='26' height='8'/%3E%3Crect y='226' width='26' height='3'/%3E%3Crect y='232' width='26' height='2'/%3E%3Crect y='237' width='26' height='5'/%3E%3Crect y='246' width='26' height='2'/%3E%3Crect y='251' width='26' height='4'/%3E%3Crect y='259' width='26' height='3'/%3E%3Crect y='265' width='26' height='6'/%3E%3Crect y='274' width='26' height='2'/%3E%3Crect y='279' width='26' height='3'/%3E%3Crect y='286' width='26' height='5'/%3E%3Crect y='294' width='26' height='6'/%3E%3C/svg%3E") center top / 100% 300px repeat-y;
-  }
   .perforation { height: 0; border-top: 2px dashed rgb(20 22 23 / 0.35); }
 
-  /* ---------- can lid ---------- */
-  .can-lid {
-    position: relative; aspect-ratio: 1; border-radius: 50%;
-    background:
-      radial-gradient(circle closest-side, transparent 0 85.5%, var(--color-ink) 85.5% 87%, var(--color-card) 87% 92.5%, var(--color-ink) 92.5% 93.4%, var(--color-card) 93.4% 98.4%, var(--color-ink) 98.4% 100%);
-    box-shadow: 0 2px 3px rgb(60 40 0 / 0.14), 0 30px 60px -22px rgb(70 48 0 / 0.5);
+  /* ---------- hero: one real job, one label ---------- */
+  /* phones and tablets: the photo stacks above the card, and the card overlaps its lower edge */
+  .hero { background: var(--color-paper); }
+  .hero-photo { position: relative; height: clamp(170px, 44vw, 300px); overflow: hidden; background: var(--color-ink); }
+  .hero-photo__tag { position: absolute; z-index: 1; top: 12px; right: 12px; }
+  .hero-body { position: relative; z-index: 2; margin-top: -40px; padding-bottom: 44px; }
+  /* tablets show the whole photo: it is 16:9 */
+  @media (min-width: 640px) {
+    .hero-photo { height: min(56.25vw, 576px); }
+    .hero-photo__tag { top: 20px; right: 20px; }
+    .hero-body { margin-top: -64px; padding-bottom: 60px; }
   }
-  .can-lid__dab { position: absolute; inset: 7.5%; border-radius: 50%; overflow: hidden; }
+  /* from 1024px: the photo fills the screen and the card sits low on the left */
+  @media (min-width: 1024px) {
+    .hero { display: flex; align-items: flex-end; min-height: clamp(600px, calc(100svh - 78px), 940px); background: var(--color-ink); }
+    .hero-photo { position: absolute; inset: 0; height: auto; }
+    .hero-photo__tag { top: 24px; right: max(20px, calc((100% - 1240px) / 2)); }
+    .hero-body { margin-top: 0; padding-top: 72px; padding-bottom: 64px; }
+  }
+  /* first view in a tab: the one card lands while the roller stroke rolls on; the form is usable throughout */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-card { animation: card-land 600ms var(--ease-out) both; }
+    @keyframes card-land { from { transform: translateY(20px); opacity: 0; } }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero-card { animation: none; } }
+  /* coming back to the home page in the same tab skips the entrance */
+  html[data-hero-seen] .hero-card, html[data-hero-seen] .hero-stroke.roll-on { animation: none; }
+  .hero-stroke { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; z-index: 5; }
 
   /* ---------- chip strip ---------- */
   .chip-strip { border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 2px 3px rgb(0 0 0 / 0.08), 0 30px 60px -30px rgb(0 0 0 / 0.35); }
 
   /* ---------- drawdown card ---------- */
-  .drawdown-coat { transition: clip-path 1000ms var(--ease-roll); }
-  .drawdown-text { color: var(--coat-fg, var(--color-ink)); transition: color 300ms ease 500ms; }
-  [data-roll="armed"] .drawdown-text { color: var(--color-ink); transition: none; }
-  [data-roll="armed"] .drawdown-coat { clip-path: inset(0 100% 0 0); }
-  [data-roll="rolled"] .drawdown-coat { clip-path: inset(0 0 0 0); }
+  .drawdown-coat { transition: clip-path 700ms var(--ease-roll); }
+  /* each step's coat is laid on as that step scrolls up past the middle of the screen */
+  @media print { [data-coat] .drawdown-coat { clip-path: none !important; } }
+  /* at rest the step row is painted itself (so text selection and find-in-page work on the real text);
+     the coat and its painted copy exist only while the coat is going on */
+  .drawdown-step { background: var(--coat-bg); color: var(--coat-fg); }
+  .drawdown-coat { display: none; }
+  .drawdown-step:is([data-coat="pending"], [data-coat="in"]) { background: transparent; color: var(--color-ink); }
+  .drawdown-step:is([data-coat="pending"], [data-coat="in"]) .drawdown-coat { display: grid; }
+  [data-coat="pending"] .drawdown-coat { clip-path: inset(0 100% 0 0); }
+  [data-coat="in"] .drawdown-coat { clip-path: inset(0 0 0 0); }
   @media (prefers-reduced-motion: reduce) { .drawdown-coat { transition: none; } }
 
   /* ---------- annotation leader lines ---------- */
@@ -275,12 +342,130 @@
   .pin__dot { width: 16px; height: 16px; border-radius: 50%; background: var(--color-uniform); border: 3px solid var(--color-ink); flex: none; }
   .pin__line { height: 2px; width: 22px; background: var(--color-ink); flex: none; }
   @media (min-width: 768px) { .pin__line { width: 44px; } }
+  /* prints on the forest mat are narrow, so their leader lines stay short and tags stay over the photo */
+  .job-layer__print .pin__line { width: 22px; }
   .pin__tag {
     background: var(--color-card); color: var(--color-ink); border: 2px solid var(--color-ink); border-radius: 4px;
     padding: 6px 10px; font-family: var(--font-label); font-stretch: 125%; font-weight: 750; font-size: 13px;
     letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap;
   }
   @media (max-width: 639px) { .pin__tag { font-size: 13px; font-stretch: 100%; padding: 4px 7px; letter-spacing: 0.04em; } .pin__dot { width: 13px; height: 13px; } }
+
+  /* ---------- job switcher: a roller pass paints the next job over the last ---------- */
+  /* below 1280px the thumbnails sit right under the photo so the pass is in view when a job is tapped */
+  .job-grid {
+    display: grid; gap: 20px 24px; grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "photo" "thumbs" "ticket" "more";
+  }
+  .job-grid__photo { grid-area: photo; align-self: start; --bar-half: clamp(7px, 1.2vw, 11px); }
+  /* on short screens the photo and the thumbnails under it fit in one view */
+  @media (max-width: 1023px) { .job-grid__photo { width: 100%; max-width: max(320px, calc((100svh - 300px) * 1.6)); } }
+  .job-grid__thumbs { grid-area: thumbs; }
+  .job-grid__ticket { grid-area: ticket; }
+  .job-grid__more { grid-area: more; }
+  /* from 1024px the ticket and thumbnails sit beside the photo */
+  @media (min-width: 1024px) {
+    .job-grid {
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr;
+      grid-template-areas: "photo ticket" "photo thumbs" "photo more";
+    }
+  }
+  @media (min-width: 1280px) { .job-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
+  .job-thumbs { --thumb: clamp(84px, 24vw, 120px); grid-template-columns: repeat(3, var(--thumb)); }
+  @media (min-width: 1024px) { .job-thumbs { --thumb: calc((100% - 24px) / 3); grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  .job-layer { visibility: hidden; }
+  .job-layer[data-role="shown"] { visibility: visible; }
+  /* portrait jobs hang as a print on a forest paint mat, edged in ink */
+  .job-layer__print {
+    position: absolute; top: 0; bottom: 0; left: 50%; height: 100%; transform: translateX(-50%);
+    border-inline: 2px solid var(--color-ink);
+  }
+  .roll-bar { display: none; }
+  .ticket-stack { display: grid; overflow: clip; }
+  .ticket-body { grid-area: 1 / 1; visibility: hidden; background: var(--color-card); }
+  .ticket-body[data-prev] { visibility: visible; z-index: 1; opacity: 0.22; }
+  .ticket-body[data-current] { visibility: visible; z-index: 2; }
+  @media screen { .ticket-stack[data-waiting] .ticket-body { visibility: hidden; } }
+  .ticket-count-window { display: inline-block; overflow: clip; vertical-align: bottom; }
+  .ticket-count { display: inline-block; }
+  .job-thumbs__ring {
+    position: absolute; left: 0; top: 0; width: var(--thumb); aspect-ratio: 1;
+    border-radius: var(--radius-sm); box-shadow: 0 0 0 4px var(--color-uniform); pointer-events: none;
+  }
+  .job-thumb__img { transition: transform 260ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .job-thumb:hover .job-thumb__img { transform: scale(1.05); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* the new job is rolled on in the direction the visitor moved, from just outside one edge to just past the other */
+    .job-layer[data-rolling][data-dir="ltr"] { animation: roll-pass-ltr var(--roll-ms, 720ms) var(--ease-pass) both; }
+    .job-layer[data-rolling][data-dir="rtl"] { animation: roll-pass-rtl var(--roll-ms, 720ms) var(--ease-pass) both; }
+    @keyframes roll-pass-ltr { from { clip-path: inset(0 calc(100% + var(--bar-half)) 0 0); } to { clip-path: inset(0 calc(-1 * var(--bar-half)) 0 0); } }
+    @keyframes roll-pass-rtl { from { clip-path: inset(0 0 0 calc(100% + var(--bar-half))); } to { clip-path: inset(0 0 0 calc(-1 * var(--bar-half))); } }
+
+    /* the roller itself rides the wet edge on the same clock and curve, and leaves the frame */
+    .roll-bar {
+      display: block; position: absolute; inset: 0; pointer-events: none;
+      animation: roll-bar-ltr var(--roll-ms, 720ms) var(--ease-pass) both;
+    }
+    .roll-bar[data-dir="rtl"] { animation-name: roll-bar-rtl; }
+    .roll-bar::before {
+      content: ""; position: absolute; top: -2px; bottom: -2px; right: calc(-1 * var(--bar-half)); width: calc(2 * var(--bar-half));
+      background: linear-gradient(90deg, #c99a14 0%, #ffd34d 38%, #f2c230 64%, #b98c10 100%);
+      border-inline: 2px solid var(--color-ink);
+      box-shadow: 8px 0 18px -6px rgb(20 22 23 / 0.4);
+    }
+    .roll-bar[data-dir="rtl"]::before { right: auto; left: calc(-1 * var(--bar-half)); box-shadow: -8px 0 18px -6px rgb(20 22 23 / 0.4); }
+    /* a faint wet sheen trails the roller over the fresh paint */
+    .roll-bar::after {
+      content: ""; position: absolute; top: 0; bottom: 0; right: var(--bar-half); width: 60px;
+      background: linear-gradient(to left, rgb(255 255 255 / 0.15), rgb(255 255 255 / 0));
+    }
+    .roll-bar[data-dir="rtl"]::after { right: auto; left: var(--bar-half); background: linear-gradient(to right, rgb(255 255 255 / 0.15), rgb(255 255 255 / 0)); }
+    @keyframes roll-bar-ltr { from { transform: translateX(calc(-100% - var(--bar-half))); } to { transform: translateX(var(--bar-half)); } }
+    @keyframes roll-bar-rtl { from { transform: translateX(calc(100% + var(--bar-half))); } to { transform: translateX(calc(-1 * var(--bar-half))); } }
+
+    /* each pin lands as the roller reaches it: dot, then the leader line draws, then the tag */
+    [data-rolling] .pin__dot { animation: pin-dot 220ms var(--ease-out) var(--pin-delay, 0ms) both; }
+    [data-rolling] .pin__line { animation: pin-line 200ms var(--ease-out) calc(var(--pin-delay, 0ms) + 60ms) both; transform-origin: left center; }
+    [data-rolling] .pin[data-flip] .pin__line { transform-origin: right center; }
+    [data-rolling] .pin__tag { animation: pin-tag 240ms var(--ease-out) calc(var(--pin-delay, 0ms) + 130ms) both; }
+    [data-rolling] .pin[data-flip] .pin__tag { animation-name: pin-tag-flip; }
+    @keyframes pin-dot { from { transform: scale(0.4); opacity: 0; } }
+    @keyframes pin-line { from { transform: scaleX(0); } }
+    @keyframes pin-tag { from { transform: translateX(-8px); opacity: 0; } }
+    @keyframes pin-tag-flip { from { transform: translateX(8px); opacity: 0; } }
+
+    /* the ticket prints: a fresh sheet feeds down out of the black header band over the old one. Its leading
+       edge is inked and casts a soft drop, and the old sheet's ink falls back, so two jobs never read as one */
+    .ticket-body[data-feed] {
+      animation: ticket-feed var(--feed-ms, 480ms) var(--ease-out) both;
+      box-shadow: 0 2px 0 var(--color-ink), 0 12px 16px -10px rgb(20 22 23 / 0.45);
+    }
+    @keyframes ticket-feed { from { transform: translateY(-100%); } }
+    .ticket-count[data-tick] { animation: count-tick 260ms var(--ease-out) both; }
+    @keyframes count-tick { from { transform: translateY(100%); } }
+
+    /* the selection ring travels to the chosen job instead of blinking between thumbnails */
+    .job-thumbs__ring { transition: transform 300ms var(--ease-in-out); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .job-layer[data-rolling] { animation: fade-in 220ms var(--ease-out) both; }
+    .ticket-body[data-feed] { animation: fade-in 180ms var(--ease-out) both; }
+    /* no double exposure: the new ticket fades in over blank label stock */
+    .ticket-body[data-prev] { visibility: hidden; }
+    .job-thumb__img { transition: none; }
+  }
+
+  /* ---------- printed labels: content feeds out from under the band above it ---------- */
+  @keyframes label-feed { from { transform: translateY(-22px); opacity: 0; } }
+  @keyframes fade-in { from { opacity: 0; } }
+  @keyframes fade-out { to { opacity: 0; } }
+  .print-feed-clip { overflow: clip; }
+  @media (prefers-reduced-motion: no-preference) { .print-feed { animation: label-feed 460ms var(--ease-out) both; } }
+  @media (prefers-reduced-motion: reduce) { .print-feed { animation: fade-in 200ms var(--ease-out) both; } }
 }
 
 @layer utilities {

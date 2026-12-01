@@ -24,6 +24,10 @@ export function QuoteLink({
         const target = document.getElementById("quote")
         if (!target) return
         e.preventDefault()
+        // someone heading for the form gets it at once: its paint field is shown already painted
+        const field = target.closest<HTMLElement>(".paint-scroll")
+        if (field?.dataset.paint === "pending") field.dataset.paint = "done"
+        field?.querySelectorAll<HTMLElement>('[data-reveal="pending"]').forEach((el) => (el.dataset.reveal = ""))
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
         target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" })
         history.replaceState(null, "", "#quote")

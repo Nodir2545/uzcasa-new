@@ -8,14 +8,15 @@ const cardClass =
 
 export function TryIt() {
   return (
-    <section id="see-it-first" aria-labelledby="try-title" className="field-paint field-forest edge-roller on-dark py-20 md:py-28">
+    <section id="see-it-first" aria-labelledby="try-title" className="field-paint field-forest edge-roller paint-scroll on-dark py-20 md:py-28">
+      <span className="paint-roller" aria-hidden="true" />
       <div className="wrap">
         <h2 id="try-title" className="display max-w-[18ch] text-[clamp(38px,4.8vw,64px)] text-white">See your colors before we start</h2>
         <p className="mt-5 max-w-[50ch] text-[19px] text-white/85">
           Two free tools to help you choose colors. Bring what you pick to your free estimate.
         </p>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <div className="mt-12 grid gap-6 lg:grid-cols-2" data-reveal data-reveal-group>
           <Link href="/see-your-room" className={cardClass}>
             <div className="tint-label__head"><span>AI preview</span></div>
             <div className="relative aspect-[16/9] overflow-hidden border-b-2 border-ink">

@@ -10,10 +10,10 @@ export function Credentials() {
   return (
     <section aria-label="Credentials" className="field-ink on-dark">
       <div className="wrap flex flex-col gap-4 pb-5 pt-8 lg:flex-row lg:items-center lg:justify-between">
-        <ul className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:flex lg:gap-12">
+        <ul data-reveal data-reveal-group className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:flex lg:gap-12">
           {items.map((i) => (
             <li key={i.k} className="flex items-start gap-2.5 last:col-span-2 sm:last:col-span-1">
-              <Icon name="check" className="mt-0.5 size-5 flex-none text-uniform" />
+              <Icon name="check" drawCheck className="mt-0.5 size-5 flex-none text-uniform" />
               <span className="leading-tight">
                 <span className="label-text block !text-uniform">{i.k}</span>
                 <span className="block text-[17px] font-semibold text-card">{i.v}</span>

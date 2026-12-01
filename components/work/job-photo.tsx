@@ -33,13 +33,17 @@ export function JobPhoto({
         style={{ aspectRatio: `${width} / ${height}` }}
         aria-label={`View larger: ${alt}`}
       >
-        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" priority={priority} />
-        <span className="pin__tag absolute bottom-3 right-3 hidden items-center gap-1.5 sm:inline-flex transition-transform duration-150 group-hover:-translate-y-0.5">
+        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover"
+          loading={priority ? "eager" : undefined}
+          fetchPriority={priority ? "high" : undefined}
+        />
+        <span className="job-photo-tag pin__tag absolute bottom-3 right-3 hidden items-center gap-1.5 sm:inline-flex">
           <Icon name="camera" className="size-4" /> View larger
         </span>
       </button>
       <dialog
         ref={dialog}
+        data-job-photo-dialog
         className="m-auto max-h-[92dvh] max-w-[min(96vw,1400px)] overflow-hidden rounded-[var(--radius-md)] border-2 border-ink bg-ink p-0 backdrop:bg-ink/80"
         onClick={(e) => { if (e.target === dialog.current) dialog.current?.close() }}
         style={{ overscrollBehavior: "contain" }}

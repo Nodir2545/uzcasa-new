@@ -38,10 +38,10 @@ export function SiteHeader() {
   }, [open])
 
   return (
-    <header className="sticky top-0 z-50 border-b-2 border-ink bg-card [@media(max-height:560px)]:static">
+    <header className="sticky top-0 z-50 border-b-2 border-ink bg-card [@media(max-height:560px)]:relative">
       <div className="wrap flex min-h-[76px] items-center gap-3 py-2 md:gap-4">
         <Link href="/" className="flex shrink-0 items-center gap-3 no-underline" aria-label="UZCASA Painting & Maintenance, home">
-          <Image src="/brand/logo-round-sm.png" alt="" width={48} height={48} className="size-11 rounded-full sm:size-12" priority />
+          <Image src="/brand/logo-round-sm.png" alt="" width={48} height={48} className="size-11 rounded-full sm:size-12" loading="eager" />
           <span className="leading-none">
             <span className="expanded block text-[18px] tracking-[0.16em] text-ink sm:text-[19px] sm:tracking-[0.2em]" translate="no">UZCASA</span>
             <span className="label-text mt-1 hidden text-[11px] min-[400px]:block md:hidden xl:block">Painting &amp; Maintenance</span>
@@ -92,7 +92,9 @@ export function SiteHeader() {
       <div
         id={panelId}
         hidden={!open}
-        className="max-h-[calc(100dvh-76px)] overflow-y-auto border-t-2 border-ink bg-card lg:hidden"
+        inert={!open}
+        data-phone-menu
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-76px)] overflow-y-auto border-t-2 border-ink bg-card lg:hidden"
         style={{ overscrollBehavior: "contain" }}
       >
         <nav aria-label="Main menu" className="wrap grid gap-1 py-4">

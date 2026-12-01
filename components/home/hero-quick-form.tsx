@@ -63,15 +63,17 @@ export function HeroQuickForm() {
 
   if (state.kind === "sent") {
     return (
-      <div className="border-t-4 border-double border-ink px-5 py-6 outline-none sm:px-7" role="status" tabIndex={-1} ref={receiptRef}>
-        <p className="expanded text-[15px] text-ok">Request received</p>
-        <p className="mt-2 text-[20px] font-bold leading-snug">
-          Thanks, <span className="break-words">{state.name.split(" ")[0]}</span>. We’ll call you at <span className="tabular">{state.phone}</span> to set up your free estimate.
-        </p>
-        <p className="mt-2 text-[18px] text-muted">
-          Have photos of the job? Text them to{" "}
-          <a href={business.smsHref} className="text-link font-bold text-ink">{business.phoneDisplay}</a>.
-        </p>
+      <div className="print-feed-clip">
+        <div className="print-feed border-t-4 border-double border-ink px-5 py-6 outline-none sm:px-7" role="status" tabIndex={-1} ref={receiptRef}>
+          <p className="expanded text-[15px] text-ok">Request received</p>
+          <p className="mt-2 text-[20px] font-bold leading-snug">
+            Thanks, <span className="break-words">{state.name.split(" ")[0]}</span>. We’ll call you at <span className="tabular">{state.phone}</span> to set up your free estimate.
+          </p>
+          <p className="mt-2 text-[18px] text-muted">
+            Have photos of the job? Text them to{" "}
+            <a href={business.smsHref} className="text-link font-bold text-ink">{business.phoneDisplay}</a>.
+          </p>
+        </div>
       </div>
     )
   }

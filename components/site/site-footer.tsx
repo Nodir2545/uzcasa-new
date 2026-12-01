@@ -6,8 +6,9 @@ import { business, services, towns } from "@/lib/content"
 
 export function SiteFooter() {
   return (
-    <footer className="field-paint field-forest on-dark pb-28 pt-16 md:pb-14">
-      <div className="wrap grid gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
+    <footer className="field-paint field-forest paint-scroll on-dark pb-28 pt-16 md:pb-14">
+      <span className="paint-roller" aria-hidden="true" />
+      <div className="wrap grid gap-12 md:grid-cols-[1.3fr_1fr_1fr]" data-reveal data-reveal-group>
         <div className="max-w-sm">
           <Image src="/brand/logo-round.png" alt="UZCASA Painting & Maintenance Service LLC" width={120} height={120} className="size-28 rounded-full" />
           <p className="mt-6 text-[17px] text-white/85">

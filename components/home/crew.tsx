@@ -4,9 +4,10 @@ import { business, crewPhotos } from "@/lib/content"
 
 export function Crew() {
   return (
-    <section id="crew" aria-labelledby="crew-title" className="field-paint field-yellow edge-roller py-20 [overflow-x:clip] md:py-28">
+    <section id="crew" aria-labelledby="crew-title" className="field-paint field-yellow edge-roller paint-scroll py-20 [overflow-x:clip] md:py-28">
+      <span className="paint-roller" aria-hidden="true" />
       <div className="wrap grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-        <div className="grid w-full max-w-[640px] grid-cols-2 gap-4">
+        <div className="grid w-full max-w-[640px] grid-cols-2 gap-4" data-reveal data-reveal-group>
           <figure className="col-span-2">
             <div className="relative aspect-[16/9] overflow-hidden rounded-[var(--radius-md)] border-2 border-ink">
               <Image src={crewPhotos.team.src} alt={crewPhotos.team.alt} fill sizes="(min-width: 1024px) 34vw, 92vw" className="object-cover object-[52%_62%]" />
@@ -26,7 +27,7 @@ export function Crew() {
           <p className="mt-6 max-w-[46ch] text-[20px] leading-relaxed">
             Our crew works in the UZCASA uniform, so you always know who is in your home. The number printed on the back of every shirt is the one you call for your free estimate.
           </p>
-          <div className="tint-label mt-8 max-w-[520px]">
+          <div className="tint-label mt-8 max-w-[520px]" data-reveal>
             <div className="tint-label__head"><span>Printed on every shirt</span></div>
             <a href={business.phoneHref} className="flex flex-wrap items-center justify-between gap-4 px-5 py-5 no-underline">
               <span>

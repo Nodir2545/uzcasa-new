@@ -3,12 +3,15 @@ import type { Metadata, Viewport } from "next"
 import { Archivo, Figtree } from "next/font/google"
 
 import { MobileBar } from "@/components/site/mobile-bar"
+import { ScrollReveal } from "@/components/site/scroll-reveal"
 import { SiteFooter } from "@/components/site/site-footer"
 import { SiteHeader } from "@/components/site/site-header"
 import { SEO_DESCRIPTION, SEO_TITLE, SITE_NAME, housePainterJsonLd, siteOrigin, socialImage } from "@/lib/seo"
 import { serializeJsonLd } from "@/lib/structured-data"
 
 import "./globals.css"
+import "./motion-feedback.css"
+import "./motion-scroll.css"
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -55,7 +58,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${figtree.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${archivo.variable} ${figtree.variable}`}>
       <body>
         <a
           href="#main"
@@ -71,6 +74,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main">{children}</main>
         <SiteFooter />
         <MobileBar />
+        <ScrollReveal />
         {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>

@@ -29,14 +29,14 @@ export function ServicesStrip() {
   return (
     <section id="services" aria-labelledby="services-title" className="field-primer pb-20 md:pb-28">
       <div className="wrap">
-        <div className="flex flex-col gap-4 border-t-2 border-ink pt-14 md:flex-row md:items-end md:justify-between">
+        <div data-reveal data-reveal-group className="flex flex-col gap-4 border-t-2 border-ink pt-14 md:flex-row md:items-end md:justify-between">
           <h2 id="services-title" className="display max-w-[18ch] text-[clamp(38px,4.8vw,64px)]">Painting, repairs and upkeep from one crew</h2>
           <p className="max-w-[44ch] text-[19px] text-muted">
             One call covers the whole house, and every job gets the same careful prep and clean-up.
           </p>
         </div>
 
-        <ol className="chip-strip mt-10 grid border-2 border-ink md:grid-cols-2 lg:grid-cols-3">
+        <ol data-reveal data-reveal-group data-reveal-style="swatch" className="chip-strip mt-10 grid border-2 border-ink md:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => {
             const shade = shades[i % shades.length]
             return (
@@ -46,10 +46,10 @@ export function ServicesStrip() {
                   <p className="mt-3 text-[18px] leading-snug">{s.summary}</p>
                 </div>
                 <div className="hidden md:block"><Includes items={s.includes} /></div>
-                <details className="group md:hidden">
+                <details className="service-includes md:hidden">
                   <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-[17px] font-bold underline underline-offset-4 [&::-webkit-details-marker]:hidden">
                     What’s included
-                    <Icon name="right" className="size-4 transition-transform group-open:rotate-90" />
+                    <Icon name="right" className="size-4" />
                   </summary>
                   <div className="mt-2"><Includes items={s.includes} /></div>
                 </details>
@@ -58,7 +58,7 @@ export function ServicesStrip() {
           })}
         </ol>
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div data-reveal className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
           <QuoteLink className="btn btn-primary">Get a free estimate</QuoteLink>
           <p className="text-[18px] text-muted">Something not listed? Trim, caulking, staining and small repairs too. Just ask.</p>
         </div>

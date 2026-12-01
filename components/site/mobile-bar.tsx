@@ -43,6 +43,7 @@ export function MobileBar() {
 
   return (
     <div
+      data-mobile-bar
       className="safe-bottom fixed inset-x-0 bottom-0 z-40 [@media(max-height:560px)]:hidden border-t-2 border-ink bg-card px-3 pt-3 transition-transform duration-300 ease-[var(--ease-out)] md:hidden motion-reduce:transition-none"
       style={{ transform: visible ? "translateY(0)" : "translateY(110%)" }}
       aria-hidden={!visible}

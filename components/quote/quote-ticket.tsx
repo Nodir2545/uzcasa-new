@@ -149,14 +149,15 @@ export function QuoteTicket({ source = "home-quote" }: { source?: string }) {
   }, [status.kind])
 
   return (
-    <section id="quote" aria-labelledby="quote-title" className="field-paint field-yellow edge-roller py-20 md:py-28">
+    <section id="quote" aria-labelledby="quote-title" className="field-paint field-yellow edge-roller paint-scroll py-20 md:py-28">
+      <span className="paint-roller" aria-hidden="true" />
       <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.3fr)] lg:gap-14">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h2 id="quote-title" className="display text-[clamp(38px,4.8vw,64px)]">Get a free written estimate</h2>
           <p className="mt-5 max-w-[40ch] text-[20px]">
             Tell us what needs doing. We’ll call or email you back to set a time, look at the job, and hand you a written price.
           </p>
-          <ul className="mt-8 grid gap-4 text-[19px]">
+          <ul className="mt-8 grid gap-4 text-[19px]" data-reveal data-reveal-group>
             <li><a href={business.phoneHref} className="text-link font-extrabold text-ink"><Icon name="phone" className="size-6" /> <span className="tabular">{business.phoneDisplay}</span></a></li>
             <li><a href={business.smsHref} className="text-link font-bold text-ink"><Icon name="sms" className="size-6" /> Text us photos instead</a></li>
             <li><a href={`mailto:${business.email}`} className="text-link break-all font-bold text-ink"><Icon name="mail" className="size-6 flex-none" /> {business.email}</a></li>
@@ -167,7 +168,7 @@ export function QuoteTicket({ source = "home-quote" }: { source?: string }) {
           <div className="tint-label__head"><span>Estimate request</span><span>No obligation</span></div>
 
           {status.kind === "sent" ? (
-            <div className="px-6 py-10 outline-none sm:px-8" role="status" tabIndex={-1} ref={receiptRef}>
+            <div className="print-feed px-6 py-10 outline-none sm:px-8" role="status" tabIndex={-1} ref={receiptRef}>
               <p className="expanded text-[15px] text-ok">Request received</p>
               <p className="display mt-3 break-words text-[44px]">Thanks, {status.name.split(" ")[0]}.</p>
               <p className="mt-3 max-w-[48ch] text-[19px]">
