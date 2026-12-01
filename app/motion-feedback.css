@@ -1,0 +1,161 @@
+/* Keep the photo and backdrop in the top layer through their exit fades. */
+[data-job-photo-dialog],
+[data-job-photo-dialog]::backdrop {
+  opacity: 0;
+  transition-property: opacity, display, overlay;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+[data-job-photo-dialog] {
+  position: fixed;
+  inset: 0;
+  transform-origin: center;
+}
+
+[data-job-photo-dialog][open],
+[data-job-photo-dialog][open]::backdrop {
+  opacity: 1;
+}
+
+[data-job-photo-dialog][open] {
+  transition-duration: 220ms;
+}
+
+[data-job-photo-dialog][open]::backdrop {
+  transition-duration: 200ms;
+}
+
+@starting-style {
+  [data-job-photo-dialog][open],
+  [data-job-photo-dialog][open]::backdrop {
+    opacity: 0;
+  }
+}
+
+[data-phone-menu] {
+  box-shadow: 0 18px 30px -18px rgb(20 22 23 / 0.45);
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-job-photo-dialog] {
+    transform: scale(0.98);
+    transition-property: opacity, transform, display, overlay;
+  }
+
+  [data-job-photo-dialog][open] {
+    transform: none;
+  }
+
+  @starting-style {
+    [data-job-photo-dialog][open] {
+      transform: scale(0.96);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .job-photo-tag {
+      transition: transform 150ms var(--ease-out);
+    }
+
+    button:hover > .job-photo-tag {
+      transform: translateY(-2px);
+    }
+  }
+
+  [data-phone-menu] {
+    clip-path: inset(0 0 100% 0);
+    transition-property: clip-path, display;
+    transition-duration: 180ms;
+  }
+
+  [data-phone-menu]:not([hidden]) {
+    /* the negative bottom inset leaves room for the panel's drop shadow */
+    clip-path: inset(0 0 -40px 0);
+    transition-duration: 220ms;
+  }
+
+  @starting-style {
+    [data-phone-menu]:not([hidden]) {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+
+  /* Leave sizing to the native disclosure unless auto height can interpolate. */
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .service-includes {
+      interpolate-size: allow-keywords;
+    }
+
+    .service-includes::details-content {
+      height: 0;
+      overflow: hidden;
+      transition: height 240ms var(--ease-out), content-visibility 240ms allow-discrete;
+    }
+
+    .service-includes[open]::details-content {
+      height: auto;
+    }
+  }
+
+  .service-includes > summary svg {
+    transition: transform 200ms var(--ease-out);
+  }
+}
+
+.service-includes[open] > summary svg {
+  transform: rotate(90deg);
+}
+
+/* Reduced motion keeps brief fades and changes the chevron direction instantly. */
+@media (prefers-reduced-motion: reduce) {
+  [data-job-photo-dialog],
+  [data-job-photo-dialog]::backdrop {
+    transition-duration: 120ms;
+  }
+
+  [data-job-photo-dialog][open],
+  [data-job-photo-dialog][open]::backdrop {
+    transition-duration: 150ms;
+  }
+
+  [data-phone-menu] {
+    opacity: 0;
+    transition-property: opacity, display;
+    transition-duration: 120ms;
+  }
+
+  [data-phone-menu]:not([hidden]) {
+    opacity: 1;
+    transition-duration: 150ms;
+  }
+
+  @starting-style {
+    [data-phone-menu]:not([hidden]) {
+      opacity: 0;
+    }
+  }
+
+  .service-includes::details-content {
+    opacity: 0;
+    transition: opacity 150ms var(--ease-out), content-visibility 150ms allow-discrete;
+  }
+
+  .service-includes[open]::details-content {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .service-includes[open]::details-content {
+      opacity: 0;
+    }
+  }
+}
+
+/* the menu panel ends on a printed rule, like every label edge on the site */
+[data-phone-menu] {
+  border-bottom: 2px solid var(--color-ink);
+}

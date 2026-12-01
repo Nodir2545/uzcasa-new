@@ -1,0 +1,14 @@
+.viz-compare::-webkit-slider-runnable-track { background: transparent; height: 100%; }
+.viz-compare::-webkit-slider-thumb { appearance: none; height: 100%; width: 1px; background: transparent; }
+.viz-compare::-moz-range-track { background: transparent; }
+.viz-compare::-moz-range-thumb { background: transparent; border: 0; width: 1px; }
+.viz-compare:focus-visible { outline-offset: -5px; outline: 4px solid var(--color-uniform); }
+@media (prefers-reduced-motion: reduce) {
+  .viz-tool :is(.btn, .chip, .swatch) { transition: none; }
+  .viz-tool :is(.btn, .chip, .swatch):active { transform: none; }
+}
+.viz-tool label:has(input[type="file"]:focus-visible) {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--color-uniform);
+}

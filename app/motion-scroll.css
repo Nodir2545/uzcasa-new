@@ -1,0 +1,56 @@
+@media screen and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  [data-reveal="pending"]:not([data-reveal-group]),
+  [data-reveal-group][data-reveal="pending"] > * {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  [data-reveal="in"]:not([data-reveal-group]),
+  [data-reveal-group][data-reveal="in"] > * {
+    animation: reveal-rise 640ms var(--ease-out) calc(var(--reveal-base, 0ms) + var(--reveal-delay, 0ms)) both;
+  }
+
+  @keyframes reveal-rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+
+  /* paint chips are swatched in from the top, each as it arrives */
+  [data-reveal-style="swatch"][data-reveal="pending"]:not([data-reveal-group]) {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 100% 0);
+  }
+
+  [data-reveal-style="swatch"][data-reveal="in"]:not([data-reveal-group]) {
+    animation: swatch-in 560ms var(--ease-out) calc(var(--reveal-base, 0ms) + var(--reveal-delay, 0ms)) both;
+  }
+
+  @keyframes swatch-in {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0); }
+  }
+
+  [data-reveal-group][data-reveal="pending"] > li path[pathLength="1"] {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  [data-reveal-group][data-reveal="in"] > li path[pathLength="1"] {
+    stroke-dasharray: 1;
+    animation: check-draw 420ms var(--ease-out) calc(var(--reveal-delay, 0ms) + 120ms) both;
+  }
+
+  @keyframes check-draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+}
+
+/* things hung on a paint field wait only for the time its roller still needs (--reveal-base, set by the script) */
