@@ -102,12 +102,15 @@ export function StudioView({
         inert={mode === "poster" ? true : undefined}
         className="grid items-start gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:grid-rows-[auto_1fr]"
       >
-        <div className="tint-label flex min-w-0 flex-col overflow-hidden border-2 border-ink max-lg:sticky max-lg:top-[76px] max-lg:z-20 max-lg:h-[30svh] max-lg:shadow-[0_-18px_0_0_var(--color-paper)] max-lg:min-h-36 [@media(max-height:700px)]:static [@media(max-height:700px)]:h-auto">
+        <div className="tint-label flex min-w-0 flex-col overflow-hidden border-2 border-ink max-lg:sticky max-lg:top-[76px] max-lg:z-20 max-lg:h-[46svh] max-lg:shadow-[0_-18px_0_0_var(--color-paper)] max-lg:min-h-64 [@media(max-height:700px)]:static [@media(max-height:700px)]:h-auto">
           <header className="tint-label__head shrink-0">
-            <h2>3D studio · {room.name}</h2>
+            <h2>
+              <span className="max-sm:hidden">3D studio · </span>
+              {room.name}
+            </h2>
             <span className="hidden lg:inline">{floorNames[room.floor]}</span>
           </header>
-          <div className="relative min-h-0 flex-1 border-b-2 border-ink bg-linear-to-b from-forest/10 via-paper to-forest/5 lg:h-[clamp(20rem,56vw,34rem)] lg:flex-none">
+          <div className="relative min-h-0 flex-1 border-b-2 border-ink bg-linear-to-b from-forest/10 via-paper to-forest/5 max-lg:border-b-0 lg:h-[clamp(20rem,56vw,34rem)] lg:flex-none [@media(max-height:700px)]:aspect-[4/3] [@media(max-height:700px)]:flex-none">
             {mode === "fallback" ? (
               <div className="absolute inset-0 overflow-y-auto bg-paper p-4 sm:p-6">
                 <h3 className={headingClass}>{room.name} colors</h3>
@@ -141,8 +144,29 @@ export function StudioView({
             {mode !== "fallback" && !ready && (
               <Image src={poster} alt="" fill unoptimized className="pointer-events-none object-contain" />
             )}
+            {/* on phones the turn buttons sit on the view itself, so the house gets the height */}
+            {mode !== "fallback" && (
+              <div className="pointer-events-none absolute inset-x-2 bottom-2 flex justify-between lg:hidden">
+                <button
+                  type="button"
+                  aria-label="Turn left"
+                  className="btn btn-secondary btn-sm pointer-events-auto size-11 rounded-full !bg-card !p-0 shadow-[0_2px_6px_rgb(20_22_23/0.25)]"
+                  onClick={() => onTurn?.(-15)}
+                >
+                  <Arrow left />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Turn right"
+                  className="btn btn-secondary btn-sm pointer-events-auto size-11 rounded-full !bg-card !p-0 shadow-[0_2px_6px_rgb(20_22_23/0.25)]"
+                  onClick={() => onTurn?.(15)}
+                >
+                  <Arrow />
+                </button>
+              </div>
+            )}
           </div>
-          <div className="flex shrink-0 flex-wrap items-center justify-center gap-2 px-2 py-1.5 lg:justify-between lg:px-5 lg:py-3">
+          <div className="flex shrink-0 flex-wrap items-center justify-center gap-2 px-2 py-1.5 max-lg:hidden lg:justify-between lg:px-5 lg:py-3">
             {mode !== "fallback" && (
               <>
                 <span id={radioName + "-hint"} className="sr-only text-muted lg:not-sr-only">
@@ -166,7 +190,7 @@ export function StudioView({
 
         <div className="tint-label min-w-0 border-2 border-ink lg:col-start-2 lg:row-span-2">
           <h2 className="tint-label__head">Room &amp; color controls</h2>
-          <div className="grid gap-6 p-4 sm:p-6 max-lg:[&_:is(button,input,select,a)]:scroll-mt-[34svh] [@media(max-height:700px)]:[&_:is(button,input,select,a)]:scroll-mt-24">
+          <div className="grid gap-6 p-4 sm:p-6 max-lg:[&_:is(button,input,select,a)]:scroll-mt-[50svh] [@media(max-height:700px)]:[&_:is(button,input,select,a)]:scroll-mt-24">
             <label className="grid gap-3">
               <span className={headingClass}>Choose a room</span>
               <select className="input" value={roomId} onChange={(e) => onRoom?.(e.target.value as RoomId)}>

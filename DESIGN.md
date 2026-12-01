@@ -365,7 +365,7 @@ Supporting motion stays quiet and short:
 - thumbnails zoom their image 5% under a mouse pointer (260ms);
 - interface feedback (buttons, fields, pin tags) is 150–160ms on `--ease-out`.
 
-Nothing loops.
+Nothing loops, except one turntable: the 3D studio's exterior turns slowly on its own (0.09 rad/s, a turn in about 70 seconds) after 2 seconds idle, pausing for 3 seconds after any drag, turn or colour change. It never turns under reduced motion, and it stops while the studio is off screen or the tab is hidden.
 
 Under reduced motion, reveals are static and painted, and changes become short fades with no movement:
 - the job photo crossfades in 220ms, its pins with it;

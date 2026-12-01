@@ -34,6 +34,12 @@ function viewpoint(id: RoomId) {
 }
 
 type Pose = ReturnType<typeof viewpoint>;
+
+// The exterior turns slowly on its own, a full turn in about 70 seconds, like a model on a turntable.
+// It starts after a short pause and waits again whenever someone takes over.
+const SPIN_RADIANS_PER_SECOND = 0.09;
+const SPIN_AFTER_IDLE_MS = 2000;
+const SPIN_RESUME_AFTER_MS = 3000;
 type Tween = { from: Pose; to: Pose; elapsed: number; previous: number | null };
 
 export function createStudioScene(canvas: HTMLCanvasElement, options: SceneOptions = {}): StudioScene | null {
@@ -83,6 +89,12 @@ export function createStudioScene(canvas: HTMLCanvasElement, options: SceneOptio
   let firstFrame = true;
   const events = new AbortController();
   let drag: { id: number; x: number; y: number; angle: number; horizontal: boolean } | null = null;
+  let spinFrom = performance.now() + SPIN_AFTER_IDLE_MS;
+  let lastFrame: number | null = null;
+  function hold(ms = SPIN_RESUME_AFTER_MS) {
+    spinFrom = performance.now() + ms;
+  }
+  const spinning = () => roomId === "facade" && !reducedMotion.matches && !drag && !tween;
 
   function requestDraw() {
     if (!disposed && visible && !document.hidden && raf === null) raf = requestAnimationFrame(draw);
@@ -90,6 +102,7 @@ export function createStudioScene(canvas: HTMLCanvasElement, options: SceneOptio
   function pause() {
     if (raf !== null) cancelAnimationFrame(raf);
     raf = null;
+    lastFrame = null;
     if (tween) tween.previous = null;
     releaseDrag();
   }
@@ -140,6 +153,10 @@ export function createStudioScene(canvas: HTMLCanvasElement, options: SceneOptio
         renderer.shadowMap.needsUpdate = true;
       }
       advance(time);
+      const dt = lastFrame === null ? 0 : Math.min(time - lastFrame, 50) / 1000;
+      lastFrame = time;
+      const turning = spinning();
+      if (turning && time >= spinFrom) pose = { ...pose, angle: pose.angle + SPIN_RADIANS_PER_SECOND * dt };
       const radius = pose.radius * Math.max(1, 1.3 / camera.aspect);
       camera.position.set(
         radius * Math.sin(pose.polar) * Math.sin(pose.angle),
@@ -152,7 +169,9 @@ export function createStudioScene(canvas: HTMLCanvasElement, options: SceneOptio
         firstFrame = false;
         options.onReady?.();
       }
-      if (tween) requestDraw();
+      // keep drawing while a view change is easing, or while the exterior is (or is about to start) turning
+      if (tween || turning) requestDraw();
+      else lastFrame = null;
     } catch {
       unavailable();
     }
@@ -170,6 +189,7 @@ export function createStudioScene(canvas: HTMLCanvasElement, options: SceneOptio
     if (disposed || roomId === id) return;
     releaseDrag();
     roomId = id;
+    hold(SPIN_AFTER_IDLE_MS);
     const to = viewpoint(id);
     // Take the short arc after multiple complete turns on the exterior.
     const delta = pose.angle - to.angle;
@@ -183,6 +203,7 @@ export function createStudioScene(canvas: HTMLCanvasElement, options: SceneOptio
   }
   function rotateBy(degrees: number) {
     if (disposed) return;
+    hold();
     const to = tween?.to ?? pose;
     const angle = limitAngle(to.angle + MathUtils.degToRad(degrees));
     if (angle !== to.angle) transition({ ...to, angle });
@@ -191,11 +212,14 @@ export function createStudioScene(canvas: HTMLCanvasElement, options: SceneOptio
     const previous = drag;
     drag = null;
     if (previous && canvas.hasPointerCapture(previous.id)) canvas.releasePointerCapture(previous.id);
+    // the exterior's turntable picks up again once the drag is gone (requestDraw is a no-op while hidden)
+    if (previous) requestDraw();
   }
   canvas.addEventListener(
     "pointerdown",
     (event) => {
       if (!event.isPrimary || event.button !== 0) return;
+      hold();
       drag = { id: event.pointerId, x: event.clientX, y: event.clientY, angle: pose.angle, horizontal: false };
       canvas.setPointerCapture(event.pointerId);
     },
@@ -223,7 +247,10 @@ export function createStudioScene(canvas: HTMLCanvasElement, options: SceneOptio
     { signal: events.signal },
   );
   function endDrag(event: PointerEvent) {
-    if (event.pointerId === drag?.id) releaseDrag();
+    if (event.pointerId !== drag?.id) return;
+    releaseDrag();
+    hold();
+    requestDraw();
   }
   for (const event of ["pointerup", "pointercancel", "lostpointercapture"] as const) {
     canvas.addEventListener(event, endDrag, { signal: events.signal });
@@ -288,6 +315,7 @@ export function createStudioScene(canvas: HTMLCanvasElement, options: SceneOptio
       const key = colorKey(id, part);
       if (!(key in colors) || colors[key] === hex) return;
       colors[key] = hex;
+      hold();
       resources.recolor(id, part, hex);
       if (id === roomId) requestDraw();
     },
