@@ -63,3 +63,25 @@ The main trade: paint tied to the scroll position (it came off on scroll-up) was
 Rough performance check: 390×844 at DPR 2 with the CPU throttled 4×, field rolls ran at p95 17ms with no frame over 33ms (headless Chrome). Not yet checked on a real Android phone or in iPhone Safari.
 
 Evidence is in `.impeccable/review/motion/`: `scroll-desktop.mp4` and `scroll-phone.mp4` play at real speed.
+
+## 3D whole-house tour, 2026-12-01 ("see the full inside of the house… walk around inside")
+
+The owner asked for a view of the whole interior, a way to walk around inside, or to see the insides from the outside, drawing on their AboveGround/T-Raider (BostonHacks) and Typecast (HackPrinceton) three.js work. Spec: `docs/specs/2026-12-01-house-tour.md`. What was built:
+- One house built from the floor plan (11 furnished rooms, two floors, exterior shell, liftable roof) instead of one model per room. The exterior was rebuilt to match the plan, and the loading poster was re-rendered from it.
+- **Outside · Inside · Floor 1 · Floor 2** switch. Inside lifts the roof, drops the walls facing you and raises the upper floor (an exploded dollhouse) with a name tag on every room. Walls swap as you orbit.
+- Tap a room, its tag or the floor plan to fly into it. Its far walls stand and neighbours drop low.
+- **Walk inside**: drag to look, tap where you want to go (A* through doorways), stairs between floors, a mini plan with a "you are here" marker, Step forward, and a colour panel that follows the room you stand in.
+- **Share this design**: a short `#view=` link with the view, camera and changed colours. The link is also added to quote requests.
+
+GPT 6.2 Astra (Codex, high, fast mode) built all of it from the lead's spec and fix briefs, in two build stages and two fix batches.
+
+| Round | Fable 5.2 | Gemini 4 Neon | Impeccable motion reviewer |
+|---|---|---|---|
+| 1 | 7 (walk ≈5.5) | 6.8 (walk ≈5) | 6, fix: walk fly-in/leave through walls and garden, first-open hitch, arrival facing a wall, tag entrance, momentum lost on interrupt |
+| 2 (after redo 1) | **8**, ship | **8.3**, ship | **8**, small fixes: lawn pop on walk entry and exit, phone arrival framing |
+
+After round 2, a final polish batch went in: the lawn pop, a wall flash on leaving walk, tag stems crossing on phones, wall-tap stand-off, glare, mini plan legibility, phone caption chips, desktop Step forward, faster long routes and a stable footer.
+
+Measured: 120 fps through every transition on an M4 Pro. Walk-mode walls render at 0.90–0.91× their swatch at the brightest and 0.72× at the darkest. All tags fit at 390×844 and 360×740. No console errors. Not yet checked on a real mid-range Android phone or in iPhone Safari.
+
+Evidence is in `.impeccable/review/house/` (round 1) and `.impeccable/review/house2/` (round 2). The real-time GPU screencasts and their action marks are `r*-desk.mp4`, `r*-phone.mp4` and `r*-phone-reduced.mp4`.

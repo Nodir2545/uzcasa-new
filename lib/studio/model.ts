@@ -82,7 +82,11 @@ export class ModelResources {
   private instances: InstancedMesh[] = [];
   private cleanup: (() => void)[] = [];
 
-  constructor(private colors: Colors) {}
+  private readonly colors: Colors;
+
+  constructor(colors: Colors) {
+    this.colors = colors;
+  }
 
   onDispose(fn: () => void) {
     this.cleanup.push(fn);

@@ -23,6 +23,7 @@ const fmtSize = (n: number) => (n >= MB ? `${Number((n / MB).toFixed(1))} MB` :
 export function QuoteTicket({ source = "home-quote" }: { source?: string }) {
   const id = useId()
   const formRef = useRef<HTMLFormElement>(null)
+  const lastStudioPrefill = useRef("")
   const keyRef = useRef<string | null>(null)
   const receiptRef = useRef<HTMLDivElement>(null)
   const [dragging, setDragging] = useState(false)
@@ -59,7 +60,21 @@ export function QuoteTicket({ source = "home-quote" }: { source?: string }) {
     if (!form) return
     if (prefill.service) (form.elements.namedItem("service") as HTMLSelectElement | null)?.setAttribute("data-prefilled", "1")
     if (prefill.service) { const s = form.elements.namedItem("service") as HTMLSelectElement | null; if (s) s.value = prefill.service }
-    if (prefill.message) { const m = form.elements.namedItem("message") as HTMLTextAreaElement | null; if (m && !m.value) m.value = prefill.message }
+    const message = form.elements.namedItem("message") as HTMLTextAreaElement | null
+    if (!message || !prefill.message) return
+    if (!message.value || message.value === lastStudioPrefill.current) {
+      message.value = prefill.message
+    } else if (prefill.source === "studio") {
+      // Keep the homeowner’s notes when they return with a revised design.
+      const [summary, link] = prefill.message.split("\n")
+      const [oldSummary, oldLink] = lastStudioPrefill.current.split("\n")
+      if (link?.startsWith("Design link: ")) {
+        const notes = message.value.split("\n").filter(line => line !== oldLink && line !== link)
+        if (oldSummary && notes[0] === oldSummary) notes[0] = summary
+        message.value = [...notes, link].join("\n")
+      }
+    }
+    lastStudioPrefill.current = prefill.source === "studio" ? prefill.message : ""
   }, [prefill])
 
   const addFiles = useCallback((list: FileList | null) => {

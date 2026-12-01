@@ -1,8 +1,8 @@
-import type { Group } from "three";
-import type { InteriorId, Part } from "./catalog";
+import { Group } from "three";
+import type { Edge, InteriorId, Part } from "./catalog";
 import type { ModelResources } from "./model";
 
-function furnishingTools(resources: ModelResources, room: InteriorId, group: Group) {
+function furnishingTools(resources: ModelResources, room: InteriorId, group: Group, walls: ReadonlyMap<Edge, Group>) {
   const solid = resources.solid.bind(resources);
   const mat = {
     white: solid(0xfbfaf5),
@@ -15,26 +15,32 @@ function furnishingTools(resources: ModelResources, room: InteriorId, group: Gro
     sky: solid(0xcfe3f0),
     steel: solid(0xa6abb0, { metalness: 0.5, roughness: 0.32 }),
     brass: solid(0xc9a45a, { metalness: 0.48 }),
-    quartz: solid(0xf3f1ec, { roughness: 0.25 }),
+    quartz: solid(0xf3f1ec, { roughness: room === "kitchen" ? 0.5 : 0.25 }),
     porcelain: solid(0xffffff, { roughness: 0.2 }),
     leaf: solid(0x5b8752, { flatShading: true }),
     bulb: solid(0xfff3d6, { emissive: 0xffe3a8, emissiveIntensity: 0.6 }),
   };
-  return { ...resources.shapes(group), solid, mat, paint: (part: Part) => resources.paint(room, part) };
+  const wall = (edge: Edge) => resources.shapes(walls.get(edge)!);
+  function assembly() {
+    const item = new Group();
+    group.add(item);
+    return resources.shapes(item);
+  }
+  return { ...resources.shapes(group), assembly, wall, solid, mat, paint: (part: Part) => resources.paint(room, part) };
 }
 
 type Furnish = (tools: ReturnType<typeof furnishingTools>) => void;
 const furnishings: Record<InteriorId, Furnish> = {
-  hall: ({ box, cylinder, ball, mat, paint }) => {
+  hall: ({ box, wall, mat, paint }) => {
     const frontDoor = paint("door");
-    box(1.0, 2.08, 0.06, frontDoor, 0.5, 1.04, 3.93);
-    for (const py of [0.6, 1.5]) for (const px of [0.28, 0.72]) box(0.3, 0.6, 0.02, frontDoor, px, py, 3.89);
-    ball(0.04, mat.brass, 0.88, 1.0, 3.87);
+    wall("s").box(1.0, 2.08, 0.06, frontDoor, 0.5, 1.04, 3.93);
+    for (const py of [0.6, 1.5]) for (const px of [0.28, 0.72]) wall("s").box(0.3, 0.6, 0.02, frontDoor, px, py, 3.89);
+    wall("s").ball(0.04, mat.brass, 0.88, 1.0, 3.87);
     box(1.1, 0.06, 0.36, mat.oak, -0.35, 0.82, 3.6);
     for (const q of [-0.85, 0.15]) box(0.05, 0.8, 0.3, mat.black, q, 0.4, 3.6);
-    box(0.7, 0.9, 0.03, mat.mirror, -0.35, 1.6, 3.9);
+    wall("s").box(0.6, 0.9, 0.03, mat.mirror, -0.62, 1.6, 3.88);
     box(1.6, 0.012, 2.2, mat.rug, 0.5, 0.006, 2.2);
-    for (let i = 0; i < 4; i++) cylinder(0.03, 0.03, 0.1, mat.black, 1.92, 1.7, 1.0 + i * 0.4, 8);
+    for (let i = 0; i < 4; i++) wall("e").cylinder(0.03, 0.03, 0.1, mat.black, 1.87, 1.7, 1.0 + i * 0.4, 8);
   },
   living: ({ box, mat, paint }) => {
     const sofa = paint("sofa"),
@@ -60,7 +66,7 @@ const furnishings: Record<InteriorId, Furnish> = {
     box(0.45, 1.6, 1.6, mat.white, -4.72, 0.8, 3.6);
     box(0.03, 0.7, 1.1, mat.black, -4.48, 1.7, 3.6);
   },
-  kitchen: ({ box, cylinder, ball, mat, paint }) => {
+  kitchen: ({ box, cylinder, ball, wall, mat, paint }) => {
     const cabinets = paint("cabinets"),
       island = paint("island");
     // L-shaped run along north and west walls
@@ -80,10 +86,10 @@ const furnishings: Record<InteriorId, Furnish> = {
     }
     for (let i = 0; i < 5; i++) {
       const x = -4.25 + 0.66 * i;
-      box(0.64, 0.8, 0.36, cabinets, x, 1.95, -3.8);
+      if (Math.abs(x + 2.5) > 0.94) wall("n").box(0.64, 0.8, 0.36, cabinets, x, 1.95, -3.8);
     }
-    box(0.02, 0.6, 4.0, mat.quartz, -4.93, 1.24, -2.0);
-    box(3.4, 0.6, 0.02, mat.quartz, -3.2, 1.24, -3.93);
+    wall("w").box(0.02, 0.18, 4.0, mat.quartz, -4.89, 1.0, -2.0);
+    wall("n").box(3.4, 0.18, 0.02, mat.quartz, -3.2, 1.0, -3.89);
     box(0.5, 0.02, 0.4, mat.steel, -2.6, 0.935, -3.55);
     cylinder(0.02, 0.02, 0.32, mat.steel, -2.6, 1.08, -3.82, 8);
     box(0.75, 2.1, 0.7, mat.steel, -0.85, 1.05, -3.6);
@@ -124,7 +130,8 @@ const furnishings: Record<InteriorId, Furnish> = {
     for (let i = 0; i < 3; i++) box(0.02, 0.26, 1.2, dresser, 2.58, 0.22 + i * 0.3, 1.0);
     box(2.2, 0.012, 1.6, mat.rug, 3.5, 0.006, 2.6);
   },
-  stair: ({ box, mat, paint }) => {
+  stair: ({ box: floorBox, assembly, mat, paint }) => {
+    const { box } = assembly();
     const treads = paint("stairs"),
       railing = paint("railing");
     // 13 risers to the upstairs floor; 12 treads, the 13th step island the landing upstairs
@@ -150,15 +157,17 @@ const furnishings: Record<InteriorId, Furnish> = {
       len = Math.hypot(dz, dy) + 0.3,
       rail = box(0.07, 0.07, len, railing, 0.98, rise + 0.94 + dy / 2, z0s - dz / 2);
     rail.rotation.x = Math.atan2(dy, dz);
+    const stringer = box(0.07, 0.22, len, mat.oak, 0.94, rise + dy / 2 - 0.1, z0s - dz / 2);
+    stringer.rotation.x = rail.rotation.x;
     box(0.12, 1.15, 0.12, railing, 0.98, 0.58, z0s + 0.08);
     box(0.16, 0.06, 0.16, railing, 0.98, 1.18, z0s + 0.08);
-    box(0.7, 0.012, 1.2, mat.rug, 0.45, 0.006, -1.8);
+    floorBox(0.7, 0.012, 1.2, mat.rug, 0.45, 0.006, -1.8);
   },
-  bath: ({ box, cylinder, mat, paint }) => {
+  bath: ({ box, cylinder, wall, mat, paint }) => {
     const tile = paint("tile"),
       vanity = paint("vanity");
-    box(1.62, 2.1, 0.03, tile, 4.15, 1.05, -3.9);
-    box(0.03, 2.1, 0.8, tile, 4.94, 1.05, -3.55);
+    wall("n").box(1.62, 2.1, 0.03, tile, 4.15, 1.05, -3.9);
+    wall("e").box(0.03, 2.1, 0.8, tile, 4.89, 1.05, -3.55);
     box(1.6, 0.55, 0.76, mat.porcelain, 4.15, 0.28, -3.58);
     box(1.4, 0.06, 0.56, mat.sky, 4.15, 0.5, -3.58);
     cylinder(0.015, 0.015, 1.9, mat.steel, 3.3, 1.9, -3.55, 8);
@@ -168,7 +177,7 @@ const furnishings: Record<InteriorId, Furnish> = {
     box(0.55, 0.85, 1.0, vanity, 2.33, 0.43, -0.9);
     box(0.6, 0.04, 1.05, mat.quartz, 2.33, 0.87, -0.9);
     box(0.28, 0.04, 0.4, mat.porcelain, 2.33, 0.9, -0.9);
-    box(0.03, 0.8, 0.7, mat.mirror, 2.07, 1.55, -0.9);
+    wall("w").box(0.03, 0.8, 0.7, mat.mirror, 2.11, 1.55, -0.9);
     for (let i = 0; i < 2; i++) box(0.02, 0.34, 0.44, vanity, 2.61, 0.45, -1.15 + i * 0.5);
   },
   hall2: ({ box, cylinder, ball, mat, paint, solid }) => {
@@ -214,7 +223,7 @@ const furnishings: Record<InteriorId, Furnish> = {
     box(1.25, 0.04, 0.65, mat.quartz, -2.6, 0.82, -1.6);
     box(0.03, 1.5, 0.6, mat.mirror, -1.18, 1.15, -0.6);
   },
-  play: ({ box, cylinder, mat, paint, solid }) => {
+  play: ({ box, assembly, cylinder, mat, paint, solid }) => {
     const desk = paint("desk"),
       shelves = paint("shelves");
     box(1.6, 0.05, 0.6, desk, 3.6, 0.74, -0.62);
@@ -229,12 +238,13 @@ const furnishings: Record<InteriorId, Furnish> = {
     ])
       box(0.03, 0.44, 0.03, mat.black, 3.6 + dx, 0.22, -0.1 + dz);
     box(0.5, 0.32, 0.02, mat.black, 3.6, 1.0, -0.86);
-    box(0.03, 1.8, 1.6, shelves, 2.07, 0.9, 2.8);
-    for (const q of [2.0, 3.6]) box(0.35, 1.8, 0.04, shelves, 2.22, 0.9, q);
-    for (let i = 0; i < 6; i++) box(0.35, 0.03, 1.56, shelves, 2.22, 0.015 + i * 0.355, 2.8);
+    const shelf = assembly();
+    shelf.box(0.03, 1.8, 1.6, shelves, 2.07, 0.9, 2.8);
+    for (const q of [2.0, 3.6]) shelf.box(0.35, 1.8, 0.04, shelves, 2.22, 0.9, q);
+    for (let i = 0; i < 6; i++) shelf.box(0.35, 0.03, 1.56, shelves, 2.22, 0.015 + i * 0.355, 2.8);
     const bc = [0xb8694a, 0x4f6a86, 0xecd58c, 0xa9b49a, 0x24344d];
     for (let i = 0; i < 12; i++)
-      box(
+      shelf.box(
         0.2,
         0.26,
         0.06,
@@ -260,12 +270,12 @@ const furnishings: Record<InteriorId, Furnish> = {
     ])
       box(0.04, 0.48, 0.04, mat.white, 4.4 + dx, 0.24, 0.75 + dz);
   },
-  bath2: ({ box, cylinder, mat, paint, solid }) => {
+  bath2: ({ box, cylinder, wall, mat, paint, solid }) => {
     const tile = paint("tile"),
       vanity = paint("vanity");
     // walk-in shower in the NE corner: tiled walls, low tray, glass panel, rain head
-    box(1.1, 2.1, 0.03, tile, 4.4, 1.05, -3.92);
-    box(0.03, 2.1, 1.1, tile, 4.93, 1.05, -3.4);
+    wall("n").box(1.1, 2.1, 0.03, tile, 4.4, 1.05, -3.88);
+    wall("e").box(0.03, 2.1, 1.1, tile, 4.89, 1.05, -3.4);
     box(1.06, 0.08, 1.06, mat.porcelain, 4.4, 0.04, -3.4);
     const glass = solid(0xcfe3f0, { transparent: true, opacity: 0.28, roughness: 0.05, metalness: 0.1 });
     box(0.02, 1.9, 1.06, glass, 3.86, 1.03, -3.4);
@@ -278,16 +288,16 @@ const furnishings: Record<InteriorId, Furnish> = {
     box(0.36, 0.04, 0.42, mat.porcelain, 4.68, 0.42, -2.1);
     box(0.3, 0.18, 0.24, solid(0xecd58c, { roughness: 0.8 }), 4.2, 0.09, -2.1);
     // vanity on the north wall by the door, mirror, towel bar
-    box(0.9, 0.82, 0.5, vanity, 2.85, 0.41, -3.7);
-    box(0.95, 0.04, 0.54, mat.quartz, 2.85, 0.84, -3.7);
-    box(0.4, 0.04, 0.3, mat.porcelain, 2.85, 0.87, -3.7);
-    box(0.7, 0.8, 0.03, mat.mirror, 2.85, 1.55, -3.94);
-    for (let i = 0; i < 2; i++) box(0.4, 0.34, 0.02, vanity, 2.65 + i * 0.42, 0.45, -3.44);
-    box(0.6, 0.02, 0.02, mat.steel, 3.3, 1.2, -1.08);
-    box(0.5, 0.5, 0.03, solid(0x7d8fa3, { roughness: 1 }), 3.3, 0.95, -1.08);
+    box(0.9, 0.82, 0.5, vanity, 3.23, 0.41, -3.7);
+    box(0.95, 0.04, 0.54, mat.quartz, 3.23, 0.84, -3.7);
+    box(0.4, 0.04, 0.3, mat.porcelain, 3.23, 0.87, -3.7);
+    wall("n").box(0.7, 0.8, 0.03, mat.mirror, 3.23, 1.55, -3.89);
+    for (let i = 0; i < 2; i++) box(0.4, 0.34, 0.02, vanity, 3.03 + i * 0.42, 0.45, -3.44);
+    wall("s").box(0.6, 0.02, 0.02, mat.steel, 3.3, 1.2, -1.12);
+    wall("s").box(0.5, 0.5, 0.03, solid(0x7d8fa3, { roughness: 1 }), 3.3, 0.95, -1.12);
     box(0.9, 0.012, 0.6, solid(0xb3c1cc, { roughness: 1 }), 3.6, 0.006, -2.6);
   },
 };
-export function furnishRoom(resources: ModelResources, room: InteriorId, group: Group) {
-  furnishings[room](furnishingTools(resources, room, group));
+export function furnishRoom(resources: ModelResources, room: InteriorId, group: Group, walls: ReadonlyMap<Edge, Group>) {
+  furnishings[room](furnishingTools(resources, room, group, walls));
 }

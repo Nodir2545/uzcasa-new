@@ -367,11 +367,28 @@ Supporting motion stays quiet and short:
 
 Nothing loops, except one turntable: the 3D studio's exterior turns slowly on its own (0.09 rad/s, a turn in about 70 seconds) after 2 seconds idle, pausing for 3 seconds after any drag, turn or colour change. It never turns under reduced motion, and it stops while the studio is off screen or the tab is hidden.
 
+The studio's whole-house tour opens the model like a doll's house, with one focal move per change:
+- **Camera flights** run on `cubic-bezier(0.65, 0, 0.35, 1)`: 950ms between views, 750ms room to room, taking the short way round.
+- **Outside → Inside** is a sequence:
+  - the roof lifts straight up and out of frame (520ms, ease-in);
+  - the walls facing you drop from 180ms (420ms on `--ease-out`, nearest first, 26ms apart, the stagger capped at 260ms);
+  - the upper floor rises from 240ms (800ms).
+- **Closing** reverses that order. The upper floor seats first, then the roof comes down (650ms, ease-out).
+- **Walls swap as you orbit:** they drop in 420ms and rise in 520ms.
+- **Room tags** wait until the camera and the house have settled, then fade in together with their stems (160ms, 18ms apart). They disappear at once when you leave.
+- **Walk inside** comes in over 1100ms:
+  - the camera travels above the wall tops, then descends into the room, looking at it the whole way;
+  - the walls rise around you once you are inside, and the ceilings close last;
+  - leaving is the same path in reverse.
+- **Walking** moves at 1.5m/s with short ramps (faster on long routes), pivoting before moving off rather than backing up.
+- **Interrupting** any of these keeps its momentum rather than stopping dead.
+
 Under reduced motion, reveals are static and painted, and changes become short fades with no movement:
 - the job photo crossfades in 220ms, its pins with it;
 - the new ticket fades in over blank label stock in 180ms (the old sheet is hidden, so there is no double exposure), and receipts fade in 200ms;
 - the menu and the photo dialog fade in 150ms and out 120ms, and the phone disclosure fades its content in 150ms;
-- the hero card and the roller stroke are simply there, and the selection ring jumps.
+- the hero card and the roller stroke are simply there, and the selection ring jumps;
+- in the 3D studio, every view change, fly-in and walk is a single cut, and tags appear without fading.
 
 ## Do's and Don'ts
 
