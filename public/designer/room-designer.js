@@ -649,7 +649,7 @@ function dRender(){
  $('#dItems').innerHTML=html;
  $('#dNow').innerHTML=`<b>Now:</b> ${esc(dCur(dSel))}`;
  $('#dSumTitle').textContent=`Your design: ${R.n}`;
- $('#dSum').innerHTML=[...dSurfaces(R),...dFurnList(R)].map(([s,n])=>`<li><button type="button" data-s="${s}"><span>${esc(n)}</span><b>${esc(dCur(s))}</b></button></li>`).join('');
+ if($('#dSum'))$('#dSum').innerHTML=[...dSurfaces(R),...dFurnList(R)].map(([s,n])=>`<li><button type="button" data-s="${s}"><span>${esc(n)}</span><b>${esc(dCur(s))}</b></button></li>`).join('');
  $('#dDoor').textContent=doorOpenLbl?'Close the door':'Open the door';
 }
 let doorOpenLbl=0;
@@ -674,7 +674,7 @@ function applyLook(L,R){const S=ST[R.id];const ws=['n','e','s','w'];const accent
 $('#dRooms').addEventListener('click',e=>{const b=e.target.closest('button[data-room]');if(!b||b.dataset.room===dRoom)return;dRoom=b.dataset.room;dSel='w'+(['n','e','s','w'].find(w=>!roomDef().win.some(x=>x.w===w)&&roomDef().door.w!==w)||'w');dScope='one';doorOpenLbl=0;if(designer)designer.room();dRender();const t=$('#dSelTag');t.textContent=roomDef().n});
 $('#dParts').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b)dSelect(b.dataset.s)});
 $('#dFurnParts').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b)dSelect(b.dataset.s)});
-$('#dSum').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b){dSelect(b.dataset.s);$('#dStage').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}});
+$('#dSum')&&$('#dSum').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b){dSelect(b.dataset.s);$('#dStage').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}});
 $('#dTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b){dTab=b.dataset.t;dRender()}});
 $('#dScope').addEventListener('click',e=>{const b=e.target.closest('button[data-sc]');if(!b)return;dScope=b.dataset.sc;if(designer)designer.flash();dRender()});
 $('#dItems').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.h||b.dataset.i||b.dataset.v;if(v)dSet(v)});

@@ -104,3 +104,8 @@ body.dlock{overflow:hidden}
 .d2 #dDoor{min-height:40px}
 @media (max-width:640px){.d2 .drooms b{min-width:0;width:100%}.d2 .drooms button{min-height:34px;font-size:13px;padding:0 10px}.d2 .dbar{flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:2px;scrollbar-width:none}.d2 .dbar>*{flex:none}.d2 .dbar .d2btn,.d2 .dbar .ghost,.d2 .dbar .seg button{min-height:34px;font-size:13px;padding:0 11px}.d2 .dchk{font-size:13px}}/* narrow phones: the finish tabs (up to 5 for floors) scroll sideways instead of widening the page */
 .d2 .dtabs{overflow-x:auto;scrollbar-width:none}.d2 .dtabs button{flex:none}
+/* The per-room list of choices was removed: the chips above already pick every part and "Now:" shows its finish.
+   What stays is the room name, one line on what we send, and the actions. */
+.d2 .dsumbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
+.d2 .dsumbox>div:first-child{flex:1 1 320px}
+.d2 .dacts{grid-column:auto}
