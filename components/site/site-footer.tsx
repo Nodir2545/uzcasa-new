@@ -57,6 +57,7 @@ export function SiteFooter() {
         <p className="flex flex-wrap gap-x-5">
           <Link href="/our-work" className="inline-flex min-h-11 items-center text-white/85">Our work</Link>
           <Link href="/see-your-room" className="inline-flex min-h-11 items-center text-white/85">See your room</Link>
+          <Link href="/design-your-room" className="inline-flex min-h-11 items-center text-white/85">3D Room</Link>
           <Link href="/studio" className="inline-flex min-h-11 items-center text-white/85">3D studio</Link>
         </p>
       </div>

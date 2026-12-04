@@ -1,0 +1,111 @@
+/* Room designer (ported from the first UZCASA site). Every rule is scoped to .d2 so the
+   site's own styles and these never touch each other. Its own dark-green look matches the forest field. */
+.d2{--char:#132b26;--char2:#1b3a33;--green:#1d4f45;--green2:#163f37;--yel:#f5c62f;--yel2:#ffd84d;--line:#3a4046;
+  color:#eef0f1;font-family:var(--font-body);font-size:16px;line-height:1.45}
+.d2 h3{font-family:var(--font-display);font-weight:800;font-stretch:86%;line-height:1.1;margin:0;color:#fff}
+.d2 p{margin:0}
+.d2 button{font-family:inherit}
+.d2 .d2btn{font-weight:800;cursor:pointer;transition:transform .15s,background .15s}
+.d2 .d2btn:focus-visible,.d2 button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+
+.d2 .d2btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid transparent;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
+.d2 .d2btn:hover{transform:translateY(-2px)}
+.d2 .d2btn.y{background:var(--yel);color:#1c1f22}.d2 .d2btn.y:hover{background:var(--yel2)}
+.d2 .d2btn.o{border-color:currentColor;background:transparent}
+.d2 .d2btn.s{min-height:44px;padding:0 16px;font-size:15px}
+.d2 .d2btn svg{width:18px;height:18px}
+.d2 .top .d2btn{white-space:nowrap}
+.d2 .preset .dots{display:flex}.d2 .preset .dots i{width:16px;height:16px;border-radius:50%;margin-left:-5px;border:2px solid var(--card)}.d2 .preset .dots i:first-child{margin-left:0}
+.d2 .vbox{background:var(--char2);border-radius:20px;padding:14px;border:1px solid #3a4046}
+.d2 .seg{display:inline-flex;background:#1b1e21;border-radius:999px;padding:4px}
+.d2 .seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#d6dbdf;font-weight:600;font-size:14px;cursor:pointer}
+.d2 .seg button[aria-pressed=true]{background:var(--yel);color:#1c1f22}
+.d2 .ghost{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #4a5157;background:transparent;color:#eef0f1;font-weight:600;font-size:14px;cursor:pointer}
+.d2 .ghost:hover{border-color:#eef0f1}
+.d2 .ghost:disabled{opacity:.45;cursor:default}
+.d2 .vnote{font-size:13px;color:#9aa2a8;margin-top:10px}
+.d2 .vbox .sw button{border-color:rgba(255,255,255,.18)}
+.d2 .vbox select{min-height:44px;border-radius:10px;border:1px solid #4a5157;background:#1b1e21;color:#eef0f1;padding:0 12px;font-size:16px}
+.d2 .flabel{font-size:14px;font-weight:600;color:#c4cacf;margin:4px 0 8px}
+.d2 .d2btn.g{background:var(--green);color:#fff;box-shadow:0 8px 20px -10px rgba(29,79,69,.7)}.d2 .d2btn.g:hover{background:var(--green2)}
+.d2 .d2btn.g svg{transition:transform .2s}.d2 .d2btn.g:hover svg{transform:translateX(3px)}
+.d2 .drop{display:flex;align-items:center;gap:14px;padding:16px;border:2px dashed var(--line);border-radius:14px;cursor:pointer;background:var(--bg);transition:border-color .2s,background .2s}
+.d2 .drop:hover,.d2 .drop.over{border-color:var(--green);background:color-mix(in srgb,var(--green) 6%,var(--bg))}
+.d2 .drop input{position:absolute;width:1px;height:1px;opacity:0}
+.d2 .drop svg{flex:none;width:42px;height:42px;padding:9px;border-radius:12px;background:var(--green);color:#fff}
+.d2 .drop b{display:block}.d2 .drop small{display:block;color:var(--muted);font-size:14px}
+.d2 .drop:focus-within{outline:3px solid var(--yel);outline-offset:3px}
+.d2 .d2btn{min-height:52px;font-size:17px}.d2 .d2btn.s{min-height:48px;font-size:16px}
+@media (max-width:640px){.d2 .top .d2btn svg{display:none}}
+.d2 .mbar .d2btn{flex:1}
+@media (prefers-reduced-motion:reduce){.d2 .d2btn:hover{transform:none}}
+@media (max-width:640px){.d2 .top .d2btn{margin-left:auto}
+}
+.d2 .dlooks{display:flex;align-items:center;gap:12px;margin-top:22px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.d2 .dlooks>span{flex:none;font-weight:700;font-size:14px;color:#c4cacf}
+.d2 #dLooks{display:flex;gap:8px}
+.d2 #dLooks button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 6px;border-radius:999px;border:1.5px solid #4a5157;background:transparent;color:#eef0f1;font-weight:600;font-size:14px;cursor:pointer}
+.d2 #dLooks button:hover{border-color:var(--yel)}
+.d2 #dLooks .dots{display:flex}.d2 #dLooks .dots i{width:22px;height:22px;border-radius:50%;margin-left:-7px;border:2px solid var(--char);background-size:cover;background-position:center}.d2 #dLooks .dots i:first-child{margin-left:0}
+.d2 .dgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;margin-top:16px;align-items:start}
+.d2 .dstage{position:relative;border-radius:18px;overflow:hidden;background:#15181a;aspect-ratio:16/11;border:1px solid #3a4046}
+.d2 .dstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.d2 .dstage.no3d::after{content:"The 3D room needs a browser with WebGL.";position:absolute;inset:0;display:grid;place-items:center;color:#c4cacf}
+.d2 .dseltag{position:absolute;left:12px;top:12px;background:var(--yel);color:#1c1f22;font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;pointer-events:none}
+.d2 .dseltag.pop{animation:dpop .5s ease}@keyframes dpop{40%{transform:scale(1.12)}}
+.d2 .dhint{position:absolute;left:12px;bottom:12px;background:rgba(20,22,24,.72);color:#fff;font-size:13px;font-weight:600;padding:6px 10px;border-radius:999px;pointer-events:none}
+.d2 .dview{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.d2 .dview button{width:40px;height:40px;border-radius:12px;border:0;background:rgba(20,22,24,.78);color:#fff;font-size:18px;cursor:pointer}
+.d2 .dview button:hover{background:var(--yel);color:#1c1f22}
+.d2 .dbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:12px}
+.d2 .dchk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#d6dbdf}.d2 .dchk input{width:20px;height:20px;accent-color:var(--yel)}
+.d2 .dparts{display:flex;flex-wrap:wrap;gap:8px}.d2 .dcat .dhead{margin-top:4px;padding-top:12px;border-top:1px solid #3a4046}
+.d2 .dparts button{min-height:42px;padding:0 14px;border-radius:999px;border:1.5px solid #4a5157;background:transparent;color:#eef0f1;font-weight:600;font-size:15px;cursor:pointer}
+.d2 .dparts button:hover{border-color:#eef0f1}
+.d2 .dparts button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#1c1f22}
+.d2 .dleft{position:sticky;top:86px;z-index:4}.d2 .dcat{padding:18px}
+.d2 .dhead .seg[hidden]{display:none}.d2 .dhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.d2 .dhead h3{font-size:22px;margin:0}
+.d2 .dtabs{display:flex;gap:6px;border-bottom:1px solid #3a4046;margin-bottom:14px}
+.d2 .dtabs button{min-height:42px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:transparent;color:#c4cacf;font-weight:700;font-size:15px;cursor:pointer}
+.d2 .dtabs button[aria-selected=true]{color:#fff;border-bottom-color:var(--yel)}
+.d2 .ditems{max-height:430px;overflow:auto;padding:2px;scrollbar-width:thin}
+.d2 .dsw{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.d2 .dsw button{aspect-ratio:1;border-radius:12px;border:1px solid rgba(255,255,255,.18);cursor:pointer;position:relative}
+.d2 .dsw button[aria-pressed=true]{outline:3px solid var(--yel);outline-offset:2px}
+.d2 .dsw button[aria-pressed=true]::after{content:"";position:absolute;inset:35%;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #1c1f22}
+.d2 .dtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.d2 .dtile{display:grid;gap:2px;padding:6px;border-radius:12px;border:2px solid transparent;background:#1b1e21;color:#eef0f1;text-align:left;cursor:pointer;font:inherit}
+.d2 .dtile img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;margin-bottom:4px}
+.d2 .dtile b{font-size:13px;line-height:1.25}.d2 .dtile small{font-size:12px;color:#9aa2a8;line-height:1.3}
+.d2 .dtile:hover{border-color:#5a6167}.d2 .dtile[aria-pressed=true]{border-color:var(--yel)}
+.d2 .dnow{margin-top:14px;font-size:15px;color:#d6dbdf;background:#1b1e21;border-radius:12px;padding:10px 12px}.d2 .dnow b{color:var(--yel)}
+.d2 .dsumbox{margin-top:20px;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:14px 24px;padding:18px}
+.d2 .dsum{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.d2 .dsum button{width:100%;display:grid;gap:1px;text-align:left;background:#1b1e21;border:1px solid transparent;border-radius:10px;padding:8px 10px;color:#eef0f1;cursor:pointer;font:inherit}
+.d2 .dsum button:hover{border-color:var(--yel)}.d2 .dsum span{font-size:12px;color:#9aa2a8;font-weight:600}.d2 .dsum b{font-size:14px;font-weight:600}
+.d2 .dacts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+.d2 .fhelp{display:block;font-style:normal;font-weight:400;font-size:13px;color:#9aa2a8}
+@media (max-width:900px){.d2 .dgrid,.d2 .dsumbox{grid-template-columns:minmax(0,1fr)}.d2 .dleft{top:78px;background:var(--char);padding:6px 0 4px;margin:0 -2px}.d2 .ditems{max-height:none}.d2 .dbar{margin-top:6px}}
+@media (max-width:640px){.d2 .dstage{aspect-ratio:4/3}.d2 .dview button{width:34px;height:34px;font-size:16px}.d2 .dbar .seg button{min-height:32px}.d2 .dparts button{min-height:38px;font-size:14px;padding:0 12px}.d2 .dsum{grid-template-columns:minmax(0,1fr)}.d2 .dhint{display:none}.d2 .dtiles{grid-template-columns:repeat(2,minmax(0,1fr))}.d2 .dacts .d2btn{width:100%}}
+
+.d2 .drooms{display:grid;gap:8px;margin-top:22px}.d2 .drooms>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.d2 .drooms b{font-size:13px;color:#aeb6bc;min-width:92px}
+.d2 .drooms button{min-height:38px;padding:0 13px;border-radius:999px;border:1.5px solid #4a5157;background:#1b1e21;color:#eef0f1;font-weight:600;font-size:14px;cursor:pointer}
+.d2 .drooms button:hover{border-color:#eef0f1}.d2 .drooms button[aria-pressed=true]{background:#eef0f1;color:#1c1f22;border-color:#eef0f1}
+.d2 .dall{margin-left:6px;flex:none}
+.d2 .dcathead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}.d2 .dcathead h3{font-size:24px;color:var(--yel)}
+.d2 .dsub{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8f989e;margin:10px 0 6px}
+.d2 .dparts button.off{opacity:.5;text-decoration:line-through}
+.d2 .dgrp{font-size:12px;font-weight:700;color:#9aa2a8;margin:12px 0 6px}.d2 .dgrp:first-child{margin-top:0}
+.d2 .dtxt{min-height:70px;align-content:center;background:#20262a}.d2 .doff{border-style:dashed;border-color:#5a6167}
+.d2 .dexit{display:none;position:absolute;top:12px;right:12px;z-index:3;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--yel);color:#1c1f22;font-weight:800;cursor:pointer}
+.d2 .dfade{position:absolute;inset:0;background:#15181a;opacity:0;pointer-events:none;transition:opacity .18s}.d2 .dfade.on{opacity:1}
+.d2 .dstage.dfull{position:fixed;inset:0;z-index:300;border-radius:0;aspect-ratio:auto;border:0}.d2 .dstage.dfull .dexit{display:block}.d2 .dstage.dfull .dhint{content:"";}.d2 .dstage.dfull .dview{bottom:16px;right:16px}
+body.dlock{overflow:hidden}
+.d2 #dDoor{min-height:40px}
+@media (max-width:640px){.d2 .drooms b{min-width:0;width:100%}.d2 .drooms button{min-height:34px;font-size:13px;padding:0 10px}.d2 .dbar{flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:2px;scrollbar-width:none}.d2 .dbar>*{flex:none}.d2 .dbar .d2btn,.d2 .dbar .ghost,.d2 .dbar .seg button{min-height:34px;font-size:13px;padding:0 11px}.d2 .dchk{font-size:13px}}/* narrow phones: the finish tabs (up to 5 for floors) scroll sideways instead of widening the page */
+.d2 .dtabs{overflow-x:auto;scrollbar-width:none}.d2 .dtabs button{flex:none}
+/* The per-room list of choices was removed: the chips above already pick every part and "Now:" shows its finish.
+   What stays is the room name, one line on what we send, and the actions. */
+.d2 .dsumbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
+.d2 .dsumbox>div:first-child{flex:1 1 320px}
+.d2 .dacts{grid-column:auto}
