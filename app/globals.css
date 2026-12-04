@@ -606,3 +606,6 @@
    The header keeps its size so its buttons never run off narrow screens. */
 html.bigtext main,
 html.bigtext footer { zoom: 1.14; }
+
+/* The header row holds seven links, A+, the phone number and the estimate button: on wide screens it gets more room than the page column. */
+@media (min-width: 1440px) { .wrap.header-wrap { width: min(100% - 80px, 1400px); } }

@@ -15,7 +15,7 @@ const links = [
   { href: "/#services", label: "Services" },
   { href: "/#process", label: "How it works" },
   { href: "/see-your-room", label: "See your room" },
-  { href: "/design-your-room", label: "Design a room", phoneMenuOnly: true },
+  { href: "/design-your-room", label: "3D Room" },
   { href: "/studio", label: "3D studio" },
 ] as const
 
@@ -41,17 +41,17 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b-2 border-ink bg-card [@media(max-height:560px)]:relative">
-      <div className="wrap flex min-h-[76px] items-center gap-3 py-2 md:gap-4 lg:gap-2 xl:gap-3">
+      <div className="wrap flex min-h-[76px] items-center gap-3 py-2 md:gap-4 lg:gap-2 xl:gap-3 header-wrap">
         <Link href="/" className="flex shrink-0 items-center gap-3 no-underline" aria-label="UZCASA Painting & Maintenance, home">
           <Image src="/brand/logo-round-sm.png" alt="" width={48} height={48} className="size-11 rounded-full sm:size-12" loading="eager" />
-          <span className="leading-none">
+          <span className="leading-none lg:max-xl:sr-only">
             <span className="expanded block text-[18px] tracking-[0.16em] text-ink sm:text-[19px] sm:tracking-[0.2em]" translate="no">UZCASA</span>
             <span className="label-text mt-1 hidden text-[11px] min-[400px]:block md:hidden xl:block">Painting &amp; Maintenance</span>
           </span>
         </Link>
 
         <nav aria-label="Main" className="ml-auto hidden items-center gap-0.5 lg:flex xl:gap-1">
-          {links.filter((l) => !("phoneMenuOnly" in l)).map((l) => (
+          {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
@@ -69,7 +69,7 @@ export function SiteHeader() {
           className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-[18px] font-extrabold text-ink no-underline hover:bg-paper sm:flex"
         >
           <Icon name="phone" className="size-5" />
-          <span className="tabular sr-only min-[1360px]:not-sr-only">{business.phoneDisplay}</span>
+          <span className="tabular sr-only min-[1440px]:not-sr-only">{business.phoneDisplay}</span>
         </a>
         <QuoteLink className="btn btn-primary btn-sm hidden shrink-0 md:inline-flex">
           Free estimate
