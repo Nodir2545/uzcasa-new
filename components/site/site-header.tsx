@@ -7,6 +7,7 @@ import { useEffect, useId, useRef, useState } from "react"
 
 import { Icon } from "@/components/site/icons"
 import { QuoteLink } from "@/components/site/quote-link"
+import { TextSizeToggle } from "@/components/site/text-size-toggle"
 import { business } from "@/lib/content"
 
 const links = [
@@ -14,6 +15,7 @@ const links = [
   { href: "/#services", label: "Services" },
   { href: "/#process", label: "How it works" },
   { href: "/see-your-room", label: "See your room" },
+  { href: "/design-your-room", label: "Design a room", phoneMenuOnly: true },
   { href: "/studio", label: "3D studio" },
 ] as const
 
@@ -39,7 +41,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b-2 border-ink bg-card [@media(max-height:560px)]:relative">
-      <div className="wrap flex min-h-[76px] items-center gap-3 py-2 md:gap-4">
+      <div className="wrap flex min-h-[76px] items-center gap-3 py-2 md:gap-4 lg:gap-2 xl:gap-3">
         <Link href="/" className="flex shrink-0 items-center gap-3 no-underline" aria-label="UZCASA Painting & Maintenance, home">
           <Image src="/brand/logo-round-sm.png" alt="" width={48} height={48} className="size-11 rounded-full sm:size-12" loading="eager" />
           <span className="leading-none">
@@ -49,11 +51,11 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Main" className="ml-auto hidden items-center gap-0.5 lg:flex xl:gap-1">
-          {links.map((l) => (
+          {links.filter((l) => !("phoneMenuOnly" in l)).map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-2 text-[16px] font-semibold text-ink no-underline hover:bg-paper aria-[current=page]:underline xl:px-3 xl:text-[17px] `}
+              className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-2 text-[16px] font-semibold text-ink no-underline hover:bg-paper aria-[current=page]:underline xl:px-2 xl:text-[17px] `}
               aria-current={pathname === l.href ? "page" : undefined}
             >
               {l.label}
@@ -61,12 +63,13 @@ export function SiteHeader() {
           ))}
         </nav>
 
+        <TextSizeToggle className="ml-auto hidden sm:inline-flex lg:ml-1" />
         <a
           href={business.phoneHref}
-          className="ml-auto hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-[18px] font-extrabold text-ink no-underline hover:bg-paper sm:flex lg:ml-1 xl:ml-2"
+          className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-[18px] font-extrabold text-ink no-underline hover:bg-paper sm:flex"
         >
           <Icon name="phone" className="size-5" />
-          <span className="tabular lg:sr-only xl:not-sr-only">{business.phoneDisplay}</span>
+          <span className="tabular sr-only min-[1360px]:not-sr-only">{business.phoneDisplay}</span>
         </a>
         <QuoteLink className="btn btn-primary btn-sm hidden shrink-0 md:inline-flex">
           Free estimate
@@ -110,6 +113,7 @@ export function SiteHeader() {
               Call {business.phoneDisplay}
             </a>
             <QuoteLink className="btn btn-primary" onNavigate={() => setOpen(false)}>Get a free estimate</QuoteLink>
+            <TextSizeToggle wide className="sm:hidden" />
           </div>
         </nav>
       </div>

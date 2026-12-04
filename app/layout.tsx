@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/site/site-footer"
 import { SiteHeader } from "@/components/site/site-header"
 import { SEO_DESCRIPTION, SEO_TITLE, SITE_NAME, housePainterJsonLd, siteOrigin, socialImage } from "@/lib/seo"
 import { serializeJsonLd } from "@/lib/structured-data"
+import { textSizeScript } from "@/lib/text-size"
 
 import "./globals.css"
 import "./motion-feedback.css"
@@ -58,7 +59,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${archivo.variable} ${figtree.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${archivo.variable} ${figtree.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: textSizeScript }} />
+      </head>
       <body>
         <a
           href="#main"

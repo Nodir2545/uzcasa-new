@@ -231,7 +231,7 @@ export function QuoteTicket({ source = "home-quote" }: { source?: string }) {
                 <div className="flex items-center gap-4 rounded-md border-2 border-ink bg-paper p-3">
                   <Image src={design.dataUrl} alt="" width={96} height={72} unoptimized className="h-[72px] w-24 rounded object-cover" />
                   <div className="min-w-0 flex-1">
-                    <p className="label-text !text-ink">Attached AI preview</p>
+                    <p className="label-text !text-ink">{prefill.source === "designer" ? "Attached 3D design" : "Attached AI preview"}</p>
                     <p className="truncate text-[16px]">{design.label}</p>
                   </div>
                   <button type="button" className="btn btn-secondary btn-sm" onClick={() => setDesign(null)} aria-label="Remove the attached preview">Remove</button>

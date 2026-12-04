@@ -601,3 +601,8 @@
 }
 .studio-canvas-wrap canvas:focus-visible { outline: 3px solid var(--color-forest); outline-offset: -4px; box-shadow: none; }
 @media (min-width: 64rem) { .studio-mini-plan { width: 170px; } .studio-mini-plan text { font-size: 19px; } .studio-route-pill { bottom: 12px; } }
+
+/* "A+" larger text (components/site/text-size-toggle.tsx): the page content grows by the same step as on the first site.
+   The header keeps its size so its buttons never run off narrow screens. */
+html.bigtext main,
+html.bigtext footer { zoom: 1.14; }
