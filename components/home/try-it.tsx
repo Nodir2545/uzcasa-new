@@ -53,7 +53,7 @@ export function TryIt() {
             <div className="flex flex-1 flex-col gap-3 p-6">
               <h3 className="display text-[34px] text-ink group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">Repaint a Watertown colonial</h3>
               <p className="text-[18px] text-muted">Turn a 3D two-story house and try colors on the siding, trim, door and every room inside.</p>
-              <span className="btn btn-secondary mt-auto self-start">Open the 3D studio</span>
+              <span className="btn btn-primary mt-auto self-start">Open the 3D studio</span>
             </div>
           </Link>
         </div>
