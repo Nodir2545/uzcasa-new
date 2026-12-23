@@ -5,7 +5,11 @@ import { sampleRoom } from '@/lib/visualizer/sample-room'
 import { verificationToken } from '@/lib/visualizer/verification'
 
 type Failure = Extract<VisualizeResult, { ok: false }>['code']
-export type Plan = { title: string; request: VisualizeRequest; sample: boolean }
+export type Plan = {
+  title: string; request: VisualizeRequest; sample: boolean
+  /** Everything the visitor asked for up to this design, oldest first. */
+  asked?: string[]
+}
 export type Card = Plan & {
   state: 'queued' | 'working' | 'done' | 'failed' | 'canceled'
   label?: string
@@ -50,7 +54,7 @@ export function usePreviews() {
     setSelected(null)
   }
 
-  async function generate(plans: Plan[], retryIndex?: number) {
+  async function generate(plans: Plan[], { retryIndex, append = false }: { retryIndex?: number; append?: boolean } = {}) {
     if (active.current || !plans.length) return
     const controller = new AbortController()
     const { signal } = controller
@@ -59,14 +63,18 @@ export function usePreviews() {
     setRunning(true)
     const update = (index: number, change: Partial<Card>) =>
       setCards(current => current.map((card, i) => i === index ? { ...card, ...change } : card))
-    if (retryIndex === undefined) {
+    // A follow-up change keeps the earlier designs next to the new one.
+    const first = append ? cards.length : 0
+    if (append) {
+      setCards(current => [...current, ...plans.map(plan => ({ ...plan, state: 'queued' as const }))])
+    } else if (retryIndex === undefined) {
       setSelected(null)
       setCards(plans.map(plan => ({ ...plan, state: 'queued' })))
     }
 
     let terminal: Failure | undefined
     for (const [offset, plan] of plans.entries()) {
-      const index = retryIndex ?? offset
+      const index = retryIndex ?? first + offset
       if (signal.aborted) return
       if (terminal) {
         update(index, { state: 'failed', failure: terminal })
@@ -107,7 +115,7 @@ export function usePreviews() {
         }
         if (signal.aborted) return
         update(index, { state: 'done', image, label })
-        setSelected(current => current === null || current === retryIndex ? index : current)
+        setSelected(current => current === null || append || current === retryIndex ? index : current)
       } catch {
         if (signal.aborted) return
         update(index, { state: 'failed', failure: plan.sample ? 'image' : 'busy' })

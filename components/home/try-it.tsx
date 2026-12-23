@@ -26,7 +26,7 @@ export function TryIt() {
             </div>
             <div className="flex flex-1 flex-col gap-3 p-6">
               <h3 className="display text-[34px] text-ink group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">See your own room finished</h3>
-              <p className="text-[18px] text-muted">Upload a room photo and try paint colors on it right away. When AI previews are switched on, see it repaired and repainted in about 20 to 40 seconds, always labeled as AI.</p>
+              <p className="text-[18px] text-muted">Upload a photo of a room that needs work and write how you want it to look. See it repaired and renovated your way, always labeled as an AI preview.</p>
               <span className="btn btn-primary mt-auto self-start">Upload a room photo</span>
             </div>
           </Link>

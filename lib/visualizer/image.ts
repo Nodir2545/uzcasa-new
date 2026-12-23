@@ -90,8 +90,14 @@ export async function quoteDesign(src: string, label: string, note: string): Pro
   return { label, dataUrl: await boundedJpeg(await stampedCanvas(src, note), 1_500_000) }
 }
 
-export function sendDesign(design: QuoteDesign) {
+export function sendDesign(design: QuoteDesign, message?: string) {
   const key = 'uzcasa:quote-design'
+  if (message) {
+    // Same prefill contract as the studio and the room designer.
+    const detail = { message, source: 'wishes' }
+    try { sessionStorage.setItem('uzcasa:quote-prefill', JSON.stringify(detail)) } catch { /* The mounted form receives the event. */ }
+    window.dispatchEvent(new CustomEvent('uzcasa:quote-prefill', { detail }))
+  }
   try { sessionStorage.setItem(key, JSON.stringify(design)) } catch { /* The mounted form also receives the event. */ }
   window.dispatchEvent(new CustomEvent(key, { detail: design }))
   const quote = document.getElementById('quote')

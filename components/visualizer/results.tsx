@@ -5,7 +5,7 @@ export const previewNote = 'AI preview - colors and details are approximate.'
 export const previewLabel = 'AI preview - not a real photo'
 const issues = {
   image: 'This preview couldn’t be opened. Try again or choose a different photo.',
-  rejected: "We couldn't make a faithful preview of this photo. Try a straighter, brighter photo, or send it to us.",
+  rejected: "We couldn't make a faithful preview of this photo. Try a straighter, brighter photo or simpler wishes, or send it to us.",
   'not-configured': 'Text us your photo.',
   limit: 'You’ve reached your preview limit. Our crew can help you choose a finish with your quote.',
   budget: 'We’ve used today’s preview budget. Text us your photo.',
