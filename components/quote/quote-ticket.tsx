@@ -64,6 +64,9 @@ export function QuoteTicket({ source = "home-quote" }: { source?: string }) {
     if (!message || !prefill.message) return
     if (!message.value || message.value === lastStudioPrefill.current) {
       message.value = prefill.message
+    } else if (prefill.source === "wishes") {
+      // Add the wishes under notes the homeowner already typed, once.
+      if (!message.value.includes(prefill.message)) message.value = (message.value.trimEnd() + "\n" + prefill.message).slice(0, message.maxLength > 0 ? message.maxLength : undefined)
     } else if (prefill.source === "studio") {
       // Keep the homeowner’s notes when they return with a revised design.
       const [summary, link] = prefill.message.split("\n")
@@ -231,7 +234,7 @@ export function QuoteTicket({ source = "home-quote" }: { source?: string }) {
                 <div className="flex items-center gap-4 rounded-md border-2 border-ink bg-paper p-3">
                   <Image src={design.dataUrl} alt="" width={96} height={72} unoptimized className="h-[72px] w-24 rounded object-cover" />
                   <div className="min-w-0 flex-1">
-                    <p className="label-text !text-ink">{prefill.source === "designer" ? "Attached 3D design" : "Attached AI preview"}</p>
+                    <p className="label-text !text-ink">{prefill.source === "designer" ? "Attached 3D design" : design.label.startsWith("Room photo") ? "Attached photo" : "Attached AI preview"}</p>
                     <p className="truncate text-[16px]">{design.label}</p>
                   </div>
                   <button type="button" className="btn btn-secondary btn-sm" onClick={() => setDesign(null)} aria-label="Remove the attached preview">Remove</button>

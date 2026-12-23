@@ -66,7 +66,8 @@ With Redis configured, one atomic operation claims the key, applies the rate lim
 
 ```ts
 // lib/client/visualize-client.ts (browser)
-export type EditMode = 'finish' | 'empty' | 'stage'
+export type EditMode = 'finish' | 'empty' | 'stage' | 'redesign'
+// redesign = renovate the photographed space to the visitor's own words in `wishes` (repairs and clean-up always included)
 // finish = repair + repaint (+ cleanup); empty = remove furniture; stage = furnish/restage (empties first when needed)
 export type RoomKind = 'room' | 'kitchen' | 'bathroom' | 'exterior'
 export type PaletteId = 'bright' | 'warm' | 'sage' | 'coastal' | 'contrast' | 'custom'
@@ -78,6 +79,7 @@ export type VisualizeRequest = {
   work?: Array<'repair' | 'paint' | 'clean' | 'cabinets'>
   cabinetHex?: string; cabinetName?: string
   stageStyle?: 'modern' | 'traditional' | 'family' | 'minimal'
+  wishes?: string                  // required for redesign, 3 to 600 characters, any language
   turnstileToken?: string
 }
 export type VisualizeStatus = { ready: boolean; remaining: number; limit: number; turnstileSiteKey?: string; error?: 'status-unavailable' }
@@ -87,6 +89,8 @@ export type VisualizeResult =
 export async function getVisualizeStatus(signal?: AbortSignal): Promise<VisualizeStatus>
 export async function requestVisualization(req: VisualizeRequest, signal?: AbortSignal): Promise<VisualizeResult>
 ```
+
+Previews need one AI key (`OPENAI_API_KEY`, or `GEMINI_API_KEY` when there is no OpenAI key) and Redis. `GET /api/visualize` lists what is still missing by setting name in `missing`. To change a finished design, send it back as `image` with new `wishes`. The signing secret is derived from the Redis token unless `UZCASA_SIGNING_SECRET` is set.
 
 One request = one finished image (the client asks again for another palette). `code: 'rejected'` means the judge gate failed after one retry: the UI shows the original photo with a plain message, never a bad edit. Every served image is labeled as an AI preview.
 

@@ -11,10 +11,11 @@ import QuickColorTest from './quick-color-test'
 import ExportActions from './export-actions'
 import { Compare, previewLabel, previewNote, Results } from './results'
 import { usePreviews, type Plan } from './use-previews'
+import { WishesField } from './wishes'
 import './visualizer.css'
 
 const rooms: Record<RoomKind, string> = { room: 'Room', kitchen: 'Kitchen', bathroom: 'Bathroom', exterior: 'Outside of the house' }
-const modes: Record<EditMode, string> = { finish: 'Finish it', empty: 'Empty the room', stage: 'Stage it' }
+const modes: Record<EditMode, string> = { redesign: 'Renovate it my way', finish: 'Repair and repaint', empty: 'Empty the room', stage: 'Add furniture' }
 const heading = 'display text-3xl text-ink'
 const note = 'text-base text-muted'
 
@@ -32,7 +33,9 @@ export default function Visualizer() {
   const [uploadError, setUploadError] = useState('')
   const [dragging, setDragging] = useState(false)
   const [room, setRoom] = useState<RoomKind>('room')
-  const [mode, setMode] = useState<EditMode>('finish')
+  const [mode, setMode] = useState<EditMode>('redesign')
+  const [wishes, setWishes] = useState('')
+  const [change, setChange] = useState('')
   const [picked, setPicked] = useState<PaletteId[]>(['bright'])
   const [custom, setCustom] = useState('#a9b49a')
   const [cabinets, setCabinets] = useState(false)
@@ -65,7 +68,8 @@ export default function Visualizer() {
   const painting = !!source?.ready && (view === 'paint' || (view === 'auto' && offline && !sample && !active))
   const canDesign = sample || status?.ready
   const mayRetry = !!status?.ready && status.remaining > 0
-  const selectedCount = mode === 'finish' ? picked.length : 1
+  const wished = wishes.trim().length >= 3
+  const selectedCount = mode === 'finish' ? picked.length : mode === 'redesign' ? Number(wished) : 1
   const overQuota = !sample && !!status?.ready && selectedCount > status.remaining
   const original = source?.image || example
 
@@ -104,6 +108,7 @@ export default function Visualizer() {
   function resetSource() {
     uploadId.current++
     previews.reset()
+    setChange('')
     setUploadError('')
     setView('auto')
     setPaintOpened(false)
@@ -115,6 +120,8 @@ export default function Visualizer() {
       setUploadError('Please choose a photo, such as a JPEG or PNG.')
       return
     }
+    // The sample only shows paint colors, so a real photo starts with the visitor's own wishes.
+    if (sample) setMode('redesign')
     resetSource()
     const id = uploadId.current
     let url: string | undefined
@@ -183,12 +190,21 @@ export default function Visualizer() {
         }
         return { request, title: palette === 'custom' ? 'My color · ' + colorName(custom) : palettes[palette].name, sample }
       })
+    } else if (mode === 'redesign') {
+      plans = [{ sample: false, title: 'Your renovation', asked: [wishes.trim()], request: { ...base, wishes: wishes.trim() } }]
     } else {
       plans = [{ sample: false, title: mode === 'stage' ? 'Staged · ' + style : 'Empty room',
         request: mode === 'stage' ? { ...base, stageStyle: style } : base }]
     }
     setView('photo')
     void previews.generate(plans)
+  }
+  function changeDesign() {
+    if (!active?.image || sample || change.trim().length < 3 || running || !mayRetry) return
+    const plan: Plan = { sample: false, title: 'Change ' + cards.length, asked: [...(active.asked ?? []), change.trim()], request: { image: active.image, room, mode: 'redesign', wishes: change.trim() } }
+    setChange('')
+    setView('photo')
+    void previews.generate([plan], { append: true })
   }
   function chooseCard(index: number) {
     previews.setSelected(index)
@@ -204,8 +220,8 @@ export default function Visualizer() {
   const activeMode = cards[inProgress]?.request.mode ?? mode
   const readyCount = cards.filter(card => card.state === 'done').length
   const progress = running
-    ? sample ? 'Drawing the sample design…' : (activeMode === 'finish' ? 'Repairing and painting' : activeMode === 'stage' ? 'Staging your room' : 'Removing furniture') +
-      '… usually 20–40 seconds per design. Design ' + (Math.max(0, inProgress) + 1) + ' of ' + cards.length + '.'
+    ? sample ? 'Drawing the sample design…' : (activeMode === 'redesign' ? 'Renovating your room the way you described' : activeMode === 'finish' ? 'Repairing and painting' : activeMode === 'stage' ? 'Staging your room' : 'Removing furniture') +
+      (activeMode === 'redesign' ? '… this can take a minute or two. Design ' : '… usually 20–40 seconds per design. Design ') + (Math.max(0, inProgress) + 1) + ' of ' + cards.length + '.'
     : source && !source.ready ? 'Preparing your photo…' : cards.length ? readyCount + (readyCount === 1 ? ' design ready.' : ' designs ready.') : ''
 
   return <section ref={tool} aria-label="Room visualizer" className="viz-tool grid min-h-[38rem] items-start gap-5 font-body text-ink lg:grid-cols-[minmax(19rem,1fr)_minmax(0,1.4fr)] lg:grid-rows-[auto_1fr]"
@@ -231,8 +247,8 @@ export default function Visualizer() {
         <button type="button" className="btn btn-secondary btn-sm mt-2" onClick={() => void previews.refreshStatus()}>Try again</button>
       </aside>}
       {status && !status.ready && <aside className="border-t-2 border-ink p-4 sm:px-6">
-        <h3 className={heading}>Text us your photo</h3>
-        <p className="mt-2 text-[17px] text-muted">AI previews are switched off right now. You can still try paint colors on your photo with the instant color test, or text the photo to the crew with your estimate request.</p>
+        <h3 className={heading}>Our crew will plan it with you</h3>
+        <p className="mt-2 text-[17px] text-muted">AI previews are resting right now. Add your photo, write what you want, and send both with a free quote request. You can also try paint colors on your photo with the instant color test.</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <a href={business.smsHref} className="btn btn-primary btn-sm">Text the crew</a>
           <a href={business.phoneHref} className="btn btn-secondary btn-sm">Call {business.phoneDisplay}</a>
@@ -260,17 +276,26 @@ export default function Visualizer() {
             {active?.image && source ? <>
               <p className={note}>{sample ? 'Drawn sample · colors are approximate.' : previewLabel}</p>
               <ExportActions key={active.image} getSource={() => active.image!}
+                message={active.asked && ('What I asked the AI preview for: ' + active.asked.join('. Then: ')).slice(0, 1800)}
                 label={active.label ?? 'Sample illustration · ' + active.title} note={sample ? 'Sample illustration · colors are approximate' : previewNote} />
+              {!sample && active.state === 'done' && status?.ready && <form className="mt-2 grid gap-2 rounded-md border-2 border-ink bg-paper p-4"
+                onSubmit={event => { event.preventDefault(); changeDesign() }}>
+                <label className="field"><span>Want something different? Tell the AI what to change</span>
+                  <input className="input" maxLength={300} value={change} disabled={running || !mayRetry} placeholder="Example: make the floor darker and add a big rug"
+                    onChange={event => setChange(event.target.value)} /></label>
+                <button type="submit" className="btn btn-primary btn-sm justify-self-start" disabled={running || !mayRetry || change.trim().length < 3}>Change this design</button>
+                {!mayRetry && <p className={note}>You have used your free previews. Send this design with your quote and we will plan the rest with you.</p>}
+              </form>}
             </> : <p className={note}>{!source ? 'Add your own photo or try a finish on this sample room.' :
-              active?.failure === 'rejected' ? "We couldn't make a faithful preview of this photo. Try a straighter, brighter photo, or send it to us." :
-              canDesign ? 'Choose a finish or try paint colors directly on this image.' : 'Try paint colors directly on this image.'}</p>}
+              active?.failure === 'rejected' ? "We couldn't make a faithful preview of this photo. Try a straighter, brighter photo or simpler wishes, or send it to us." :
+              canDesign ? 'Tell the AI what you want, or try paint colors directly on this image.' : 'Try paint colors directly on this image.'}</p>}
           </div>
         </div>
         {(painting || paintOpened) && source?.ready && <div hidden={!painting}><QuickColorTest key={source.image} src={source.image} sample={sample} getWorker={getWorker} /></div>}
         {cards.length > 0 && <section className="border-t-2 border-ink pt-4" aria-labelledby={fileId + '-results'}>
           <h3 id={fileId + '-results'} ref={resultsHeading} tabIndex={-1} className={heading}>Your {sample ? 'sample designs' : 'results'}</h3>
           <Results cards={cards} selected={painting ? null : selected} working={running} mayRetry={mayRetry}
-            choose={chooseCard} retry={index => { setView('photo'); void previews.generate([cards[index]], index) }} />
+            choose={chooseCard} retry={index => { setView('photo'); void previews.generate([cards[index]], { retryIndex: index }) }} />
         </section>}
       </div>
     </section>
@@ -282,19 +307,21 @@ export default function Visualizer() {
           <select id={fileId + '-room'} className="input" value={room} disabled={sample || running} onChange={e => {
             const kind = e.target.value as RoomKind
             setRoom(kind)
-            if (kind === 'exterior') { setMode('finish'); setCabinets(false) }
+            if (kind === 'exterior') { if (mode !== 'redesign') setMode('finish'); setCabinets(false) }
           }}>{Object.entries(rooms).map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select>
         </div>
       </section>
       <section className="tint-label border-2 border-ink">
-        <h2 className="tint-label__head">Step 3 · Choose what to see</h2>
+        <h2 className="tint-label__head">Step 3 · Tell the AI what you want</h2>
         <fieldset disabled={running} className="min-w-0 p-4 sm:p-6">
           <legend className="sr-only">Preview options</legend>
           {sample ? <p className={note}>Try a palette on the illustration.{status?.ready && ' Add your own photo for more options.'}</p> :
             <div className="flex flex-wrap gap-2" role="group" aria-label="Design mode">
-              {(Object.keys(modes) as EditMode[]).filter(id => room !== 'exterior' || id === 'finish').map(id =>
+              {(Object.keys(modes) as EditMode[]).filter(id => room !== 'exterior' || id === 'finish' || id === 'redesign').map(id =>
                 <button key={id} type="button" className="chip" aria-pressed={mode === id} onClick={() => setMode(id)}>{modes[id]}</button>)}
             </div>}
+          {mode === 'redesign' && <div className="mt-4"><WishesField id={fileId + '-wishes'} label="How should it look when it’s done?" room={room} value={wishes} change={setWishes}
+            hint="Write it your way, in any language. We repair damage and clean up in every design." /></div>}
           {mode === 'finish' && <div className="mt-4 grid gap-3">
             <p className={note}>{sample ? 'Choose up to three palettes.' : 'Repair, clean up and repaint. Choose up to three palettes.'}</p>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Finish palettes">
@@ -326,15 +353,29 @@ export default function Visualizer() {
           </div>}
           <div>
             <button type="button" className="btn btn-accent w-full" disabled={!source?.ready || running || selectedCount === 0 || overQuota}
-              onClick={generate}>{sample ? 'Show sample finishes' : 'Make my preview'}</button>
-            {!source && <p className={'mt-2 ' + note}>Add a photo to make your preview.</p>}
+              onClick={generate}>{sample ? 'Show sample finishes' : mode === 'redesign' ? 'Show my room renovated' : 'Make my preview'}</button>
+            {!source ? <p className={'mt-2 ' + note}>Add a photo to make your preview.</p>
+              : mode === 'redesign' && !wished && <p className={'mt-2 ' + note}>Write what you want, or tap an idea above.</p>}
           </div>
           <div ref={previews.challenge} className="empty:hidden" />
           {running && <button type="button" className="btn btn-secondary" onClick={previews.cancel}>Cancel previews</button>}
-          {!sample && <p className="text-sm text-muted">Your photo is sent to our AI provider (OpenAI) only to make your preview. We don&apos;t publish it.</p>}
+          {!sample && <p className="text-sm text-muted">Your photo is sent to our AI provider (OpenAI or Google) only to make your preview. We don&apos;t publish it.</p>}
         </div>
       </section>
     </div>}
+    {!canDesign && status && !status.ready && <section className="tint-label min-w-0 border-2 border-ink lg:col-start-1 lg:row-start-2">
+      <h2 className="tint-label__head">Step 2 · Tell us what you want</h2>
+      <div className="grid gap-4 p-4 sm:p-6">
+        <label className="field"><span>What’s in the photo?</span>
+          <select className="input" value={room} onChange={e => setRoom(e.target.value as RoomKind)}>
+            {Object.entries(rooms).map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></label>
+        <WishesField id={fileId + '-wishes'} label="How should it look when it’s done?" room={room} value={wishes} change={setWishes} />
+        {source?.kind === 'upload' && source.ready
+          ? <ExportActions key={source.image} photoOnly disabled={!wished} getSource={() => source.image} label={'Room photo from the customer · ' + rooms[room]}
+              note="Customer photo, before the work" message={'What I want: ' + wishes.trim()} />
+          : <p className={note}>Add a photo above to send it with your wishes.</p>}
+      </div>
+    </section>}
     <div role="status" aria-live="polite" aria-atomic="true" className="empty:hidden lg:col-start-2">{progress}</div>
   </section>
 }

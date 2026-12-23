@@ -1,4 +1,6 @@
-export type EditMode = 'finish' | 'empty' | 'stage'
+export type EditMode = 'finish' | 'empty' | 'stage' | 'redesign'
+/** Longest wish text a visitor can send with mode 'redesign'. */
+export const WISHES_MAX = 600
 export type RoomKind = 'room' | 'kitchen' | 'bathroom' | 'exterior'
 export type PaletteId = 'bright' | 'warm' | 'sage' | 'coastal' | 'contrast' | 'custom'
 export type VisualizeRequest = {
@@ -12,6 +14,8 @@ export type VisualizeRequest = {
   cabinetHex?: string
   cabinetName?: string
   stageStyle?: 'modern' | 'traditional' | 'family' | 'minimal'
+  /** Required for mode 'redesign': what the homeowner wants, in their own words and language. */
+  wishes?: string
   turnstileToken?: string
 }
 export type VisualizeStatus = { ready: boolean; remaining: number; limit: number; turnstileSiteKey?: string; error?: 'status-unavailable' }

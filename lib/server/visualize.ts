@@ -4,7 +4,7 @@ import { blend, changeMask } from './change-mask'
 import { clientIP, HttpError } from './http'
 import { register } from './register'
 import { hasRedis, memoryAllowed, withinRate } from './redis'
-import { digest, leadPattern, sign, verify } from './signing'
+import { digest, hasSigningSecret, leadPattern, sign, verify } from './signing'
 import { limits, QuotaDenied, release, reserve } from './visualize-quota'
 import {
   colors,
@@ -14,21 +14,28 @@ import {
   finishPrompt,
   furnishedQuestion,
   keptQuestion,
+  redesignPrompt,
+  redesignQuestions,
   stagePrompt,
   styleBrief,
 } from './visualize-prompts'
-import { edit, judge, JudgeError, ProviderError } from './visualize-provider'
+import { edit, judge, JudgeError, provider, ProviderError } from './visualize-provider'
 import { jpegUrl } from './visualize-image'
 
-export function configured() {
+/** What the owner still has to set up in Vercel, by setting name only (never a value). */
+export function missingSettings() {
   const dev = ['test', 'development'].includes(process.env.NODE_ENV || '')
-  return Boolean(
-    process.env.OPENAI_API_KEY &&
-    (hasRedis() || memoryAllowed()) &&
-    (dev || process.env.UZCASA_SIGNING_SECRET) &&
-    (!process.env.TURNSTILE_SECRET_KEY || process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY),
-  )
+  const redis = hasRedis() || memoryAllowed()
+  return [
+    !provider() && 'OPENAI_API_KEY or GEMINI_API_KEY',
+    !redis && 'Upstash Redis (KV_REST_API_URL and KV_REST_API_TOKEN)',
+    redis && !dev && !hasSigningSecret() && 'UZCASA_SIGNING_SECRET',
+    process.env.TURNSTILE_SECRET_KEY &&
+      !process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY &&
+      'NEXT_PUBLIC_TURNSTILE_SITE_KEY',
+  ].filter((name): name is string => Boolean(name))
 }
+export const configured = () => missingSettings().length === 0
 export function identity(request: Request) {
   const value = /(?:^|;\s*)uz_dev=([^;]*)/.exec(request.headers.get('cookie') || '')?.[1] || ''
   const [id, ...parts] = value.split('.')
@@ -51,15 +58,17 @@ export function identity(request: Request) {
 }
 export async function status(request: Request) {
   const limit = limits()[0]
+  const missing = missingSettings()
   const result = {
-    ready: configured(),
+    ready: !missing.length,
     limit,
     remaining: 0,
+    ...(missing.length && { missing }),
     ...(process.env.TURNSTILE_SECRET_KEY && { turnstileSiteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY }),
   }
   let headers = new Headers({ 'cache-control': 'private, no-store', vary: 'Cookie' })
   try {
-    if (!result.ready && !process.env.UZCASA_SIGNING_SECRET && process.env.NODE_ENV === 'production')
+    if (!result.ready && !hasSigningSecret() && process.env.NODE_ENV === 'production')
       return Response.json(result, { headers })
     const dev = identity(request)
     headers = dev.headers
@@ -93,6 +102,7 @@ async function verifyTurnstile(request: Request, token?: string) {
     throw new HttpError(403, 'Verification expired. Please verify again.')
 }
 function questionsFor(mode: EditMode, req: VisualizeRequest): Record<string, string> {
+  if (mode === 'redesign') return redesignQuestions(req)
   if (mode === 'empty') return { kept: keptQuestion, empty: emptyQuestion }
   if (mode === 'stage')
     return {
@@ -111,6 +121,8 @@ function questionsFor(mode: EditMode, req: VisualizeRequest): Record<string, str
   }
 }
 function accepted(mode: EditMode, changed: number, p: Record<string, number>) {
+  if (mode === 'redesign')
+    return p.kept >= 0.6 && p.wished >= 0.5 && p.finished >= 0.5 && p.unsuitable < 0.3
   if (mode === 'stage') return p.kept >= 0.6 && p.fits >= 0.5 && p.corridor < 0.5
   return p.kept >= 0.7 && (mode === 'empty' ? changed <= 0.65 : changed <= 0.9 && p.painted >= 0.5)
 }
@@ -131,7 +143,7 @@ export async function generate(
   }
   try {
     let furnished: number | undefined
-    if (req.mode !== 'finish') {
+    if (req.mode === 'empty' || req.mode === 'stage') {
       const available = await reserve(device, ip, 0)
       if (!available.remaining) throw new QuotaDenied(available.dailyRemaining === 0)
       for (let attempt = 0; attempt < 2; attempt++) {
@@ -148,7 +160,14 @@ export async function generate(
     const strikeFirst = req.mode === 'stage' && furnished! >= 0.5
     if (!skip) await claim(strikeFirst ? 2 : 1)
     async function pass(mode: EditMode, source: Buffer, noEdit = false) {
-      const prompt = mode === 'empty' ? emptyPrompt : mode === 'finish' ? finishPrompt(req) : stagePrompt(req)
+      const prompt =
+        mode === 'empty'
+          ? emptyPrompt
+          : mode === 'finish'
+            ? finishPrompt(req)
+            : mode === 'redesign'
+              ? redesignPrompt(req)
+              : stagePrompt(req)
       for (let attempt = 0; attempt < 2; attempt++) {
         if (attempt && !noEdit) await claim(1)
         let image = source,
@@ -156,7 +175,8 @@ export async function generate(
         if (!noEdit) {
           const result = await edit(source, mode, prompt, deadline)
           const aligned = await register(source, result)
-          if (mode === 'stage') {
+          // A redesign may change every surface, so nothing is blended back from the photo.
+          if (mode === 'stage' || mode === 'redesign') {
             image = aligned.image
             changedShare = (await changeMask(original, image)).changedShare
           } else {
@@ -180,7 +200,9 @@ export async function generate(
     const strike = strikeFirst ? await pass('empty', original) : undefined
     const final = await pass(req.mode, strike?.image || original, skip)
     const description =
-      req.mode === 'stage'
+      req.mode === 'redesign'
+        ? 'renovated to your wishes'
+        : req.mode === 'stage'
         ? (req.stageStyle || 'modern') + ' staging'
         : req.mode === 'empty'
           ? skip

@@ -1,5 +1,5 @@
 import sharp from 'sharp'
-import type { VisualizeRequest } from '../client/visualize-client'
+import { WISHES_MAX, type VisualizeRequest } from '../client/visualize-client'
 import { decodeImage, HttpError } from './http'
 
 export async function validateImageRequest(body: Record<string, unknown>) {
@@ -7,7 +7,7 @@ export async function validateImageRequest(body: Record<string, unknown>) {
     throw new HttpError(400, 'Please check the photo and preview settings.')
   }
   const enums = {
-    mode: ['finish', 'empty', 'stage'],
+    mode: ['finish', 'empty', 'stage', 'redesign'],
     room: ['room', 'kitchen', 'bathroom', 'exterior'],
     palette: ['bright', 'warm', 'sage', 'coastal', 'contrast', 'custom'],
     stageStyle: ['modern', 'traditional', 'family', 'minimal'],
@@ -20,6 +20,7 @@ export async function validateImageRequest(body: Record<string, unknown>) {
     'work',
     'cabinetHex',
     'cabinetName',
+    'wishes',
     'turnstileToken',
   ]
   if (Object.keys(body).some((key) => !keys.includes(key))) invalid()
@@ -48,6 +49,12 @@ export async function validateImageRequest(body: Record<string, unknown>) {
       body.work.some((w) => !['repair', 'paint', 'clean', 'cabinets'].includes(w)))
   )
     invalid()
+  if (body.wishes !== undefined || body.mode === 'redesign') {
+    if (typeof body.wishes !== 'string' || body.wishes.length > WISHES_MAX) invalid()
+    // One plain line without control characters or the marks that fence the wishes in the prompt.
+    body.wishes = (body.wishes as string).replace(/[\p{C}\s<>"]+/gu, ' ').trim()
+    if (body.mode === 'redesign' && (body.wishes as string).length < 3) invalid()
+  }
   if (
     body.turnstileToken !== undefined &&
     (typeof body.turnstileToken !== 'string' || body.turnstileToken.length > 2048)
