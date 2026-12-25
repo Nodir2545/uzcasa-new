@@ -79,10 +79,10 @@ export function HeroQuickForm() {
   }
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate method="post" action="/api/quote" className="border-t-4 border-double border-ink px-5 pb-6 pt-5 sm:px-7">
+    <form ref={formRef} onSubmit={onSubmit} noValidate method="post" action="/api/quote" className="border-t-4 border-double border-ink px-5 pb-6 pt-5 sm:px-7 lg:px-6 lg:pb-5 lg:pt-4">
       <p className="label-text !text-ink">Start your free estimate</p>
       <fieldset disabled={state.kind === "sending"} className="contents">
-      <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-[1fr_1fr_1.1fr]">
+      <div className="mt-3 grid items-start gap-3 md:grid-cols-2">
         <label className="field">
           <span>Your name</span>
           <input name="name" className="input" autoComplete="name" maxLength={caps.name} required aria-invalid={!!errors.name} aria-describedby={errors.name ? `${id}-name` : undefined} />
@@ -93,7 +93,7 @@ export function HeroQuickForm() {
           <input name="phone" type="tel" inputMode="tel" className="input tabular" autoComplete="tel" maxLength={caps.phone} placeholder="(617) 555-0123…" required aria-invalid={!!errors.phone} aria-describedby={errors.phone ? `${id}-phone` : undefined} />
           {errors.phone && <span id={`${id}-phone`} className="field-error">{errors.phone}</span>}
         </label>
-        <label className="field md:col-span-2 xl:col-span-1">
+        <label className="field md:col-span-2">
           <span>What needs doing?</span>
           <select name="service" className="input" defaultValue="">
             <option value="">Choose one…</option>
@@ -106,7 +106,7 @@ export function HeroQuickForm() {
       </div>
       <input type="hidden" name="source" value="home-hero-label" />
       <input type="text" name="uz_check" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
-      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center lg:flex-col lg:items-stretch lg:gap-2">
         <button type="submit" className="btn btn-primary" disabled={state.kind === "sending"}>
           {state.kind === "sending" ? "Sending…" : "Get a free estimate"}
         </button>

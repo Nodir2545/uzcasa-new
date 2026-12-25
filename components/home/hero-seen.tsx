@@ -9,9 +9,9 @@ export function HeroSeen() {
     const mark = () => {
       if (live) document.documentElement.dataset.heroSeen = ""
     }
-    // the roller stroke is the last part of the entrance to finish (80ms + 1100ms); a slow
-    // hydration can arrive after it has already finished, so ask the animation, not the event
-    const roll = document.querySelector(".hero-stroke")?.getAnimations()[0]
+    // the card landing is the whole entrance; a slow hydration can arrive after it has already
+    // finished, so ask the animation, not the event
+    const roll = document.querySelector(".hero-card")?.getAnimations()[0]
     if (!roll || roll.playState === "finished") mark()
     else roll.finished.then(mark).catch(() => {})
     return () => {

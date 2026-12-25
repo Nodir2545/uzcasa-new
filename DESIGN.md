@@ -167,7 +167,7 @@ components:
 
 The site is the paint counter's custom-mix label system. Every job is spelled out like a gallon tinted to order: exact, itemised and labeled. Wet paint fields own whole regions of the page (uniform yellow for the crew, the estimate request and the inner page heads; forest for the tools band and footer), and the content rides on bright label stock printed in thermal black: a black header band in expanded caps and 2px printed rules between formula rows.
 
-The home hero is the one region that is not a paint field: one real job, one label. A real UZCASA exterior repaint is the one full-bleed photograph on the site, shown bright and as shot, with no scrim and no filter, and a single tint label sits low on its left carrying the literal headline and the working estimate form. On phones and tablets the photo stacks above the label and the label overlaps its lower edge. Yellow reaches the hero only as the roller stroke along its bottom edge, not as a field.
+The home hero is the one region that is not a paint field: a photoreal house that is repainted as the visitor scrolls, with a single tint label low on its left carrying the literal headline and the working estimate form. The scene is labeled as an illustration. Yellow reaches the hero only as the roller stroke along its bottom edge, which is the progress of the job.
 
 The density is that of a well-filled counter label: generous 18px+ body type for older readers, large controls, one monumental condensed display voice, and small expanded caps only where a printed label would carry them (label headers, row keys, pin tags, footer column heads). The paint metaphor lives in the chrome and the label headers; headings and step names stay literal ("Painting & repairs in Greater Boston", "Free written estimate").
 
@@ -178,7 +178,7 @@ The world refuses the local-contractor template (split hero photo, three icon ca
 - Label-stock cards with a thermal-ink header band and ruled formula rows.
 - Archivo condensed heavy as the only display voice; Archivo expanded caps as the printed-label voice; Figtree for everything read.
 - Paint-counter artifacts per section: tint label, job ticket, chip strip, drawdown card, order ticket.
-- A photographic hero: one real job shown as shot, with one tint label carrying the headline and the estimate form.
+- A photoreal hero scene repainted by scrolling, labeled as an illustration, with one tint label carrying the headline and the estimate form.
 - One signature motion: the roller pass, a hard-edged clip-path reveal that rolls left to right, or the way the visitor moved when switching jobs.
 
 ## Colors
@@ -246,7 +246,7 @@ Chip strip and drawdown ramps are local tints of forest, set inline in their com
 
 A single centered container (`min(100% - 40px, 1240px)` on phones, `min(100% - 80px, 1240px)` from 768px) inside full-bleed fields. Sections breathe at 80px vertical on phones and 112px from 768px.
 
-The hero is layered, not split. From 1024px it is a flex column aligned to the bottom, at least `clamp(600px, calc(100svh - 78px), 940px)` tall: the photo fills it (`object-position: 50% 42%`), the pin tag sits 24px from the top, right-aligned to the 1240px container (z 1), the tint label sits low on the left of the container (z 2, max 600px) with 72px above and 64px below it, and the roller stroke runs along the bottom (z 5). Below 1024px the photo stacks above the label on a primer ground and the label runs the full container width: phones get a `clamp(170px, 44vw, 300px)` strip that the label overlaps by 40px (44px below it); from 640px the 16:9 photo shows whole at `min(56.25vw, 576px)` and the label overlaps it by 64px (60px below it).
+The hero is layered, not split: see *Hero: The House Repainted by the Scroll*.
 
 Two-column splits are asymmetric and content-led: process copy to drawdown at 0.8:1.4 with a sticky left column, job photo to ticket on Our Work. Everything collapses to one column below 1024px. The chip strip runs 1, 2 then 3 columns, hiding each shade's "included" list behind a disclosure on phones.
 
@@ -310,8 +310,13 @@ The label-stock card every section's content rides on.
 ### Navigation
 Label-stock strip, 76px, 2px ink bottom rule. Logo plus "UZCASA" in expanded caps at 18–19px tracked 0.16–0.2em, with the 11px lockup subtitle where it fits. Links are Figtree 600 at 16px, primer fill on hover, underline for the current page; the phone number is Figtree 800 with tabular numerals; "Free estimate" is a small primary button. Below 1024px the links fold into a menu: an overlay panel absolutely positioned under the sticky header, full width, label stock, scrolling inside itself up to the viewport height below the strip (`calc(100dvh - 76px)`), with 56px rows of 20px Figtree 700 links ruled at 15% ink, a call and an estimate button, a soft drop (`0 18px 30px -18px rgb(20 22 23 / 0.45)`), and a closing 2px ink rule along its bottom edge. Below 640px the strip shows a secondary "Call" button; phones also get a bottom bar.
 
-### Hero: One Real Job, One Label (signature)
-The real UZCASA full exterior repaint (`exterior-repaint.jpg`, 16:9) as the first screen, bright and untouched: `object-position: 50% 42%`, no scrim, no filter. One hero tint label carries the H1, lede and quick estimate form. A pin tag reads "Our job · Full exterior repaint" at the top right ("Our job" alone on phones), decorative and `aria-hidden`. A 14px yellow roller stroke runs along the bottom edge and rolls on at load.
+### Hero: The House Repainted by the Scroll (signature)
+A photoreal New England house fills the first screen, old and peeling. Scrolling repaints it: boards lift and settle back deep blue, the sky clears, and the windows and porch lantern come on. The scene is AI-made and always carries an "Illustration" pin tag; it is never presented as a UZCASA job. The real exterior repaint leads the work section instead.
+- **Assets** (`public/images/hero/`): `house-before.jpg` and `house-after.jpg` (plus `-phone` crops) are server-rendered stills; `d/00–39.avif` (1344x768) and `m/00–39.webp` (700x640) are the frames between them, drawn on a canvas by `components/home/house-scroll.tsx` after the page has loaded. Never seek a `<video>` for this; it stutters on iPhones.
+- **From 1024px** the scene and the tint label (440px, H1, lede, quick estimate form) stay pinned for 190vh of scrolling. The label is usable the whole time.
+- **Below 1024px** the scene (46svh) and the headline label (H1, lede, Call, Free estimate) stay pinned for 120vh, then the form slides up over them.
+- **Progress** is the 14px yellow roller stroke along the bottom edge. A pin tag names the stage: Before, Scrape and repair, Prime and paint, Finished.
+- **Fallbacks:** on short screens the scene is not pinned and plays once. With reduced motion, data saving or no script, the finished house shows as a still.
 
 ### Credentials Band
 A thin thermal-ink field directly under the hero carrying three facts only: Licensed (MA HIC, "number on request" until supplied), Insured and Based in. Each item is a yellow check, a yellow label-caps key and a 17px Figtree 600 value in label stock; two columns on phones, a single row from 1024px. The free estimate is stated in the hero (the form's "Start your free estimate" line), not repeated here. A "Read our Google reviews" link renders only when a real profile URL exists; until then the band shows nothing in its place.
@@ -339,7 +344,7 @@ On Our Work, each job photo is a button framed in a 2px ink border with a 10px r
 
 ### Motion
 The roller pass is the signature motion: a hard-edged `clip-path` reveal, used three ways.
-- The hero's 14px roller stroke rolls on at load: 1100ms on `cubic-bezier(0.65, 0, 0.2, 1)` (`--ease-roll`), with an 80ms delay.
+- The hero's 14px roller stroke follows the scroll as the house is repainted.
 - Each drawdown coat rolls on as it scrolls into view: 1000ms on `--ease-roll`.
 - Switching jobs on the home page rolls the next photo over the last: 720ms on `cubic-bezier(0.4, 0, 0.4, 1)` (`--ease-pass`), from just outside one edge of the frame to just past the other, in the direction the visitor moved (forward paints left to right, back paints right to left). A yellow roller bar rides the wet edge on the same clock, trailed by a faint wet sheen (60px of white from 15% to 0), and leaves the frame. The old photo's pins are painted over. Each new pin starts as the edge reaches it: dot (220ms), leader line drawing from the dot (200ms), then tag (240ms), all on `--ease-out`. A pass interrupted by a new choice keeps rolling under the new one, and the last fully painted photo stays underneath until a pass covers it, so the frame is never empty. Choosing a job that is still on the stack sends every pass above it back off the way it came; pins that have not landed yet hold still while it does. Turning a pass around keeps its current position (it never auto-rewinds).
 
@@ -349,7 +354,6 @@ Scrolling paints the page.
 - The service paint chips are swatched in from the top, one by one. The credential checks draw left to right.
 - "How it works" keeps its heading sticky while each step's coat is laid on (700ms) as that step scrolls up past 80% of the screen. Each coat carries a painted copy of its step, so the text turns colour exactly at the wet edge.
 - The first job is painted onto a bare primer frame the first time the work section arrives, and its ticket prints.
-- The hero photo drifts down 8% of its height as the hero scrolls away (scroll-linked where supported, translate only; the gap it opens is always off screen).
 - Anchor links scroll smoothly; route changes do not (`data-scroll-behavior="smooth"`).
 
 Labels move like thermal-printed stock.
